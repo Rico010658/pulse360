@@ -70,6 +70,8 @@ function computeAlerts() {
         const miss = allFields(col).filter(f => f.rec && (r[f.k] == null || r[f.k] === '' || (Array.isArray(r[f.k]) && !r[f.k].length))).map(f => f.l);
         if (def.incomplete) miss.push(...(def.incomplete(r) || []));
         if (miss.length) out.push({ type: 'incomplete', sev: 'orange', title: 'Dossier incomplet : ' + def.title(r), col, id: r.id, detail: 'À compléter : ' + miss.join(', ') });
+      }
+      { // incohérences : vérifiées aussi sur les dossiers clos
         const inc = [];
         for (const [a, b, msg] of def.ranges || []) if (r[a] && r[b] && r[b] < r[a]) inc.push(msg || 'dates incohérentes');
         if (def.checks) try { inc.push(...(def.checks(r) || [])); } catch (e) { }
