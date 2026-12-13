@@ -131,7 +131,8 @@ function taskFromRecord(col, r, preset = {}) {
 
 /* ---------- Page Tâches ---------- */
 registerPage({
-  id: 'taches', label: 'Tâches', icon: 'checksq', group: 'Pilotage',
+  id: 'taches', label: 'Tâches', icon: 'checksq', group: 'Pilotage', order: 5,
+  kpi: () => ({ v: DB.all('tasks').filter(t => !isDone('tasks', t)).length, l: 'tâches ouvertes' }),
   count: () => cached('cnt.tasks', () => DB.all('tasks').filter(t => !isDone('tasks', t) && t.echeance && t.echeance < today()).length),
   render(c) {
     const open = DB.all('tasks').filter(t => !isDone('tasks', t));

@@ -83,7 +83,8 @@ function render() {
   UI.page = p.id; UI.tab = tab;
   $('#topTitle').textContent = p.label;
   document.title = p.label + " — PILOT'COM";
-  const c = $('#content'); c.innerHTML = '';
+  // Nouveau conteneur à chaque rendu : aucun gestionnaire d'événement résiduel de la page précédente.
+  const old = $('#content'); const c = old.cloneNode(false); old.replaceWith(c);
   try {
     if (p.tabs) renderTabbed(c, p, tab); else p.render(c, tab);
   } catch (e) {
@@ -93,7 +94,7 @@ function render() {
   refreshChrome();
 }
 /** Re-rendu de la vue courante en conservant la position de défilement. */
-function rerender() { const c = $('#content'); const y = c ? c.scrollTop : 0; render(); if (c) c.scrollTop = y; }
+function rerender() { const y = $('#content') ? $('#content').scrollTop : 0; render(); $('#content').scrollTop = y; }
 function pageHeader(p, sub = '', actions = '') {
   return `<div class="page-h"><h1>${ic(p.icon, 'lg')} ${esc(p.label)}</h1>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}<div class="act no-print">${actions}</div></div>`;
 }

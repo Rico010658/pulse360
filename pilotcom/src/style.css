@@ -51,7 +51,7 @@ body.side-collapsed .nav-i .cnt{position:absolute;top:2px;right:2px;padding:0 4p
 #top{height:58px;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:0 16px;flex:none}
 #top .title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gsearch{position:relative;flex:1;max-width:520px;margin-left:auto}
-.gsearch input{width:100%;padding:8px 12px 8px 36px;border:1px solid var(--bd);border-radius:20px;background:var(--card-2)}
+.gsearch input[type=search]{width:100%;padding:8px 12px 8px 36px;border:1px solid var(--bd);border-radius:20px;background:var(--card-2)}
 .gsearch input:focus{outline:2px solid var(--accent);outline-offset:-1px;background:var(--card)}
 .gsearch>.ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut)}
 #gres{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:70vh;overflow:auto;z-index:50;display:none}
@@ -63,6 +63,7 @@ body.side-collapsed .nav-i .cnt{position:absolute;top:2px;right:2px;padding:0 4p
 .top-act{display:flex;gap:4px;align-items:center}
 .bell{position:relative}
 .bell b{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:0 5px;min-width:16px;text-align:center}
+#content:focus{outline:none}
 #content{flex:1;overflow:auto;padding:20px 22px 40px}
 .page-h{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .page-h h1{font-size:21px;margin:0;display:flex;align-items:center;gap:10px}
@@ -145,7 +146,7 @@ body.side-collapsed .nav-i .cnt{position:absolute;top:2px;right:2px;padding:0 4p
 .toolbar .tb-r{display:flex;gap:6px;flex-wrap:wrap}
 .search-in{position:relative}
 .search-in .ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--mut)}
-.search-in input{padding:6px 10px 6px 32px;width:210px}
+.search-in input[type=search]{padding:6px 10px 6px 32px;width:210px}
 input[type=text],input[type=search],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{border:1px solid var(--bd);border-radius:7px;padding:6px 9px;background:var(--card);min-height:34px}
 textarea{width:100%;resize:vertical;min-height:70px}
 input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:0;border-color:var(--accent)}

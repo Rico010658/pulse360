@@ -4,7 +4,7 @@
    ========================================================================== */
 const PAGES = [];
 const PAGE_GROUPS = ['Pilotage', 'Missions', 'Service', 'Système'];
-function registerPage(p) { PAGES.push(p); }
+function registerPage(p) { PAGES.push(p); PAGES.sort((a, b) => (a.order ?? 100) - (b.order ?? 100)); }
 const UI = { page: null, tab: null, tbl: {}, cal: { view: 'month', date: null, src: {} }, taskView: 'liste' };
 
 /* ---------- Notifications éphémères ---------- */
