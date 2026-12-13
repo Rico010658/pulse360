@@ -11,7 +11,8 @@ const { open, check, summary } = require('./harness');
   await page.fill('.ov [data-k=dateEntretien]', await page.evaluate(() => addDays(today(), 25)));
   await page.fill('.ov [data-k=dateCT]', await page.evaluate(() => addDays(today(), 40)));
   check(await page.locator('.ov .fsec').count() === 1, 'section « échéances techniques » dans la fiche');
-  await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.click('.ov [data-save]');
+  try { await page.waitForFunction(() => DB.all('vehicules').length > 0, null, { timeout: 3000 }); } catch (e) { console.log('DEBUG ov:', await page.evaluate(() => [...document.querySelectorAll('.ov')].map(o => o.innerText.slice(0, 300)).join(' || '))); }
   const V = await page.evaluate(() => DB.all('vehicules')[0]);
   check(V.immat === 'AB-123-CD', 'immatriculation normalisée (texte, majuscules)');
   check(await page.evaluate(() => DB.all('tasks').filter(t => t.linkCol === 'vehicules').length) === 2, 'échéances entretien + CT → 2 tâches générées');

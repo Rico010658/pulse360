@@ -5,6 +5,7 @@ function boot() {
   loadState();
   buildShell();
   initKeys();
+  if (typeof initTooltips === 'function') initTooltips();
   window.addEventListener('hashchange', render);
   window.addEventListener('beforeunload', () => persistNow());
   document.addEventListener('visibilitychange', () => { if (document.hidden) persistNow(); });
