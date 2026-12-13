@@ -1,9 +1,10 @@
 // Outil de test : ouvre PILOTCOM dans Chromium, collecte les erreurs JS.
 const { chromium } = require('playwright');
 const path = require('path');
-async function open(file, { fresh = true, ctx } = {}) {
+async function open(file, { fresh = true, ctx, welcome = false } = {}) {
   const browser = ctx ? null : await chromium.launch();
   const context = ctx || await browser.newContext({ acceptDownloads: true, viewport: { width: 1440, height: 900 } });
+  if (!welcome && !ctx) await context.addInitScript(() => { try { localStorage.setItem('pilotcom.data.v1.welcome', '1'); } catch (e) { } });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));

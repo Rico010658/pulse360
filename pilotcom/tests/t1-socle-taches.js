@@ -46,7 +46,7 @@ const { open, check, summary } = require('./harness');
   check(await page.evaluate(id => DB.get('tasks', id).commentaires.length, id) === 2, 'commentaires de traçabilité ajoutés');
   // Duplication
   await page.evaluate(id => { duplicateRec("tasks", DB.get("tasks", id)); }, id);
-  await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   check(await page.evaluate(() => DB.all('tasks').length) === 3, 'duplication');
   // Historique
   check(await page.evaluate(id => S.history.filter(h => h.id === id).length, id) >= 3, 'historique des modifications alimenté');

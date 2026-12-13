@@ -8,7 +8,7 @@ const { open, check, summary } = require('./harness');
     await page.click('[data-r=new]');
     await page.fill('.ov [data-k=objet]', 'Demande de matériel ' + i);
     await page.selectOption('.ov [data-k=service]', 'Bureau logistique');
-    await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+    await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   }
   const nums = await page.evaluate(() => DB.all('courriers').map(c => c.num));
   const Y = new Date().getFullYear();
@@ -24,7 +24,7 @@ const { open, check, summary } = require('./harness');
   // Doublon de numéro refusé
   await page.goto(page.url().split('#')[0] + '#/courrier/registre'); await page.waitForSelector('[data-r=new]');
   await page.click('[data-r=new]'); await page.fill('.ov [data-k=objet]', 'Doublon'); await page.fill('.ov [data-k=num]', 'SC/2603/001');
-  await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   check((await page.textContent('.ov .errbox')).includes('déjà attribué'), 'numéro en doublon refusé');
   await page.click('.ov [data-c]');
   // Onglet relances + action relancer
@@ -37,7 +37,7 @@ const { open, check, summary } = require('./harness');
   // Tâche depuis courrier
   const cid = await page.evaluate(() => DB.all('courriers')[0].id);
   await page.evaluate(id => { taskFromRecord('courriers', DB.get('courriers', id)); }, cid);
-  await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   check(await page.evaluate(id => DB.all('tasks').some(t => t.linkId === id && t.linkCol === 'courriers'), cid), 'tâche créée depuis un courrier (lien conservé)');
   // Agenda reprend la date limite
   check(await page.evaluate(() => agendaItems(addDays(today(), -30), today()).some(i => i.col === 'courriers')), 'date limite visible dans l’agenda');
@@ -47,7 +47,7 @@ const { open, check, summary } = require('./harness');
   check((await page.textContent('#content')).includes('Aucune connexion aux messageries'), 'mention : pas de connexion aux messageries');
   await page.click('[data-r=new]');
   await page.selectOption('.ov [data-k=service]', 'État-major'); await page.fill('.ov [data-k=objet]', 'Demande état des effectifs');
-  await page.fill('.ov [data-k=actionRequise]', 'Fournir le tableau'); await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.fill('.ov [data-k=actionRequise]', 'Fournir le tableau'); await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   check(await page.evaluate(() => allAlerts().some(a => a.col === 'messages' && a.type === 'incomplete')), 'dossier incomplet détecté (action sans échéance)');
   await page.evaluate(() => { const m = DB.all('messages')[0]; DB.patch('messages', m.id, { dateReception: addDays(today(), -10) }); });
   await page.click('tbody tr [data-menu]'); await page.click('.menu button:has-text("Transmettre")');
@@ -55,7 +55,7 @@ const { open, check, summary } = require('./harness');
   await page.click('.ov [data-ok]'); await page.waitForTimeout(150);
   check(await page.evaluate(() => allAlerts().some(a => a.col === 'messages' && a.type === 'noreply')), 'message transmis sans réponse → alerte');
   await page.click('tbody tr [data-pa="0"]'); await page.waitForSelector('.ov [data-k=titre]');
-  await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   check(await page.evaluate(() => DB.all('tasks').some(t => t.linkCol === 'messages')), 'création de tâche depuis un message');
   await page.click('.tab[data-t=transmis]');
   check(await page.locator('table.t tbody tr').count() === 1, 'suivi des transmissions');

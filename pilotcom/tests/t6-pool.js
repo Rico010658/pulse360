@@ -4,7 +4,7 @@ const { open, check, summary } = require('./harness');
   const { browser, page, errors } = await open(f);
   const base = page.url().split('#')[0];
   console.log('Étape 6 — pool automobile');
-  await page.goto(base + '#/pool/vehicules'); await page.waitForSelector('[data-r=new]');
+  await page.goto(base + '#/pool/vehicules'); await page.waitForFunction(p => UI.page === p, 'pool'); await page.waitForSelector('[data-r=new]');
   await page.click('[data-r=new]');
   await page.fill('.ov [data-k=immat]', 'ab-123-cd'); await page.fill('.ov [data-k=modele]', 'Berline test');
   await page.fill('.ov [data-k=kmActuel]', '41500'); await page.fill('.ov [data-k=kmEntretien]', '42000');
@@ -23,14 +23,14 @@ const { open, check, summary } = require('./harness');
   check(await page.evaluate(() => validateRecord('vehicules', { immat: 'AB 123 CD', modele: 'x', statut: 'Disponible' }, true).errors.length) === 1, 'immatriculation en double refusée');
   // Réservations & conflit
   await page.evaluate(v => DB.insert('reservations', { vehicule: v, demandeur: 'Secrétariat SC', debutDate: addDays(today(), 1), debutHeure: '08:00', finDate: addDays(today(), 1), finHeure: '12:00', statut: 'Confirmée' }), V.id);
-  await page.goto(base + '#/pool/reservations'); await page.waitForSelector('[data-r=new]');
+  await page.goto(base + '#/pool/reservations'); await page.waitForFunction(p => UI.page === p, 'pool'); await page.waitForSelector('[data-r=new]');
   await page.click('[data-r=new]'); await page.selectOption('.ov [data-k=vehicule]', V.id);
   await page.fill('.ov [data-k=demandeur]', 'Chef de section');
   await page.fill('.ov [data-k=debutDate]', await page.evaluate(() => addDays(today(), 1))); await page.fill('.ov [data-k=finDate]', await page.evaluate(() => addDays(today(), 1)));
   await page.fill('.ov [data-k=debutHeure]', '11:00'); await page.fill('.ov [data-k=finHeure]', '15:00');
-  await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   check((await page.textContent('.ov .errbox')).includes('Conflit de réservation'), 'conflit de réservation bloquant');
-  await page.fill('.ov [data-k=debutHeure]', '13:00'); await page.click('.ov [data-save]'); await page.waitForTimeout(150);
+  await page.fill('.ov [data-k=debutHeure]', '13:00'); await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
   check(await page.evaluate(() => DB.all('reservations').length) === 2, 'réservation sans chevauchement acceptée');
   // Départ / restitution -> km véhicule
   const rid = await page.evaluate(() => DB.all('reservations')[0].id);

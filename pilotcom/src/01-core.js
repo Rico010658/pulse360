@@ -17,7 +17,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const nowStamp = () => new Date().toISOString();
 function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 const today = () => iso(new Date());
-const isISO = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const isISO = s => { if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false; const d = new Date(s + 'T12:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === s; };
 function pd(s) { if (!s || typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(s)) return null; const [y, m, d] = s.slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); }
 function fmtD(s) { if (!s) return ''; if (!/^\d{4}-\d{2}-\d{2}/.test(s)) return String(s); return s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4); }
 function fmtDT(ts) { if (!ts) return ''; const d = new Date(ts); if (isNaN(d)) return ''; return fmtD(iso(d)) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }

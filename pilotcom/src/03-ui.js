@@ -30,7 +30,7 @@ function modal({ title, size = '', html = '', onClose, closeGuard }) {
   };
   ov.querySelector('[data-x]').onclick = () => m.close();
   document.body.appendChild(ov); MODALS.push(m);
-  setTimeout(() => { const f = m.body.querySelector('input:not([type=checkbox]):not([type=hidden]),select,textarea'); if (f) f.focus(); }, 30);
+  setTimeout(() => { if (ov.contains(document.activeElement) && document.activeElement !== ov) return; const f = m.body.querySelector('input:not([type=checkbox]):not([type=hidden]),select,textarea'); if (f) f.focus(); }, 30);
   return m;
 }
 function confirmDlg(msg, { ok = 'Confirmer', danger = false, title = 'Confirmation' } = {}) {

@@ -12,7 +12,7 @@ const { open, check, summary } = require('./harness');
     DB.insert('courriers', { sens: 'Arrivée', date: addDays(t, -3), objet: 'Note EM', statut: 'Enregistré', expediteur: 'EM' });
     DB.insert('demandes', { service: 'EM', objet: 'Salle', statut: 'En attente de réponse', echeance: addDays(t, 2) });
   });
-  await page.goto(base + '#/assistant'); await page.waitForTimeout(150);
+  await page.goto(base + '#/assistant'); await page.waitForFunction(p => UI.page === p, 'assistant'); await page.waitForTimeout(150);
   const txt = await page.textContent('#content');
   check(txt.includes('Synthèse du jour') && txt.includes('Prochaines actions proposées'), 'page assistant affichée');
   const order = await page.$$eval('#content table.t tbody tr', trs => trs.map(t => t.textContent));
@@ -30,7 +30,7 @@ const { open, check, summary } = require('./harness');
   check(await page.evaluate(() => { const ta = document.querySelector('#content textarea'); return ta && ta.value.startsWith('SYNTHÈSE HEBDOMADAIRE'); }), 'texte modifiable affiché');
 
   console.log('Étape 10b — statistiques');
-  await page.goto(base + '#/stats'); await page.waitForSelector('#statT');
+  await page.goto(base + '#/stats'); await page.waitForFunction(p => UI.page === p, 'stats'); await page.waitForSelector('#statT');
   const st = await page.textContent('#content');
   check(st.includes('Tâches traitées') && st.includes('Taux de réalisation') && st.includes('Courriers suivis') && st.includes('Délai moyen'), 'indicateurs affichés');
   check(await page.locator('.chart svg').count() === 5, '5 graphiques SVG');
@@ -55,17 +55,17 @@ const { open, check, summary } = require('./harness');
   await page.click('[data-k="7"]'); await page.waitForTimeout(80);
   check(await page.evaluate(() => UI.stp.k) === '7', 'période 7 jours');
   // clic barre module → navigation
-  await page.goto(base + '#/stats'); await page.waitForSelector('#statT');
+  await page.goto(base + '#/stats'); await page.waitForFunction(p => UI.page === p, 'stats'); await page.waitForSelector('#statT');
   const go = await page.locator('.chart .bar-r[data-go]').first().getAttribute('data-go');
   await page.locator('.chart .bar-r[data-go]').first().click(); await page.waitForTimeout(100);
   check(await page.evaluate(g => location.hash.startsWith('#/' + g), go), 'clic graphique → module ' + go);
   // bilans
-  await page.goto(base + '#/stats'); await page.waitForSelector('#statT');
+  await page.goto(base + '#/stats'); await page.waitForFunction(p => UI.page === p, 'stats'); await page.waitForSelector('#statT');
   await page.click('[data-b=m]'); await page.waitForTimeout(200);
   const b = await page.evaluate(() => [UI.doc.tplKey, UI.doc.from, UI.doc.to, document.querySelector('#content textarea')?.value || '']);
   check(b[0] === 'bilan' && b[1] === await page.evaluate(() => startOfMonth(today())) && b[3].includes('Tâches créées'), 'bilan mensuel généré');
   // vue tableau données
-  await page.goto(base + '#/stats'); await page.waitForSelector('#statT');
+  await page.goto(base + '#/stats'); await page.waitForFunction(p => UI.page === p, 'stats'); await page.waitForSelector('#statT');
   check(await page.locator('details.hist table td').count() >= 39, 'vue tableau des données des graphiques');
   // mode sombre
   await page.evaluate(() => { S.settings.theme = 'dark'; applyPrefs(); });
@@ -73,7 +73,7 @@ const { open, check, summary } = require('./harness');
   await page.screenshot({ path: '/tmp/claude-0/s/437156407715/scratchpad/stats-dark.png', fullPage: true });
   await page.evaluate(() => { S.settings.theme = 'light'; applyPrefs(); });
   await page.screenshot({ path: '/tmp/claude-0/s/437156407715/scratchpad/stats-light.png', fullPage: true });
-  await page.goto(base + '#/assistant'); await page.waitForTimeout(100);
+  await page.goto(base + '#/assistant'); await page.waitForFunction(p => UI.page === p, 'assistant'); await page.waitForTimeout(100);
   await page.screenshot({ path: '/tmp/claude-0/s/437156407715/scratchpad/assistant.png', fullPage: true });
   check(errors.length === 0, 'aucune erreur JS (' + errors.join(' | ') + ')');
   await browser.close(); summary();
