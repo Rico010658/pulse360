@@ -132,7 +132,7 @@ function syncAutoTasks(col, rec) {
   const def = DEFS[col]; if (!def.autoTasks || col === 'tasks') return;
   const wanted = isArchived(col, rec) ? [] : (def.autoTasks(rec) || []).filter(w => w && w.titre);
   const prefix = col + ':' + rec.id + ':';
-  const linked = DB.all('tasks').filter(t => t.link && t.link.startsWith(prefix));
+  const linked = DB.all('tasks').filter(t => t.link && t.link.startsWith(prefix) && !t.link.includes(':manuel:'));
   for (const w of wanted) {
     const key = prefix + w.key;
     const open = linked.find(t => t.link === key && !isDone('tasks', t));
