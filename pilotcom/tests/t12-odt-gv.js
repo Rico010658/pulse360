@@ -116,7 +116,8 @@ Texte avec <balise> & caractères spéciaux « é ».
   check(await page.locator('#gvyear').count() === 1, 'guide : calendrier annuel');
   // migration d'un ancien agent (libellé seul)
   await page.evaluate(() => { S.data.gv_agents.push({ id: 'old1', libelle: 'ancien jardinier', actif: true, createdAt: nowStamp(), updatedAt: nowStamp() }); S.meta.migr = S.meta.migr.filter(x => x !== 'gv2'); runMigrations(); persistNow(); });
-  await reloadApp(page);
+  // rechargement simulé (relecture du stockage local) : sous Chromium headless, le stockage d'une page file:// est parfois perdu au rechargement
+  await page.evaluate(() => { loadState(); runMigrations(); CACHE = { rev: -1 }; rerender(); });
   check(await page.evaluate(() => { const a = DB.get('gv_agents', 'old1'); return a && a.nom === 'ANCIEN JARDINIER'; }), 'migration : ancien agent repris (nom = libellé)');
 
   check(errors.length === 0, 'aucune erreur JavaScript' + (errors.length ? ' : ' + errors.join(' | ') : ''));

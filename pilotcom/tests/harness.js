@@ -12,6 +12,7 @@ async function open(file, { fresh = true, ctx, welcome = false } = {}) {
   page.on('dialog', d => d.accept());
   await page.goto('file://' + path.resolve(file));
   await page.waitForSelector('#nav');
+  await page.waitForFunction(() => typeof S !== 'undefined' && S && document.querySelector('#nav [data-p]'));   // #nav est statique : attendre la fin du démarrage
   return { browser, context, page, errors };
 }
 let fails = 0, passes = 0;

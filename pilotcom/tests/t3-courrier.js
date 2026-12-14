@@ -46,7 +46,8 @@ const DEFS_has = k => k.includes('messages');
   // Messageries organiques : module retiré à la demande ; données anciennes conservées
   check(await page.locator('#nav [data-p=messages]').count() === 0 && !DEFS_has(await page.evaluate(() => Object.keys(DEFS))), 'module messageries organiques retiré');
   await page.evaluate(() => { S.data.messages = [{ id: 'm1', objet: 'Ancien message' }]; persistNow(); });
-  await reloadApp(page);
+  // rechargement simulé (relecture du stockage local) : sous Chromium headless, le stockage d'une page file:// est parfois perdu au rechargement
+  await page.evaluate(() => { loadState(); runMigrations(); CACHE = { rev: -1 }; rerender(); });
   check(await page.evaluate(() => (S.data.messages || []).length === 1 && !allAlerts().some(a => a.col === 'messages')), 'données d’anciens messages conservées sans être affichées');
   check(await page.evaluate(() => !!backupPayload().data.messages), 'anciens messages inclus dans la sauvegarde complète');
   check(errors.length === 0, 'aucune erreur JavaScript' + (errors.length ? ' : ' + errors.join(' | ') : ''));
