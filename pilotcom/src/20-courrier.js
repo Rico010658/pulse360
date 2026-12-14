@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Module 20 : registre du courrier (arrivée / départ) et suivi des messageries
-   organiques (saisie manuelle, aucune connexion aux messageries institutionnelles).
+   Module 20 : registre du courrier (arrivée / départ), numérotation, relances.
    ========================================================================== */
 function courrierNumber(r) {
   const fmt = S.settings.courrierFormat || '{SENS}-{AAAA}-{N:4}';
@@ -90,63 +89,5 @@ registerPage({
     { id: 'departs', label: 'Départs', col: 'courriers', opts: { key: 'cour-d', filter: r => r.sens === 'Départ', preset: () => ({ sens: 'Départ', reponseAttendue: true, statut: 'En attente de réponse' }) } },
     { id: 'relances', label: 'Relances & sans réponse', icon: 'send', count: () => allAlerts().filter(a => a.col === 'courriers' && a.type === 'noreply').length, notice: 'Courriers en attente de réponse. Une relance est proposée après le délai paramétré (Paramètres › Alertes et délais).', col: 'courriers', opts: { key: 'cour-r', filter: r => recKind('courriers', r) === 'waiting', noNew: true } },
     { id: 'echeances', label: 'Échéances de réponse', icon: 'calendar', col: 'courriers', opts: { key: 'cour-e', filter: r => r.dateLimite && !isDone('courriers', r), sort: 'dateLimite', dir: 1, noNew: true } },
-  ],
-});
-
-/* ---------- Messageries organiques ---------- */
-DEFS.messages = {
-  label: 'Message organique', plural: 'Messages organiques', page: 'messages', titleKey: 'objet', category: 'Administratif', newLabel: 'Enregistrer un message', agSrc: 'ech',
-  formNotice: "Saisie manuelle des seuls éléments de suivi. PILOT'COM ne se connecte à aucune messagerie et ne récupère aucun contenu automatiquement.",
-  title: r => (r.refMessage ? r.refMessage + ' — ' : '') + (r.objet || '(sans objet)'),
-  statuses: [['À traiter', 'todo'], ['En cours', 'progress'], ['Transmis pour attribution', 'waiting'], ['En attente de réponse', 'waiting'], ['En attente de validation', 'validation'], ['Traité', 'done'], ['Archivé', 'archived']],
-  fields: [
-    { k: 'dateReception', l: 'Date de réception', t: 'date', req: true, def: () => today() },
-    { k: 'service', l: 'Service (classement)', t: 'select', list: 'services', req: true },
-    { k: 'refMessage', l: 'Référence du message' },
-    { k: 'expediteur', l: 'Émetteur', list2: 'services' },
-    { k: 'objet', l: 'Objet', req: true, w: 'full' },
-    { k: 'actionRequise', l: 'Action requise', t: 'textarea', rows: 2 },
-    { k: 'statut', l: 'Statut', t: 'status', req: true },
-    { k: 'echeance', l: 'Échéance', t: 'date' },
-    { k: 'transmisA', l: 'Transmis à', list2: 'services' },
-    { k: 'dateTransmission', l: 'Date de transmission', t: 'date' },
-    { k: 'dateReponse', l: 'Date de réponse', t: 'date' },
-    { k: 'refArchivage', l: "Référence d'archivage" },
-    { k: 'observations', l: 'Observations / réponse apportée', t: 'textarea' },
-    { k: 'relances', l: 'Relances', t: 'comments', hidden: true },
-  ],
-  cols: ['dateReception', 'refMessage', 'objet', 'service', 'transmisA', 'echeance', 'statut'],
-  filters: ['statut', 'service'], dateKey: 'dateReception', sort: 'dateReception', due: ['echeance'],
-  ranges: [['dateReception', 'dateTransmission', 'La transmission ne peut précéder la réception'], ['dateReception', 'dateReponse', 'La réponse ne peut précéder la réception']],
-  beforeSave(r) { if (statusKind('messages', r.statut) === 'done' && !r.dateReponse) r.dateReponse = today(); },
-  dates: r => r.echeance ? [{ date: r.echeance, label: 'Message : ' + r.objet, alert: true }] : [],
-  alerts(r) {
-    const d = +S.settings.alerts.messageRelance || 5; const last = [(r.relances || []).map(x => x.ts.slice(0, 10)).sort().pop(), r.dateTransmission, r.dateReception].filter(Boolean).sort().pop();
-    if (recKind('messages', r) === 'waiting' && last && dDiff(today(), last) >= d) return [{ type: 'noreply', sev: 'yellow', title: 'Sans réponse : ' + r.objet, date: last, detail: `Transmis / en attente depuis le ${fmtD(last)}${r.transmisA ? ' — ' + r.transmisA : ''}` }];
-    return [];
-  },
-  checks(r) { const o = []; if (r.transmisA && !r.dateTransmission) o.push('Message transmis sans date de transmission'); return o; },
-  incomplete: r => r.actionRequise && !r.echeance && !isDone('messages', r) ? ['échéance de l’action requise'] : [],
-  actions: [
-    { label: 'Créer une tâche', icon: 'checksq', primary: true, show: r => !isDone('messages', r), run: r => taskFromRecord('messages', r, { titre: 'Message : ' + r.objet, description: r.actionRequise || '', echeance: r.echeance || addDays(today(), 3), refDoc: r.refMessage || '' }) },
-    { label: 'Transmettre', icon: 'send', show: r => !isDone('messages', r), run: r => transmitMessage(r) },
-    { label: 'Relancer', icon: 'postpone', show: r => recKind('messages', r) === 'waiting', run: r => relanceRecord('messages', r) },
-    { label: 'Marquer comme traité', icon: 'check', show: r => !isDone('messages', r), run: r => { DB.patch('messages', r.id, { statut: firstStatus('messages', 'done'), dateReponse: r.dateReponse || today() }, { action: 'Traitement' }); toast('Message traité.'); rerender(); } },
-  ],
-};
-async function transmitMessage(r) {
-  const v = await formDlg('Transmettre le message', [{ k: 'transmisA', l: 'Transmis à', t: 'select', list: 'services', req: true }, { k: 'dateTransmission', l: 'Date de transmission', t: 'date', req: true }, { k: 'echeance', l: 'Réponse attendue pour le', t: 'date' }], { dateTransmission: today(), echeance: r.echeance });
-  if (!v) return;
-  DB.patch('messages', r.id, { ...v, statut: 'Transmis pour attribution' }, { action: 'Transmission' }); toast('Transmission enregistrée.'); rerender();
-}
-registerPage({
-  id: 'messages', label: 'Messageries organiques', icon: 'msg', group: 'Missions', order: 11,
-  notice: "Suivi administratif manuel des messages nécessitant une action. Aucune connexion aux messageries institutionnelles, aucune récupération automatique de contenu.",
-  count: () => cached('cnt.msg', () => DB.all('messages').filter(r => recKind('messages', r) === 'todo').length),
-  kpi: () => ({ v: DB.all('messages').filter(r => !isDone('messages', r)).length, l: 'messages à suivre' }),
-  tabs: [
-    { id: 'atraiter', label: 'À traiter', icon: 'flag', col: 'messages', opts: { key: 'msg-t', filter: r => !isDone('messages', r) } },
-    { id: 'tous', label: 'Tous les messages', icon: 'list', col: 'messages' },
-    { id: 'transmis', label: 'Transmissions & réponses', icon: 'send', col: 'messages', opts: { key: 'msg-tr', filter: r => !!r.transmisA, cols: ['dateReception', 'objet', 'transmisA', 'dateTransmission', 'echeance', 'dateReponse', 'statut'] } },
   ],
 });

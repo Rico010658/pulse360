@@ -10,7 +10,7 @@ const MAX_IMPORT = 50 * 1024 * 1024;
 function backupPayload(cols, { settings = true, extras = true } = {}) {
   const full = !cols;
   const o = { app: 'PILOTCOM', schema: S.schema, version: APP.version, exportedAt: nowStamp(), partial: !full, createdAt: S.createdAt, rev: S.rev, data: {} };
-  for (const col of cols || COLS()) if (DEFS[col]) o.data[col] = DB.all(col);
+  for (const col of cols || COLS().concat(LEGACY_COLS.filter(c => (S.data[c] || []).length))) if (DEFS[col] || LEGACY_COLS.includes(col)) o.data[col] = DB.all(col);
   if (settings) o.settings = S.settings;
   if (full && extras) { o.trash = S.trash; o.history = S.history; o.notif = S.notif; o.meta = S.meta; }
   return o;
@@ -101,7 +101,7 @@ async function importBackupDialog(file) {
     m.close(true); toast(mode === 'replace' ? 'Sauvegarde restaurée.' : `Fusion terminée : ${n.added} fiche(s) ajoutée(s), ${n.updated} mise(s) à jour.`, 'ok', 5000);
   };
 }
-function afterStateChange() { CACHE = { rev: -1 }; initSettingsDefaults(); applyPrefs(); touch(); persistNow(); render(); }
+function afterStateChange() { CACHE = { rev: -1 }; initSettingsDefaults(); if (typeof runMigrations === 'function') runMigrations(); applyPrefs(); touch(); persistNow(); render(); }
 function replaceState(st) { S = st; afterStateChange(); return {}; }
 function mergeState(st) {
   let added = 0, updated = 0;
@@ -264,18 +264,17 @@ function buildDemo() {
   // Courrier
   [['Arrivée', -12, 'Demande d’hébergement de stagiaires', 'Centre de formation (fictif)', '', 'Traité'], ['Arrivée', -4, 'Note relative aux contrôles périodiques', 'État-major', '', 'À traiter'], ['Départ', -15, 'Demande de devis — réfection de la cour', '', 'Prestataire fictif', 'En attente de réponse'], ['Départ', -2, 'Compte rendu d’activité mensuel', '', 'État-major', 'Traité'], ['Arrivée', -1, 'Invitation cérémonie', 'Groupement départemental', '', 'Enregistré']]
     .forEach(([sens, j, objet, expediteur, destinataire, statut], i) => ins('courriers', { sens, date: d(j), objet, expediteur, destinataire, statut, service: sv[i % sv.length], reponseAttendue: statut === 'En attente de réponse', dateLimite: i === 1 ? d(3) : '', dateTraitement: statut === 'Traité' ? d(j + 2) : '' }));
-  ins('messages', { dateReception: d(-6), service: 'État-major', refMessage: 'MSG-FICTIF-0412', objet: 'Recensement des besoins en véhicules', actionRequise: 'Transmettre l’état du pool', statut: 'Transmis pour attribution', transmisA: R[3], dateTransmission: d(-5), echeance: d(2) });
-  ins('messages', { dateReception: d(-1), service: 'Bureau ressources humaines', refMessage: 'MSG-FICTIF-0419', objet: 'Mise à jour des fiches de poste', statut: 'À traiter', echeance: d(10) });
   // Espaces verts
-  const ag = [1, 2, 3].map(n => ins('gv_agents', { matricule: 'EV-00' + n, libelle: 'Agent espaces verts n° ' + n, fonction: n === 1 ? "Chef d'équipe" : 'Agent', quotite: '100 %', actif: true, prochainEntretien: d(20 + n * 15) }));
+  // Un seul jardinier (identité fictive) ; d'autres agents peuvent être ajoutés dans l'onglet « Agents ».
+  const ag = [ins('gv_agents', { grade: 'Adjoint technique', nom: 'EXEMPLE', prenom: 'Camille (fictif)', fonction: 'Agent des espaces verts', quotite: '100 %', heuresJour: 7, heureDebut: '08:00', competences: 'Tonte, taille, petit entretien mécanique', habilitations: 'Autorisation de conduite tondeuse autoportée (fictive)', actif: true, prochainEntretien: d(45) })];
   const eq = ins('gv_equipements', { reference: 'EQ-TD-01', designation: 'Tondeuse autoportée', type: 'Tondeuse', etat: 'Bon', affecteA: ag[0].id, prochaineVerif: d(30) });
-  ins('gv_entretiens', { agent: ag[1].id, type: 'Entretien annuel', datePrevue: d(9), heure: '10:00', statut: 'Programmé' });
-  ins('gv_absences', { agent: ag[2].id, type: 'Congé annuel', debut: d(2), fin: d(6) });
-  [[-3, 0, 'Tonte', "Cour d'honneur", 'Réalisée'], [-1, 1, 'Taille de haies', 'Haies périphériques', 'Réalisée'], [1, 0, 'Désherbage', 'Parking principal', 'Planifiée'], [2, 1, 'Tonte', 'Parc nord', 'Planifiée'], [3, 2, 'Ramassage des feuilles', 'Abords bâtiment A', 'Planifiée']]
-    .forEach(([j, a, nature, zone, statut]) => ins('gv_interventions', { date: d(j), heure: '08:00', agent: ag[a].id, nature, zone, duree: 3, statut, equipement: nature === 'Tonte' ? eq.id : '' }));
+  ins('gv_entretiens', { agent: ag[0].id, type: 'Entretien annuel', datePrevue: d(9), heure: '10:00', statut: 'Programmé' });
+  ins('gv_absences', { agent: ag[0].id, type: 'Congé annuel', debut: d(15), fin: d(19) });
+  [[-3, 'Ramassage des feuilles', 'Abords bâtiment A', 'Réalisée', 'ev-feuilles'], [-1, 'Élagage', 'Parc nord', 'Réalisée', 'ev-elagage'], [-1, 'Tour de surveillance des infrastructures', 'Ensemble du site', 'Réalisée', 'surv-tour'], [2, 'Entretien du matériel', 'Atelier / local matériel', 'Planifiée', 'mat-hiver']]
+    .forEach(([j, nature, zone, statut, guide]) => ins('gv_interventions', { date: d(j), heure: '08:00', agent: ag[0].id, nature, zone, duree: guide === 'surv-tour' ? 0.5 : 3, statut, guide }));
   ins('gv_anomalies', { date: d(-2), zone: 'Parc nord', gravite: 'Élevée', statut: 'Ouverte', description: 'Branche menaçant de tomber au-dessus du cheminement piéton.', echeance: d(3) });
   ins('gv_fournitures', { designation: 'Sacs de végétaux', quantite: 50, unite: 'unité(s)', urgence: 'Normale', dateBesoin: d(10), statut: 'À commander' });
-  ins('gv_modeles', { titre: 'Tonte hebdomadaire cour d’honneur', nature: 'Tonte', zone: "Cour d'honneur", agent: ag[0].id, recurrence: 'hebdomadaire', debut: d(7), heure: '08:00', duree: 2, actif: true });
+  ins('gv_modeles', { titre: 'Contrôle hebdomadaire du stock de sel et du matériel de déneigement', nature: 'Déneigement / salage', zone: 'Poste de garde / accès', agent: ag[0].id, recurrence: 'hebdomadaire', debut: d(7), fin: d(90), heure: '13:30', duree: 0.5, actif: true });
   // Hébergements
   const lg = [['LOG-A-01', 'T2', 'Bâtiment A', 'GAV'], ['LOG-A-02', 'T3', 'Bâtiment A', 'GAV'], ['LOG-C-11', 'Studio', 'Bâtiment C', 'CSTAGN'], ['LOG-C-12', 'Studio', 'Bâtiment C', 'Stagiaire'], ['LOG-C-13', 'Chambre', 'Bâtiment C', 'Stagiaire']]
     .map(([reference, type, batiment, categorie]) => ins('heb_logements', { reference, type, batiment, categorie, capacite: 1, etat: 'Disponible' }));

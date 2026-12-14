@@ -370,3 +370,15 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid var(--bd);border-botto
 .help ol,.help ul{margin:0;padding-left:20px;line-height:1.65}
 .help p{margin:0 0 8px}
 .mfoot:empty{display:none}
+
+/* ---------- Impression au format des modèles ODT (compte rendu, note de service) ---------- */
+.odt-doc{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000;line-height:1.35}
+.odt-doc .odt-h{width:100%;border:0;margin-bottom:14pt}.odt-doc .odt-h td{border:0;vertical-align:top;padding:0}
+.odt-doc .odt-logo{height:70px;display:block;margin-bottom:4pt}.odt-doc .odt-unit{font-size:9pt;font-weight:bold}
+.odt-doc .odt-r{text-align:right;white-space:nowrap}
+.odt-doc .odt-exp{margin:10pt 0 14pt 45%}.odt-doc .odt-obj{margin:10pt 0}
+.odt-doc .odt-title{text-align:center;font-size:14pt;margin:8pt 0 14pt}
+.odt-doc .odt-refs{border:0;margin-bottom:12pt}.odt-doc .odt-refs td{border:0;padding:1pt 8pt 1pt 0;vertical-align:top}
+.odt-doc .odt-body p{margin:0 0 3pt;text-align:justify;white-space:pre-wrap}
+.odt-doc .odt-sign{margin:24pt 0 0 55%;text-align:center}
+.odt-doc .odt-foot{margin-top:28pt;border-top:1px solid #000;padding-top:4pt;font-size:8pt;text-align:center}

@@ -1,8 +1,9 @@
-const { open, check, summary } = require('./harness');
+const { open, check, summary, reloadApp } = require('./harness');
+const DEFS_has = k => k.includes('messages');
 (async () => {
   const f = process.argv[2];
   const { browser, page, errors } = await open(f);
-  console.log('Étape 3 — courrier & messageries organiques');
+  console.log('Étape 3 — courrier');
   await page.click('[data-p=courrier]'); await page.waitForSelector('[data-r=new]');
   for (let i = 0; i < 2; i++) {
     await page.click('[data-r=new]');
@@ -42,23 +43,12 @@ const { open, check, summary } = require('./harness');
   // Agenda reprend la date limite
   check(await page.evaluate(() => agendaItems(addDays(today(), -30), today()).some(i => i.col === 'courriers')), 'date limite visible dans l’agenda');
   // Export CSV présent
-  // Messages
-  await page.click('[data-p=messages]'); await page.waitForSelector('[data-r=new]');
-  check((await page.textContent('#content')).includes('Aucune connexion aux messageries'), 'mention : pas de connexion aux messageries');
-  await page.click('[data-r=new]');
-  await page.selectOption('.ov [data-k=service]', 'État-major'); await page.fill('.ov [data-k=objet]', 'Demande état des effectifs');
-  await page.fill('.ov [data-k=actionRequise]', 'Fournir le tableau'); await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
-  check(await page.evaluate(() => allAlerts().some(a => a.col === 'messages' && a.type === 'incomplete')), 'dossier incomplet détecté (action sans échéance)');
-  await page.evaluate(() => { const m = DB.all('messages')[0]; DB.patch('messages', m.id, { dateReception: addDays(today(), -10) }); });
-  await page.click('tbody tr [data-menu]'); await page.click('.menu button:has-text("Transmettre")');
-  await page.selectOption('.ov [data-k=transmisA]', 'Bureau ressources humaines'); await page.fill('.ov [data-k=dateTransmission]', await page.evaluate(() => addDays(today(), -8)));
-  await page.click('.ov [data-ok]'); await page.waitForTimeout(150);
-  check(await page.evaluate(() => allAlerts().some(a => a.col === 'messages' && a.type === 'noreply')), 'message transmis sans réponse → alerte');
-  await page.click('tbody tr [data-pa="0"]'); await page.waitForSelector('.ov [data-k=titre]');
-  await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
-  check(await page.evaluate(() => DB.all('tasks').some(t => t.linkCol === 'messages')), 'création de tâche depuis un message');
-  await page.click('.tab[data-t=transmis]');
-  check(await page.locator('table.t tbody tr').count() === 1, 'suivi des transmissions');
+  // Messageries organiques : module retiré à la demande ; données anciennes conservées
+  check(await page.locator('#nav [data-p=messages]').count() === 0 && !DEFS_has(await page.evaluate(() => Object.keys(DEFS))), 'module messageries organiques retiré');
+  await page.evaluate(() => { S.data.messages = [{ id: 'm1', objet: 'Ancien message' }]; persistNow(); });
+  await reloadApp(page);
+  check(await page.evaluate(() => (S.data.messages || []).length === 1 && !allAlerts().some(a => a.col === 'messages')), 'données d’anciens messages conservées sans être affichées');
+  check(await page.evaluate(() => !!backupPayload().data.messages), 'anciens messages inclus dans la sauvegarde complète');
   check(errors.length === 0, 'aucune erreur JavaScript' + (errors.length ? ' : ' + errors.join(' | ') : ''));
   await browser.close(); summary();
 })();

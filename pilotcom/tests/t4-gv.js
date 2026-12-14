@@ -7,8 +7,8 @@ const { open, check, summary } = require('./harness');
   check((await page.textContent('#content')).length > 0, 'module accessible');
   await page.click('[data-r=new]');
   check((await page.textContent('.ov')).includes('informations professionnelles'), 'rappel : informations professionnelles uniquement');
-  await page.fill('.ov [data-k=matricule]', 'EV-01'); await page.fill('.ov [data-k=libelle]', 'Agent A'); await page.click('.ov [data-save]'); await page.waitForTimeout(120);
-  await page.click('[data-r=new]'); await page.fill('.ov [data-k=matricule]', 'EV-01'); await page.fill('.ov [data-k=libelle]', 'Doublon'); await page.click('.ov [data-save]'); await page.waitForTimeout(120);
+  await page.fill('.ov [data-k=matricule]', 'EV-01'); await page.fill('.ov [data-k=nom]', 'Agent'); await page.fill('.ov [data-k=prenom]', 'A'); await page.click('.ov [data-save]'); await page.waitForTimeout(120);
+  await page.click('[data-r=new]'); await page.fill('.ov [data-k=matricule]', 'EV-01'); await page.fill('.ov [data-k=nom]', 'Doublon'); await page.fill('.ov [data-k=prenom]', 'B'); await page.click('.ov [data-save]'); await page.waitForTimeout(120);
   check(await page.locator('.ov .errbox').count() === 1, 'identifiant interne unique'); await page.fill('.ov [data-k=matricule]', 'EV-02'); await page.click('.ov [data-save]'); await page.waitForTimeout(120);
   const [a1, a2] = await page.evaluate(() => DB.all('gv_agents').map(a => a.id));
   // Absence + intervention en conflit
@@ -21,7 +21,7 @@ const { open, check, summary } = require('./harness');
   await page.evaluate(([a2]) => DB.insert('gv_modeles', { titre: 'Tonte hebdo cour', nature: 'Tonte', zone: "Cour d'honneur", agent: a2, recurrence: 'hebdomadaire', debut: today(), actif: true, heure: '08:00', duree: 2 }), [a2]);
   check(await page.evaluate(() => agendaItems(today(), addDays(today(), 30)).filter(i => i.col === 'gv_modeles').length) >= 4, 'modèle récurrent visible dans l’agenda');
   await page.goto(page.url().split('#')[0] + '#/espaces-verts/planning'); await page.waitForSelector('[data-gen]');
-  await page.click('[data-w="7"]'); await page.waitForTimeout(100);
+  await page.evaluate(() => { UI.gvw = startOfWeek(addDays(today(), 1)); rerender(); }); await page.waitForTimeout(100);   // semaine contenant J+1 (indépendant du jour d'exécution)
   check(await page.locator('#gvpg .chip').count() >= 2, 'planning hebdomadaire agents × jours');
   check(await page.locator('#gvpg .chip:has-text("Absent")').count() >= 1, 'absence visible dans le planning');
   await page.click('[data-gen]'); await page.waitForTimeout(200);

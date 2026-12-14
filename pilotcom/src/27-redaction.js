@@ -22,11 +22,15 @@ Référence : {{fiche.reference}}
 Je vous prie d'agréer, {{formule_appel_fin}}, l'expression de ma considération distinguée.
 
 {{signataire}}` },
-  { key: 'note', name: 'Note de service', sources: [], body: DOC_HEAD + `NOTE DE SERVICE N° [À COMPLÉTER]
-du {{date}}
-
+  { key: 'note', name: 'Note de service', sources: [], layout: 'ns', body: `N° : [À COMPLÉTER]
 Objet : [À COMPLÉTER]
-Destinataires : [À COMPLÉTER]
+Références : [À COMPLÉTER ou Néant]
+Annexe(s) : Néant
+Pièce(s) jointe(s) : Néant
+Signataire : [À COMPLÉTER : NOM Prénom]
+Fonction : {{signataire}}
+
+DESTINATAIRES : [À COMPLÉTER]
 
 1. Contexte
 [À COMPLÉTER]
@@ -35,10 +39,11 @@ Destinataires : [À COMPLÉTER]
 [À COMPLÉTER]
 
 3. Entrée en vigueur
-La présente note prend effet à compter du [À COMPLÉTER].
-
-{{signataire}}` },
-  { key: 'cr', name: 'Compte rendu de réunion', sources: ['reunions'], body: DOC_HEAD + `COMPTE RENDU DE RÉUNION
+La présente note prend effet à compter du [À COMPLÉTER].` },
+  { key: 'cr', name: 'Compte rendu de réunion', sources: ['reunions'], layout: 'cr', body: `N° : [À COMPLÉTER]
+Expéditeur : {{auteur}}
+Destinataire : [À COMPLÉTER : autorité destinataire]
+Objet : compte rendu de la réunion « {{fiche.titre}} »
 
 Réunion : {{fiche.titre}}
 Date : {{fiche.date}} — {{fiche.heure}} à {{fiche.heureFin}}
@@ -52,9 +57,7 @@ Participants : {{fiche.participants}}
 {{fiche.compteRendu}}
 
 3. Actions décidées
-{{fiche.actionsCR}}
-
-Rédacteur : {{nom}}` },
+{{fiche.actionsCR}}` },
   { key: 'intervention', name: "Fiche d'intervention (espaces verts)", sources: ['gv_interventions'], body: DOC_HEAD + `FICHE D'INTERVENTION
 
 Date : {{fiche.date}} {{fiche.heure}}
@@ -107,7 +110,7 @@ N° d'enregistrement : {{fiche.num}}
 
 Fait le {{date}}
 {{signataire}}` },
-  { key: 'relance', name: 'Message de relance', sources: ['courriers', 'messages', 'demandes'], body: `Objet : RELANCE — {{fiche.objet}}
+  { key: 'relance', name: 'Message de relance', sources: ['courriers', 'demandes'], body: `Objet : RELANCE — {{fiche.objet}}
 
 {{formule_appel}},
 
@@ -119,14 +122,14 @@ Je vous remercie par avance.
 
 {{nom}}
 {{fonction}}` },
-  { key: 'bilan', name: "Bilan d'activité", sources: [], period: true, body: DOC_HEAD + `BILAN D'ACTIVITÉ DE LA SECTION COMMANDEMENT
-Période du {{periode_debut}} au {{periode_fin}}
+  { key: 'bilan', name: "Bilan d'activité", sources: [], period: true, layout: 'cr', body: `N° : [À COMPLÉTER]
+Expéditeur : {{auteur}}
+Destinataire : [À COMPLÉTER : autorité destinataire]
+Objet : bilan d'activité de la section commandement du {{periode_debut}} au {{periode_fin}}
 
 {{bloc.bilan}}
 
-Points marquants : [À COMPLÉTER]
-
-Établi par {{nom}}, le {{date}}` },
+Points marquants : [À COMPLÉTER]` },
   { key: 'passation', name: 'Passation de consignes', sources: [], period: true, body: `PASSATION DE CONSIGNES
 Absence du {{periode_debut}} au {{periode_fin}} — établie le {{date}} par {{nom}}
 
@@ -152,7 +155,10 @@ Absence du {{periode_debut}} au {{periode_fin}} — établie le {{date}} par {{n
 {{bloc.consignes}}
 
 Points de contact : [À COMPLÉTER]` },
-  { key: 'point', name: 'Point de situation', sources: [], period: true, body: DOC_HEAD + `POINT DE SITUATION — {{date}}
+  { key: 'point', name: 'Point de situation', sources: [], period: true, layout: 'cr', body: `N° : [À COMPLÉTER]
+Expéditeur : {{auteur}}
+Destinataire : [À COMPLÉTER : autorité destinataire]
+Objet : point de situation de la section commandement au {{date_courte}}
 
 1. Synthèse
 {{bloc.synthese}}
@@ -170,7 +176,7 @@ Points de contact : [À COMPLÉTER]` },
 {{bloc.bilan}}` },
 ];
 const DOC_VARS = {
-  'date': 'date du jour en toutes lettres', 'date_courte': 'date du jour (JJ/MM/AAAA)', 'lieu_date': '« Orléans, le … » (lieu à adapter)', 'nom': 'nom / fonction de l’utilisateur', 'fonction': 'fonction', 'unite': 'unité', 'signataire': 'bloc signataire',
+  'date': 'date du jour en toutes lettres', 'date_courte': 'date du jour (JJ/MM/AAAA)', 'lieu_date': '« Ville, le … » (ville du profil)', 'nom': 'nom / fonction de l’utilisateur', 'auteur': 'grade, nom et fonction (expéditeur)', 'ville': 'ville (lieu de rédaction)', 'fonction': 'fonction', 'unite': 'unité', 'signataire': 'bloc signataire',
   'formule_appel': 'Madame, Monsieur', 'formule_appel_fin': 'Madame, Monsieur', 'periode_debut': 'début de période', 'periode_fin': 'fin de période',
   'fiche.<champ>': 'champ de la fiche source (ex. fiche.objet)', 'fiche.titre': 'intitulé de la fiche', 'fiche.details': 'liste de tous les champs renseignés',
   'bloc.synthese': 'synthèse quotidienne', 'bloc.urgences': 'urgences et retards', 'bloc.echeances': 'échéances de la période', 'bloc.taches_ouvertes': 'tâches non clôturées',
@@ -225,7 +231,7 @@ function fillTemplate(body, { col, id, from, to }) {
   return body.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, key) => {
     if (key.startsWith('bloc.')) return docBlock(key.slice(5), from || t, to || addDays(t, 7));
     if (key.startsWith('fiche.')) { if (!r) return `[À COMPLÉTER : ${key.slice(6)}]`; const v = ficheValue(col, r, key.slice(6)); return v == null ? `[À COMPLÉTER : ${key.slice(6)}]` : v; }
-    const vars = { date: fmtLong(t), date_courte: fmtD(t), lieu_date: 'Orléans, le ' + fmtLong(t).replace(/^\S+ /, ''), nom: p.nom, fonction: p.fonction, unite: p.unite, signataire: p.signataire, formule_appel: 'Madame, Monsieur', formule_appel_fin: 'Madame, Monsieur', periode_debut: fmtD(from || t), periode_fin: fmtD(to || addDays(t, 7)) };
+    const vars = { date: fmtLong(t), date_courte: fmtD(t), lieu_date: (p.ville || 'Orléans') + ', le ' + fmtLong(t).replace(/^\S+ /, ''), nom: p.nom, ville: p.ville || '', auteur: [[p.grade, p.nom].filter(Boolean).join(' '), p.fonction].filter(Boolean).join(', '), fonction: p.fonction, unite: p.unite, signataire: p.signataire, formule_appel: 'Madame, Monsieur', formule_appel_fin: 'Madame, Monsieur', periode_debut: fmtD(from || t), periode_fin: fmtD(to || addDays(t, 7)) };
     return key in vars ? vars[key] : `[À COMPLÉTER : ${key}]`;
   });
 }
@@ -236,6 +242,7 @@ function renderDocGen(host) {
   if (!st.tplKey && st.col && !st.text) st.tplKey = (T.find(t => t.sources.includes(st.col)) || T[0] || {}).key || '';
   if (st.tplKey && !T.find(t => t.key === st.tplKey) && !st.text) st.tplKey = T[0]?.key || '';
   const tpl = T.find(t => t.key === st.tplKey);
+  if (st.layout === undefined || st.layoutFor !== st.tplKey) { st.layout = tpl ? (tpl.layout || '') : (st.layout || ''); st.layoutFor = st.tplKey; }
   if (tpl && st.col && !tpl.sources.includes(st.col)) { st.col = tpl.sources[0] || ''; st.id = ''; }
   if (tpl && !st.col && tpl.sources.length) st.col = tpl.sources[0];
   if (!st.from) st.from = tpl && tpl.key === 'bilan' ? startOfWeek(today()) : today();
@@ -250,20 +257,22 @@ function renderDocGen(host) {
         <div class="fld"><label>Fiche (données reprises automatiquement)</label><select data-s="id"><option value="">— aucune (mentions à compléter) —</option>${recs.map(r => `<option value="${esc(r.id)}" ${r.id === st.id ? 'selected' : ''}>${esc(short(DEFS[st.col].title(r), 70))}</option>`).join('')}</select></div>` : ''}
       <div class="fld"><label>Période (blocs automatiques)</label><div style="display:flex;gap:6px"><input type="date" data-s="from" value="${esc(st.from)}"><input type="date" data-s="to" value="${esc(st.to)}"></div></div>
       ${tpl && tpl.key === 'bilan' ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-per="w">Semaine</button><button class="btn sm" data-per="m">Mois</button><button class="btn sm" data-per="pm">Mois précédent</button></div>` : ''}
+      <div class="fld"><label>Mise en page</label><select data-lay>${Object.entries(LAYOUTS).map(([k, l]) => `<option value="${k}" ${k === st.layout ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${st.layout ? `<small>Lignes d'en-tête reconnues (en début de texte, avant la première ligne vide) : N°, Expéditeur, Destinataire, Objet, Références, Annexe(s), Pièce(s) jointe(s), Signataire, Fonction, Date.</small>` : ''}</div>
       <button class="btn primary" data-gen>${ic('refresh', 'sm')} Générer / regénérer</button>
       <p class="muted small">Regénérer remplace le texte de droite.</p>
     </div></div>
-    <div class="card"><div class="card-h">${ic('file')} Prévisualisation modifiable <span class="r" style="display:flex;gap:6px"><button class="btn sm" data-copy>${ic('copy', 'sm')} Copier</button><button class="btn sm" data-txt>${ic('download', 'sm')} .txt</button>${st.tplKey === 'passation' ? `<button class="btn sm" data-consigne>${ic('flag', 'sm')} Enregistrer comme consigne</button>` : ''}<button class="btn sm primary" data-print>${ic('printer', 'sm')} Imprimer / PDF</button></span></div>
+    <div class="card"><div class="card-h">${ic('file')} Prévisualisation modifiable <span class="r" style="display:flex;gap:6px"><button class="btn sm" data-copy>${ic('copy', 'sm')} Copier</button><button class="btn sm" data-txt>${ic('download', 'sm')} .txt</button>${odtAvailable(st.layout) ? `<button class="btn sm" data-odt title="Document ODT (LibreOffice / Word) au format du modèle officiel">${ic('download', 'sm')} .odt (modèle officiel)</button>` : ''}${st.tplKey === 'passation' ? `<button class="btn sm" data-consigne>${ic('flag', 'sm')} Enregistrer comme consigne</button>` : ''}<button class="btn sm primary" data-print>${ic('printer', 'sm')} Imprimer / PDF</button></span></div>
       <div class="card-b"><textarea class="doc-area" data-area rows="28" placeholder="Choisissez un modèle puis « Générer ».">${esc(st.text)}</textarea>
       <p class="muted small">${(st.text.match(/\[À COMPLÉTER[^\]]*\]/g) || []).length} mention(s) « À COMPLÉTER » restante(s).</p></div></div>
   </div>`;
   const area = $('[data-area]', host); area.oninput = () => { st.text = area.value; };
-  host.onchange = e => { const k = e.target.dataset.s; if (!k) return; st[k] = e.target.value; if (k === 'tplKey') { st.col = ''; st.id = ''; st.from = ''; st.to = ''; } if (k === 'col') st.id = ''; if (k !== 'from' && k !== 'to') st.auto = true; renderDocGen(host); };
+  host.onchange = e => { if (e.target.dataset.lay !== undefined) { st.layout = e.target.value; renderDocGen(host); return; } const k = e.target.dataset.s; if (!k) return; st[k] = e.target.value; if (k === 'tplKey') { st.col = ''; st.id = ''; st.from = ''; st.to = ''; } if (k === 'col') st.id = ''; if (k !== 'from' && k !== 'to') st.auto = true; renderDocGen(host); };
   $$('[data-per]', host).forEach(b => b.onclick = () => { const t = today(); const p = b.dataset.per; if (p === 'w') { st.from = startOfWeek(t); st.to = addDays(st.from, 6); } else if (p === 'm') { st.from = startOfMonth(t); st.to = endOfMonth(t); } else { st.from = startOfMonth(addMonths(startOfMonth(t), -1)); st.to = endOfMonth(st.from); } st.auto = true; renderDocGen(host); });
   $('[data-gen]', host).onclick = async () => { if (st.text && !(await confirmDlg('Remplacer le texte actuel par une nouvelle génération ?', { ok: 'Regénérer' }))) return; st.auto = true; renderDocGen(host); };
   $('[data-copy]', host).onclick = () => copyText(area.value).then(ok => toast(ok ? 'Texte copié.' : 'Copie impossible : sélectionnez le texte manuellement.', ok ? 'ok' : 'warn'));
   $('[data-txt]', host).onclick = () => download(`PILOTCOM-${(tpl ? tpl.key : 'document')}-${stampName()}.txt`, area.value.replace(/\n/g, '\r\n'));
-  $('[data-print]', host).onclick = () => printHTML(tpl ? tpl.name : (st.title || 'Document'), `<pre>${esc(area.value)}</pre>`, { draft: true });
+  $('[data-print]', host).onclick = () => printHTML(tpl ? tpl.name : (st.title || 'Document'), st.layout ? layoutHTML(st.layout, area.value) : `<pre>${esc(area.value)}</pre>`, { draft: true });
+  const od = $('[data-odt]', host); if (od) od.onclick = () => exportODT(st.layout, area.value);
   const cs = $('[data-consigne]', host); if (cs) cs.onclick = () => { DB.insert('consignes', { date: today(), type: 'Passation (absence)', objet: `Passation de consignes — absence du ${fmtD(st.from)} au ${fmtD(st.to)}`, contenu: area.value, emetteur: 'Adjointe au chef de section', priorite: 'Haute', validite: st.to, statut: 'Active' }); toast('Passation enregistrée dans les consignes actives.'); };
 }
 function renderDocTemplates(host) {
@@ -285,12 +294,13 @@ function editTemplate(i, done) {
   const m = modal({ title: i >= 0 ? 'Modifier le modèle' : 'Nouveau modèle', size: 'xl' });
   m.body.innerHTML = `<div class="form"><div class="fld"><label>Nom du modèle <b class="req">*</b></label><input type="text" data-n value="${esc(t.name)}" maxlength="120"></div>
     <div class="fld"><label>Source de données (facultatif)</label><select data-src><option value="">Aucune</option>${COLS().map(c => `<option value="${c}" ${t.sources[0] === c ? 'selected' : ''}>${esc(DEFS[c].plural)}</option>`).join('')}</select></div>
+    <div class="fld"><label>Mise en page par défaut</label><select data-lay>${Object.entries(LAYOUTS).map(([k, l]) => `<option value="${k}" ${k === (t.layout || '') ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
     <div class="fld full"><label>Texte du modèle</label><textarea class="doc-area" data-b rows="22">${esc(t.body)}</textarea><small>Variables : {{date}}, {{nom}}, {{fiche.objet}}, {{fiche.details}}, {{bloc.urgences}}… (liste complète dans l'onglet Modèles).</small></div></div>`;
   m.foot.innerHTML = `<span class="sp"></span><button class="btn" data-c>Annuler</button><button class="btn primary" data-ok>Enregistrer</button>`;
   m.foot.querySelector('[data-c]').onclick = () => m.close();
   m.foot.querySelector('[data-ok]').onclick = () => {
     const name = $('[data-n]', m.body).value.trim(); if (!name) { toast('Indiquez un nom.', 'err'); return; }
-    const src = $('[data-src]', m.body).value; const nt = Object.assign(t, { name, body: $('[data-b]', m.body).value.slice(0, 50000) });
+    const src = $('[data-src]', m.body).value; const nt = Object.assign(t, { name, body: $('[data-b]', m.body).value.slice(0, 50000), layout: $('[data-lay]', m.body).value });
     if (src) nt.sources = t.sources.includes(src) ? [src].concat(t.sources.filter(x => x !== src)) : [src]; else nt.sources = [];
     if (i < 0) T.push(nt); persistNow(); m.close(); toast('Modèle enregistré.'); done();
   };

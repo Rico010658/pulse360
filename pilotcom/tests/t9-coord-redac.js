@@ -53,7 +53,7 @@ const { open, check, summary } = require('./harness');
   check(rel.includes('RELANCE — Demande de crédits') && rel.includes('au plus tard le'), 'message de relance prérempli depuis le courrier');
   // Fiche d'intervention vide de source => à compléter
   await page.selectOption('[data-s=tplKey]', 'note'); await page.waitForTimeout(100);
-  check((await page.inputValue('[data-area]')).includes('NOTE DE SERVICE'), 'changement de modèle');
+  check((await page.inputValue('[data-area]')).includes('DESTINATAIRES'), 'changement de modèle');
   check((await page.textContent('#content')).includes('mention(s) « À COMPLÉTER »'), 'décompte des mentions à compléter');
   await page.selectOption('[data-s=tplKey]', 'bilan'); await page.waitForTimeout(100);
   await page.click('[data-per=m]'); await page.waitForTimeout(100);

@@ -4,27 +4,47 @@
    ========================================================================== */
 const agentRef = { t: 'ref', ref: 'gv_agents', refFilter: r => r.actif !== false };
 DEFS.gv_agents = {
-  label: 'Agent (espaces verts)', plural: 'Agents espaces verts', page: 'espaces-verts', titleKey: 'libelle', category: 'Espaces verts', newLabel: 'Nouvel agent', agSrc: 'gv',
-  formNotice: 'Ne renseigner que les informations professionnelles strictement nécessaires (identifiant interne, fonction, compétences, habilitations). Aucune donnée personnelle ou médicale.',
-  title: r => (r.matricule ? r.matricule + ' — ' : '') + (r.libelle || ''),
+  label: 'Agent (espaces verts)', plural: 'Agents espaces verts', page: 'espaces-verts', titleKey: 'nom', category: 'Espaces verts', newLabel: 'Nouvel agent', agSrc: 'gv',
+  formNotice: "Identité et informations professionnelles uniquement (grade, nom, prénom, fonction, temps de travail, compétences, habilitations). Aucune donnée médicale ni personnelle étrangère au service.",
+  title: r => gvAgentName(r),
   kindOf: r => r.actif === false ? 'archived' : 'progress',
   fields: [
-    { k: 'matricule', l: 'Identifiant interne', req: true, ph: 'EV-01' },
-    { k: 'libelle', l: "Nom d'usage / libellé", req: true },
+    { k: 'grade', l: 'Grade / corps', ph: 'Ex. : adjoint technique principal', list2: 'gradesGV' },
+    { k: 'nom', l: 'Nom', req: true, max: 80 },
+    { k: 'prenom', l: 'Prénom', req: true, max: 80 },
+    { k: 'matricule', l: 'Identifiant interne', ph: 'Généré si vide (EV-01…)', hint: 'Sert aux exports et aux documents pseudonymisés.' },
     { k: 'fonction', l: 'Fonction', def: 'Agent des espaces verts' },
     { k: 'quotite', l: 'Temps de travail', t: 'select', opts: ['100 %', '90 %', '80 %', '50 %'], def: '100 %' },
+    { k: 'heuresJour', l: 'Heures de travail par jour (à 100 %)', t: 'number', min: 1, max: 12, step: 0.5, def: 7, hint: 'Base de calcul du plan de travail quotidien.' },
+    { k: 'heureDebut', l: 'Heure de prise de service', t: 'time', def: '08:00' },
     { k: 'competences', l: 'Compétences', w: 'full' },
     { k: 'habilitations', l: 'Habilitations / autorisations de conduite d’engins', w: 'full' },
     { k: 'prochainEntretien', l: 'Prochain entretien périodique', t: 'date' },
     { k: 'actif', l: 'Agent en poste', t: 'bool', def: true },
     { k: 'observations', l: 'Observations professionnelles', t: 'textarea' },
+    { k: 'libelle', l: 'Ancien libellé', hidden: true },
   ],
-  cols: ['matricule', 'libelle', 'fonction', 'quotite', 'competences', 'prochainEntretien', 'actif'],
-  sort: 'matricule', sortDir: 1, uniq: ['matricule'], due: ['prochainEntretien'],
-  validate(r) { return { errors: DB.all('gv_agents').some(o => o.id !== r.id && o.matricule === r.matricule) ? ['Identifiant interne déjà utilisé.'] : [] }; },
-  dates: r => r.prochainEntretien && r.actif !== false ? [{ date: r.prochainEntretien, label: 'Entretien périodique : ' + r.libelle, alert: true }] : [],
-  actions: [{ label: 'Programmer un entretien', icon: 'calendar', run: r => openForm('gv_entretiens', null, { agent: r.id, datePrevue: r.prochainEntretien || addDays(today(), 14) }) }],
+  cols: ['grade', 'nom', 'prenom', 'fonction', 'quotite', 'prochainEntretien', 'actif'],
+  sort: 'nom', sortDir: 1, uniq: ['matricule'], due: ['prochainEntretien'],
+  beforeSave(r) {
+    r.nom = String(r.nom || '').trim().toUpperCase();
+    if (!r.matricule) { let n = DB.all('gv_agents').length + 1; const used = new Set(DB.all('gv_agents').filter(o => o.id !== r.id).map(o => o.matricule)); while (used.has('EV-' + pad(n))) n++; r.matricule = 'EV-' + pad(n); }
+  },
+  validate(r) { return { errors: r.matricule && DB.all('gv_agents').some(o => o.id !== r.id && o.matricule === r.matricule) ? ['Identifiant interne déjà utilisé.'] : [] }; },
+  dates: r => r.prochainEntretien && r.actif !== false ? [{ date: r.prochainEntretien, label: 'Entretien périodique : ' + gvAgentName(r), alert: true }] : [],
+  actions: [
+    { label: 'Plan de travail de l’agent', icon: 'calendar', primary: true, run: r => { UI.gvplan = Object.assign(UI.gvplan || {}, { agent: r.id }); go('espaces-verts', 'plan'); } },
+    { label: 'Programmer un entretien', icon: 'calendar', run: r => openForm('gv_entretiens', null, { agent: r.id, datePrevue: r.prochainEntretien || addDays(today(), 14) }) },
+  ],
 };
+/** « Grade Prénom NOM » ; repli sur l'ancien libellé ou l'identifiant. */
+function gvAgentName(r, withGrade = true) {
+  if (!r) return '';
+  const id = [r.prenom, r.nom].filter(Boolean).join(' ');
+  return (id ? (withGrade && r.grade ? r.grade + ' ' : '') + id : (r.libelle || r.matricule || 'Agent'));
+}
+/** Capacité journalière en heures (quotité appliquée). */
+function gvCapacity(a) { return Math.round((+a.heuresJour || 7) * (parseInt(a.quotite || '100', 10) / 100) * 2) / 2; }
 DEFS.gv_interventions = {
   label: 'Intervention', plural: 'Interventions espaces verts', page: 'espaces-verts', titleKey: 'zone', category: 'Espaces verts', newLabel: 'Nouvelle intervention', agSrc: 'gv',
   title: r => (r.nature || 'Intervention') + ' — ' + (r.zone || '') + (r.date ? ' (' + fmtD(r.date) + ')' : ''),
@@ -43,6 +63,7 @@ DEFS.gv_interventions = {
     { k: 'dureeReelle', l: 'Durée réelle (heures)', t: 'number', min: 0, max: 24, step: 0.5 },
     { k: 'anomalie', l: 'Anomalie constatée', t: 'textarea', rows: 2, hint: 'Une anomalie saisie ici crée automatiquement une fiche dans « Anomalies ».' },
     { k: 'modele', l: 'Modèle', hidden: true },
+    { k: 'guide', l: 'Activité du guide saisonnier', hidden: true },
   ],
   cols: ['date', 'heure', 'agent', 'nature', 'zone', 'duree', 'statut'],
   filters: ['statut', 'agent', 'nature', 'zone'], dateKey: 'date', sort: 'date', due: ['date'],
@@ -56,7 +77,7 @@ DEFS.gv_interventions = {
   beforeSave(r) { if (statusKind('gv_interventions', r.statut) === 'done' && !r.dureeReelle && r.duree) r.dureeReelle = r.duree; },
   afterSave(r, old) {
     if (r.anomalie && (!old || old.anomalie !== r.anomalie) && !DB.all('gv_anomalies').some(a => a.intervention === r.id && a.description === r.anomalie)) {
-      DB.insert('gv_anomalies', { date: r.date, zone: r.zone, description: r.anomalie, gravite: 'Moyenne', signalePar: DB.title('gv_agents', r.agent), statut: 'Ouverte', intervention: r.id }, { auto: true });
+      DB.insert('gv_anomalies', { date: r.date, zone: r.zone, description: r.anomalie, gravite: 'Moyenne', signalePar: gvAgentName(DB.get('gv_agents', r.agent)), statut: 'Ouverte', intervention: r.id }, { auto: true });
       toast('Anomalie reportée automatiquement dans le registre des anomalies.', 'info');
     }
   },
@@ -192,7 +213,7 @@ function generateFromModels(days, models) {
 function renderGvPlanning(host) {
   UI.gvw = UI.gvw || startOfWeek(today());
   const days = rangeDays(UI.gvw, addDays(UI.gvw, 6));
-  const agents = DB.all('gv_agents').filter(a => a.actif !== false).sort((a, b) => String(a.matricule).localeCompare(b.matricule));
+  const agents = DB.all('gv_agents').filter(a => a.actif !== false).sort((a, b) => gvAgentName(a, false).localeCompare(gvAgentName(b, false)));
   const its = agendaItems(days[0], days[6]).filter(i => i.col === 'gv_interventions' || i.col === 'gv_modeles');
   const agentOf = i => (DB.get(i.col, i.id) || {}).agent || '';
   const cell = (a, d) => {
@@ -204,7 +225,7 @@ function renderGvPlanning(host) {
   host.innerHTML = `<div class="cal-h no-print"><button class="btn" data-w="-7">${ic('left', 'sm')}</button><button class="btn" data-w="0">Cette semaine</button><button class="btn" data-w="7">${ic('right', 'sm')}</button><h2>Semaine ${weekNum(UI.gvw)} — ${fmtD(days[0])} au ${fmtD(days[6])}</h2>
     <span style="margin-left:auto;display:flex;gap:6px"><button class="btn" data-gen>${ic('refresh', 'sm')} Générer depuis les modèles (30 j)</button><button class="btn" data-print>${ic('printer', 'sm')} Imprimer</button></span></div>
     <p class="muted small no-print">Cliquez sur une case vide pour planifier une intervention ; les occurrences en italique proviennent des modèles récurrents (non encore générées).</p>
-    ${agents.length ? `<div class="tbl-wrap"><table class="pg" id="gvpg"><thead><tr><th>Agent</th>${days.map(d => `<th class="${d === today() ? 'k-blue' : ''}">${JOURS[pd(d).getDay()].slice(0, 3)}. ${fmtD(d).slice(0, 5)}</th>`).join('')}</tr></thead><tbody>${agents.map(a => `<tr><th>${esc(a.matricule)}<br><span class="muted small">${esc(a.libelle)}</span></th>${days.map(d => cell(a, d)).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Créez d’abord les fiches agents (onglet « Agents »).</div>'}
+    ${agents.length ? `<div class="tbl-wrap"><table class="pg" id="gvpg"><thead><tr><th>Agent</th>${days.map(d => `<th class="${d === today() ? 'k-blue' : ''}">${JOURS[pd(d).getDay()].slice(0, 3)}. ${fmtD(d).slice(0, 5)}</th>`).join('')}</tr></thead><tbody>${agents.map(a => `<tr><th>${esc(gvAgentName(a, false))}<br><span class="muted small">${esc(a.grade || a.fonction || '')}</span></th>${days.map(d => cell(a, d)).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Créez d’abord les fiches agents (onglet « Agents »).</div>'}
     ${unassigned.length ? `<div class="notice warn" style="margin-top:10px">${ic('alert')}<div>${plural(unassigned.length, 'intervention')} sans agent affecté cette semaine : ${unassigned.map(i => esc(fmtD(i.date) + ' ' + i.title)).join(' ; ')}</div></div>` : ''}`;
   $$('[data-w]', host).forEach(b => b.onclick = () => { UI.gvw = b.dataset.w === '0' ? startOfWeek(today()) : addDays(UI.gvw, +b.dataset.w); renderGvPlanning(host); });
   $('[data-gen]', host).onclick = () => { const n = generateFromModels(30); toast(n ? plural(n, 'intervention') + ' générée(s) à partir des modèles.' : 'Aucune nouvelle intervention à générer.', n ? 'ok' : 'info'); renderGvPlanning(host); };
@@ -266,6 +287,7 @@ registerPage({
   count: () => cached('cnt.gv', () => allAlerts().filter(a => a.col && a.col.startsWith('gv_') && (a.type === 'late' || a.type === 'conflict')).length),
   kpi: () => { const t = today(); return { v: DB.all('gv_interventions').filter(i => i.date >= startOfWeek(t) && i.date <= addDays(startOfWeek(t), 6)).length, l: 'interventions cette semaine' }; },
   tabs: [
+    { id: 'plan', label: 'Plan de travail du jour', icon: 'spark', render: renderGvPlan },
     { id: 'planning', label: 'Planning', icon: 'calendar', render: renderGvPlanning },
     { id: 'interventions', label: 'Interventions', icon: 'wrench', col: 'gv_interventions', opts: { extraBtns: [{ label: 'Générer depuis les modèles', icon: 'refresh', run: () => { const n = generateFromModels(30); toast(plural(n, 'intervention') + ' générée(s).', n ? 'ok' : 'info'); rerender(); } }] } },
     { id: 'agents', label: 'Agents', icon: 'users', col: 'gv_agents' },
@@ -275,6 +297,7 @@ registerPage({
     { id: 'equipements', label: 'Équipements', col: 'gv_equipements' },
     { id: 'fournitures', label: 'Fournitures', col: 'gv_fournitures' },
     { id: 'modeles', label: 'Interventions récurrentes', icon: 'repeat', col: 'gv_modeles', notice: "Les modèles apparaissent automatiquement dans l'agenda et le planning (en italique). « Générer » crée les interventions réelles pour les 30 prochains jours, sans doublon." },
+    { id: 'guide', label: 'Guide saisonnier', icon: 'book', render: renderGvGuide },
     { id: 'bilan', label: "Bilan d'activité", icon: 'chart', render: renderGvBilan },
   ],
 });

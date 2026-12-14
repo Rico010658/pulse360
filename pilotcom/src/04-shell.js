@@ -37,7 +37,7 @@ function buildShell() {
 function quickCreateItems() {
   const it = [
     { label: 'Nouvelle tâche', icon: 'checksq', col: 'tasks' }, { label: 'Nouvel événement / réunion', icon: 'calendar', col: 'events' },
-    { label: 'Nouveau courrier', icon: 'mail', col: 'courriers' }, { label: 'Nouveau message organique', icon: 'msg', col: 'messages' },
+    { label: 'Nouveau courrier', icon: 'mail', col: 'courriers' },
     { label: 'Réservation de véhicule', icon: 'car', col: 'reservations' }, { label: 'Nouveau colis / pli', icon: 'send', col: 'colis' },
     { label: 'Nouvelle consigne', icon: 'flag', col: 'consignes' },
   ].filter(x => DEFS[x.col]);

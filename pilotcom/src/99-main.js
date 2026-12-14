@@ -3,6 +3,7 @@
    ========================================================================== */
 function boot() {
   loadState();
+  if (typeof runMigrations === 'function') runMigrations();
   buildShell();
   initKeys();
   if (typeof initTooltips === 'function') initTooltips();

@@ -26,12 +26,17 @@
 Construction :
 
 ```
-python3 build.py            # produit PILOTCOM.html
+python3 build.py dist/PILOTCOM.html          # version de service, avec les modèles ODT de modeles/
+python3 build.py PILOTCOM.html --sans-modeles # version publiée dans le dépôt, sans modèle institutionnel
 ```
+
+### Modèles ODT (compte rendu, note de service)
+
+Les trames officielles sont lues dans `modeles/compte_rendu.odt` et `modeles/note_de_service.odt`, puis embarquées dans le fichier HTML. Le dossier `modeles/` et le dossier `dist/` sont exclus du dépôt (`.gitignore`), car le dépôt est public. À l'intégration, la vignette, `settings.xml` (paramètres d'imprimante du poste) et les entrées absentes du manifeste sont retirées. Sans ces fichiers, la mise en page « modèle officiel » reste disponible à l'impression, mais l'export `.odt` est masqué.
 
 ## Tests
 
-Les tests Playwright avec Chromium couvrent un module chacun, de `t1` à `t11` :
+Les tests Playwright avec Chromium couvrent un module chacun, de `t1` à `t12` (`t12` : export ODT, vérifié par conversion avec LibreOffice `soffice`, et plan de travail des espaces verts) :
 
 ```
 node tests/t11-data-settings.js PILOTCOM.html

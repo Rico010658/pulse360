@@ -380,11 +380,24 @@ kbd{display:inline-block;padding:1px 6px;border:1px solid var(--bd);border-botto
 .help p{margin:0 0 8px}
 .mfoot:empty{display:none}
 
+/* ---------- Impression au format des modèles ODT (compte rendu, note de service) ---------- */
+.odt-doc{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000;line-height:1.35}
+.odt-doc .odt-h{width:100%;border:0;margin-bottom:14pt}.odt-doc .odt-h td{border:0;vertical-align:top;padding:0}
+.odt-doc .odt-logo{height:70px;display:block;margin-bottom:4pt}.odt-doc .odt-unit{font-size:9pt;font-weight:bold}
+.odt-doc .odt-r{text-align:right;white-space:nowrap}
+.odt-doc .odt-exp{margin:10pt 0 14pt 45%}.odt-doc .odt-obj{margin:10pt 0}
+.odt-doc .odt-title{text-align:center;font-size:14pt;margin:8pt 0 14pt}
+.odt-doc .odt-refs{border:0;margin-bottom:12pt}.odt-doc .odt-refs td{border:0;padding:1pt 8pt 1pt 0;vertical-align:top}
+.odt-doc .odt-body p{margin:0 0 3pt;text-align:justify;white-space:pre-wrap}
+.odt-doc .odt-sign{margin:24pt 0 0 55%;text-align:center}
+.odt-doc .odt-foot{margin-top:28pt;border-top:1px solid #000;padding-top:4pt;font-size:8pt;text-align:center}
+
 </style>
 </head>
 <body>
 <noscript>PILOT'COM nécessite JavaScript, exécuté localement dans votre navigateur (aucune connexion réseau).</noscript>
 <script>
+const ODT_MODELS = {};
 'use strict';
 /* ==========================================================================
    PILOT'COM — Assistant de pilotage et de gestion du commandement
@@ -506,8 +519,9 @@ const DEFAULT_LISTS = {
   services: ['Section commandement', 'État-major', 'Bureau ressources humaines', 'Bureau logistique', 'Bureau finances', 'Bureau communication', "Centre d'opérations", 'Service des systèmes d\'information', 'Groupement départemental', 'Unité extérieure'],
   responsables: ['Chef de section', 'Adjointe au chef de section', 'Secrétariat SC', 'Gestionnaire logistique', 'Référent espaces verts'],
   typesEvenements: ['Réunion', 'Rendez-vous', 'Échéance administrative', 'Événement', 'Rappel', 'Formation'],
-  gvNatures: ['Tonte', 'Taille de haies', 'Désherbage', 'Arrosage', 'Élagage', 'Ramassage des feuilles', 'Plantation', 'Entretien du matériel', 'Nettoyage des abords'],
-  zonesGV: ["Cour d'honneur", 'Parc nord', 'Abords bâtiment A', 'Parking principal', 'Espace logements', 'Haies périphériques'],
+  gvNatures: ['Tonte', 'Taille de haies', 'Débroussaillage', 'Désherbage', 'Arrosage', 'Élagage', 'Ramassage des feuilles', 'Plantation', 'Paillage', 'Scarification / aération', 'Traitement des déchets verts', 'Mise en valeur (cérémonie)', 'Déneigement / salage', 'Nettoyage des abords', 'Tour de surveillance des infrastructures', 'Entretien 1er niveau véhicules', 'Nettoyage de véhicule', 'Manutention', 'Vérification de logement', 'Entretien du matériel', 'Établissement de devis'],
+  zonesGV: ["Cour d'honneur", 'Parc nord', 'Abords bâtiment A', 'Parking principal', 'Espace logements', 'Haies périphériques', 'Clôture périphérique', 'Poste de garde / accès', 'Parc automobile SC', 'Logements stagiaires / GAV', 'Atelier / local matériel', 'Ensemble du site'],
+  gradesGV: ['Adjoint technique', 'Adjoint technique principal de 2e classe', 'Adjoint technique principal de 1re classe', 'Agent contractuel', 'Ouvrier de l’État'],
   typesAbsence: ['Congé annuel', 'Formation', 'Récupération', 'Absence autorisée', 'Autre'],
   typesActes: ['Arrêté', 'Décision', 'Délégation de signature', 'Note de service', 'Instruction', 'Ordre de mission', 'Autre'],
   creneaux: ['Journée', 'Matin', 'Après-midi'],
@@ -522,7 +536,7 @@ const DEFAULT_LISTS = {
 };
 const LIST_LABELS = {
   categories: 'Catégories de tâches', priorites: 'Priorités', services: 'Services', responsables: 'Responsables / intervenants',
-  typesEvenements: "Types d'événements", gvNatures: "Natures d'interventions (espaces verts)", zonesGV: 'Zones (espaces verts)',
+  typesEvenements: "Types d'événements", gvNatures: "Natures d'interventions (espaces verts)", zonesGV: 'Zones (espaces verts)', gradesGV: 'Grades / corps (espaces verts)',
   typesAbsence: "Types d'absence", typesActes: "Natures d'actes (RAA)", creneaux: 'Créneaux de permanence', postesPermanence: 'Postes de permanence',
   catMateriel: 'Catégories de matériel', catControle: 'Catégories de contrôle', typesVehicule: 'Types de véhicule',
   typesLogement: 'Types de logement', categoriesHeb: "Catégories d'hébergés", typesPli: 'Types de plis (vaguemestre)', typesReunion: 'Types de réunion',
@@ -536,11 +550,11 @@ let BOOT = { firstRun: false, storageOK: true, storageErr: null, corrupt: false 
 
 function defaultSettings() {
   return {
-    profile: { nom: 'Adjointe au chef de section', fonction: 'Adjointe au chef de la section commandement', unite: 'Région de gendarmerie (données fictives)', signataire: 'Le chef de la section commandement' },
+    profile: { nom: 'Adjointe au chef de section', fonction: 'Adjointe au chef de la section commandement', unite: 'Région de gendarmerie (données fictives)', signataire: 'Le chef de la section commandement', grade: '', ville: 'Orléans', adresse: '', tel: '', fax: '', mail: '' },
     theme: 'light', compact: false, sideCollapsed: false,
     lists: clone(DEFAULT_LISTS), statuses: {}, hiddenPages: [],
     dash: null,
-    alerts: { soon: 7, courrierRelance: 10, colisAttente: 2, restitution: 7, backupDays: 7, kmMarge: 1000, messageRelance: 5 },
+    alerts: { soon: 7, courrierRelance: 10, colisAttente: 2, restitution: 7, backupDays: 7, kmMarge: 1000, demandeRelance: 5 },
     courrierFormat: '{SENS}-{AAAA}-{N:4}',
     taskTemplates: null, checklists: null, customFields: {}, docTemplates: null,
     lock: null, lockMinutes: 0,
@@ -584,6 +598,8 @@ function mergeSettings(base, inc) {
   }
   return base;
 }
+/** Collections de modules retirés : conservées telles quelles (sauvegardes) mais plus affichées. */
+const LEGACY_COLS = ['messages'];
 function sanitizeState(raw) {
   if (!raw || typeof raw !== 'object' || raw.app !== 'PILOTCOM' || !raw.data || typeof raw.data !== 'object') throw new Error("Le fichier n'est pas une sauvegarde PILOT'COM valide.");
   const st = defaultState();
@@ -592,7 +608,7 @@ function sanitizeState(raw) {
   st.rev = Number(clean.rev) || 0;
   st.settings = mergeSettings(defaultSettings(), clean.settings || {});
   for (const col of Object.keys(clean.data || {})) {
-    if (!DEFS[col] || !Array.isArray(clean.data[col])) continue;
+    if (!Array.isArray(clean.data[col]) || (!DEFS[col] && !LEGACY_COLS.includes(col))) continue;
     const seen = new Set();
     st.data[col] = clean.data[col].map(sanitizeRecord).filter(r => r && !seen.has(r.id) && seen.add(r.id));
   }
@@ -1306,7 +1322,7 @@ function buildShell() {
 function quickCreateItems() {
   const it = [
     { label: 'Nouvelle tâche', icon: 'checksq', col: 'tasks' }, { label: 'Nouvel événement / réunion', icon: 'calendar', col: 'events' },
-    { label: 'Nouveau courrier', icon: 'mail', col: 'courriers' }, { label: 'Nouveau message organique', icon: 'msg', col: 'messages' },
+    { label: 'Nouveau courrier', icon: 'mail', col: 'courriers' },
     { label: 'Réservation de véhicule', icon: 'car', col: 'reservations' }, { label: 'Nouveau colis / pli', icon: 'send', col: 'colis' },
     { label: 'Nouvelle consigne', icon: 'flag', col: 'consignes' },
   ].filter(x => DEFS[x.col]);
@@ -2078,8 +2094,7 @@ registerPage({
 });
 
 /* ==========================================================================
-   Module 20 : registre du courrier (arrivée / départ) et suivi des messageries
-   organiques (saisie manuelle, aucune connexion aux messageries institutionnelles).
+   Module 20 : registre du courrier (arrivée / départ), numérotation, relances.
    ========================================================================== */
 function courrierNumber(r) {
   const fmt = S.settings.courrierFormat || '{SENS}-{AAAA}-{N:4}';
@@ -2172,91 +2187,53 @@ registerPage({
   ],
 });
 
-/* ---------- Messageries organiques ---------- */
-DEFS.messages = {
-  label: 'Message organique', plural: 'Messages organiques', page: 'messages', titleKey: 'objet', category: 'Administratif', newLabel: 'Enregistrer un message', agSrc: 'ech',
-  formNotice: "Saisie manuelle des seuls éléments de suivi. PILOT'COM ne se connecte à aucune messagerie et ne récupère aucun contenu automatiquement.",
-  title: r => (r.refMessage ? r.refMessage + ' — ' : '') + (r.objet || '(sans objet)'),
-  statuses: [['À traiter', 'todo'], ['En cours', 'progress'], ['Transmis pour attribution', 'waiting'], ['En attente de réponse', 'waiting'], ['En attente de validation', 'validation'], ['Traité', 'done'], ['Archivé', 'archived']],
-  fields: [
-    { k: 'dateReception', l: 'Date de réception', t: 'date', req: true, def: () => today() },
-    { k: 'service', l: 'Service (classement)', t: 'select', list: 'services', req: true },
-    { k: 'refMessage', l: 'Référence du message' },
-    { k: 'expediteur', l: 'Émetteur', list2: 'services' },
-    { k: 'objet', l: 'Objet', req: true, w: 'full' },
-    { k: 'actionRequise', l: 'Action requise', t: 'textarea', rows: 2 },
-    { k: 'statut', l: 'Statut', t: 'status', req: true },
-    { k: 'echeance', l: 'Échéance', t: 'date' },
-    { k: 'transmisA', l: 'Transmis à', list2: 'services' },
-    { k: 'dateTransmission', l: 'Date de transmission', t: 'date' },
-    { k: 'dateReponse', l: 'Date de réponse', t: 'date' },
-    { k: 'refArchivage', l: "Référence d'archivage" },
-    { k: 'observations', l: 'Observations / réponse apportée', t: 'textarea' },
-    { k: 'relances', l: 'Relances', t: 'comments', hidden: true },
-  ],
-  cols: ['dateReception', 'refMessage', 'objet', 'service', 'transmisA', 'echeance', 'statut'],
-  filters: ['statut', 'service'], dateKey: 'dateReception', sort: 'dateReception', due: ['echeance'],
-  ranges: [['dateReception', 'dateTransmission', 'La transmission ne peut précéder la réception'], ['dateReception', 'dateReponse', 'La réponse ne peut précéder la réception']],
-  beforeSave(r) { if (statusKind('messages', r.statut) === 'done' && !r.dateReponse) r.dateReponse = today(); },
-  dates: r => r.echeance ? [{ date: r.echeance, label: 'Message : ' + r.objet, alert: true }] : [],
-  alerts(r) {
-    const d = +S.settings.alerts.messageRelance || 5; const last = [(r.relances || []).map(x => x.ts.slice(0, 10)).sort().pop(), r.dateTransmission, r.dateReception].filter(Boolean).sort().pop();
-    if (recKind('messages', r) === 'waiting' && last && dDiff(today(), last) >= d) return [{ type: 'noreply', sev: 'yellow', title: 'Sans réponse : ' + r.objet, date: last, detail: `Transmis / en attente depuis le ${fmtD(last)}${r.transmisA ? ' — ' + r.transmisA : ''}` }];
-    return [];
-  },
-  checks(r) { const o = []; if (r.transmisA && !r.dateTransmission) o.push('Message transmis sans date de transmission'); return o; },
-  incomplete: r => r.actionRequise && !r.echeance && !isDone('messages', r) ? ['échéance de l’action requise'] : [],
-  actions: [
-    { label: 'Créer une tâche', icon: 'checksq', primary: true, show: r => !isDone('messages', r), run: r => taskFromRecord('messages', r, { titre: 'Message : ' + r.objet, description: r.actionRequise || '', echeance: r.echeance || addDays(today(), 3), refDoc: r.refMessage || '' }) },
-    { label: 'Transmettre', icon: 'send', show: r => !isDone('messages', r), run: r => transmitMessage(r) },
-    { label: 'Relancer', icon: 'postpone', show: r => recKind('messages', r) === 'waiting', run: r => relanceRecord('messages', r) },
-    { label: 'Marquer comme traité', icon: 'check', show: r => !isDone('messages', r), run: r => { DB.patch('messages', r.id, { statut: firstStatus('messages', 'done'), dateReponse: r.dateReponse || today() }, { action: 'Traitement' }); toast('Message traité.'); rerender(); } },
-  ],
-};
-async function transmitMessage(r) {
-  const v = await formDlg('Transmettre le message', [{ k: 'transmisA', l: 'Transmis à', t: 'select', list: 'services', req: true }, { k: 'dateTransmission', l: 'Date de transmission', t: 'date', req: true }, { k: 'echeance', l: 'Réponse attendue pour le', t: 'date' }], { dateTransmission: today(), echeance: r.echeance });
-  if (!v) return;
-  DB.patch('messages', r.id, { ...v, statut: 'Transmis pour attribution' }, { action: 'Transmission' }); toast('Transmission enregistrée.'); rerender();
-}
-registerPage({
-  id: 'messages', label: 'Messageries organiques', icon: 'msg', group: 'Missions', order: 11,
-  notice: "Suivi administratif manuel des messages nécessitant une action. Aucune connexion aux messageries institutionnelles, aucune récupération automatique de contenu.",
-  count: () => cached('cnt.msg', () => DB.all('messages').filter(r => recKind('messages', r) === 'todo').length),
-  kpi: () => ({ v: DB.all('messages').filter(r => !isDone('messages', r)).length, l: 'messages à suivre' }),
-  tabs: [
-    { id: 'atraiter', label: 'À traiter', icon: 'flag', col: 'messages', opts: { key: 'msg-t', filter: r => !isDone('messages', r) } },
-    { id: 'tous', label: 'Tous les messages', icon: 'list', col: 'messages' },
-    { id: 'transmis', label: 'Transmissions & réponses', icon: 'send', col: 'messages', opts: { key: 'msg-tr', filter: r => !!r.transmisA, cols: ['dateReception', 'objet', 'transmisA', 'dateTransmission', 'echeance', 'dateReponse', 'statut'] } },
-  ],
-});
-
 /* ==========================================================================
    Module 21 : management de l'équipe des espaces verts.
    Fiches agents limitées aux informations professionnelles nécessaires.
    ========================================================================== */
 const agentRef = { t: 'ref', ref: 'gv_agents', refFilter: r => r.actif !== false };
 DEFS.gv_agents = {
-  label: 'Agent (espaces verts)', plural: 'Agents espaces verts', page: 'espaces-verts', titleKey: 'libelle', category: 'Espaces verts', newLabel: 'Nouvel agent', agSrc: 'gv',
-  formNotice: 'Ne renseigner que les informations professionnelles strictement nécessaires (identifiant interne, fonction, compétences, habilitations). Aucune donnée personnelle ou médicale.',
-  title: r => (r.matricule ? r.matricule + ' — ' : '') + (r.libelle || ''),
+  label: 'Agent (espaces verts)', plural: 'Agents espaces verts', page: 'espaces-verts', titleKey: 'nom', category: 'Espaces verts', newLabel: 'Nouvel agent', agSrc: 'gv',
+  formNotice: "Identité et informations professionnelles uniquement (grade, nom, prénom, fonction, temps de travail, compétences, habilitations). Aucune donnée médicale ni personnelle étrangère au service.",
+  title: r => gvAgentName(r),
   kindOf: r => r.actif === false ? 'archived' : 'progress',
   fields: [
-    { k: 'matricule', l: 'Identifiant interne', req: true, ph: 'EV-01' },
-    { k: 'libelle', l: "Nom d'usage / libellé", req: true },
+    { k: 'grade', l: 'Grade / corps', ph: 'Ex. : adjoint technique principal', list2: 'gradesGV' },
+    { k: 'nom', l: 'Nom', req: true, max: 80 },
+    { k: 'prenom', l: 'Prénom', req: true, max: 80 },
+    { k: 'matricule', l: 'Identifiant interne', ph: 'Généré si vide (EV-01…)', hint: 'Sert aux exports et aux documents pseudonymisés.' },
     { k: 'fonction', l: 'Fonction', def: 'Agent des espaces verts' },
     { k: 'quotite', l: 'Temps de travail', t: 'select', opts: ['100 %', '90 %', '80 %', '50 %'], def: '100 %' },
+    { k: 'heuresJour', l: 'Heures de travail par jour (à 100 %)', t: 'number', min: 1, max: 12, step: 0.5, def: 7, hint: 'Base de calcul du plan de travail quotidien.' },
+    { k: 'heureDebut', l: 'Heure de prise de service', t: 'time', def: '08:00' },
     { k: 'competences', l: 'Compétences', w: 'full' },
     { k: 'habilitations', l: 'Habilitations / autorisations de conduite d’engins', w: 'full' },
     { k: 'prochainEntretien', l: 'Prochain entretien périodique', t: 'date' },
     { k: 'actif', l: 'Agent en poste', t: 'bool', def: true },
     { k: 'observations', l: 'Observations professionnelles', t: 'textarea' },
+    { k: 'libelle', l: 'Ancien libellé', hidden: true },
   ],
-  cols: ['matricule', 'libelle', 'fonction', 'quotite', 'competences', 'prochainEntretien', 'actif'],
-  sort: 'matricule', sortDir: 1, uniq: ['matricule'], due: ['prochainEntretien'],
-  validate(r) { return { errors: DB.all('gv_agents').some(o => o.id !== r.id && o.matricule === r.matricule) ? ['Identifiant interne déjà utilisé.'] : [] }; },
-  dates: r => r.prochainEntretien && r.actif !== false ? [{ date: r.prochainEntretien, label: 'Entretien périodique : ' + r.libelle, alert: true }] : [],
-  actions: [{ label: 'Programmer un entretien', icon: 'calendar', run: r => openForm('gv_entretiens', null, { agent: r.id, datePrevue: r.prochainEntretien || addDays(today(), 14) }) }],
+  cols: ['grade', 'nom', 'prenom', 'fonction', 'quotite', 'prochainEntretien', 'actif'],
+  sort: 'nom', sortDir: 1, uniq: ['matricule'], due: ['prochainEntretien'],
+  beforeSave(r) {
+    r.nom = String(r.nom || '').trim().toUpperCase();
+    if (!r.matricule) { let n = DB.all('gv_agents').length + 1; const used = new Set(DB.all('gv_agents').filter(o => o.id !== r.id).map(o => o.matricule)); while (used.has('EV-' + pad(n))) n++; r.matricule = 'EV-' + pad(n); }
+  },
+  validate(r) { return { errors: r.matricule && DB.all('gv_agents').some(o => o.id !== r.id && o.matricule === r.matricule) ? ['Identifiant interne déjà utilisé.'] : [] }; },
+  dates: r => r.prochainEntretien && r.actif !== false ? [{ date: r.prochainEntretien, label: 'Entretien périodique : ' + gvAgentName(r), alert: true }] : [],
+  actions: [
+    { label: 'Plan de travail de l’agent', icon: 'calendar', primary: true, run: r => { UI.gvplan = Object.assign(UI.gvplan || {}, { agent: r.id }); go('espaces-verts', 'plan'); } },
+    { label: 'Programmer un entretien', icon: 'calendar', run: r => openForm('gv_entretiens', null, { agent: r.id, datePrevue: r.prochainEntretien || addDays(today(), 14) }) },
+  ],
 };
+/** « Grade Prénom NOM » ; repli sur l'ancien libellé ou l'identifiant. */
+function gvAgentName(r, withGrade = true) {
+  if (!r) return '';
+  const id = [r.prenom, r.nom].filter(Boolean).join(' ');
+  return (id ? (withGrade && r.grade ? r.grade + ' ' : '') + id : (r.libelle || r.matricule || 'Agent'));
+}
+/** Capacité journalière en heures (quotité appliquée). */
+function gvCapacity(a) { return Math.round((+a.heuresJour || 7) * (parseInt(a.quotite || '100', 10) / 100) * 2) / 2; }
 DEFS.gv_interventions = {
   label: 'Intervention', plural: 'Interventions espaces verts', page: 'espaces-verts', titleKey: 'zone', category: 'Espaces verts', newLabel: 'Nouvelle intervention', agSrc: 'gv',
   title: r => (r.nature || 'Intervention') + ' — ' + (r.zone || '') + (r.date ? ' (' + fmtD(r.date) + ')' : ''),
@@ -2275,6 +2252,7 @@ DEFS.gv_interventions = {
     { k: 'dureeReelle', l: 'Durée réelle (heures)', t: 'number', min: 0, max: 24, step: 0.5 },
     { k: 'anomalie', l: 'Anomalie constatée', t: 'textarea', rows: 2, hint: 'Une anomalie saisie ici crée automatiquement une fiche dans « Anomalies ».' },
     { k: 'modele', l: 'Modèle', hidden: true },
+    { k: 'guide', l: 'Activité du guide saisonnier', hidden: true },
   ],
   cols: ['date', 'heure', 'agent', 'nature', 'zone', 'duree', 'statut'],
   filters: ['statut', 'agent', 'nature', 'zone'], dateKey: 'date', sort: 'date', due: ['date'],
@@ -2288,7 +2266,7 @@ DEFS.gv_interventions = {
   beforeSave(r) { if (statusKind('gv_interventions', r.statut) === 'done' && !r.dureeReelle && r.duree) r.dureeReelle = r.duree; },
   afterSave(r, old) {
     if (r.anomalie && (!old || old.anomalie !== r.anomalie) && !DB.all('gv_anomalies').some(a => a.intervention === r.id && a.description === r.anomalie)) {
-      DB.insert('gv_anomalies', { date: r.date, zone: r.zone, description: r.anomalie, gravite: 'Moyenne', signalePar: DB.title('gv_agents', r.agent), statut: 'Ouverte', intervention: r.id }, { auto: true });
+      DB.insert('gv_anomalies', { date: r.date, zone: r.zone, description: r.anomalie, gravite: 'Moyenne', signalePar: gvAgentName(DB.get('gv_agents', r.agent)), statut: 'Ouverte', intervention: r.id }, { auto: true });
       toast('Anomalie reportée automatiquement dans le registre des anomalies.', 'info');
     }
   },
@@ -2424,7 +2402,7 @@ function generateFromModels(days, models) {
 function renderGvPlanning(host) {
   UI.gvw = UI.gvw || startOfWeek(today());
   const days = rangeDays(UI.gvw, addDays(UI.gvw, 6));
-  const agents = DB.all('gv_agents').filter(a => a.actif !== false).sort((a, b) => String(a.matricule).localeCompare(b.matricule));
+  const agents = DB.all('gv_agents').filter(a => a.actif !== false).sort((a, b) => gvAgentName(a, false).localeCompare(gvAgentName(b, false)));
   const its = agendaItems(days[0], days[6]).filter(i => i.col === 'gv_interventions' || i.col === 'gv_modeles');
   const agentOf = i => (DB.get(i.col, i.id) || {}).agent || '';
   const cell = (a, d) => {
@@ -2436,7 +2414,7 @@ function renderGvPlanning(host) {
   host.innerHTML = `<div class="cal-h no-print"><button class="btn" data-w="-7">${ic('left', 'sm')}</button><button class="btn" data-w="0">Cette semaine</button><button class="btn" data-w="7">${ic('right', 'sm')}</button><h2>Semaine ${weekNum(UI.gvw)} — ${fmtD(days[0])} au ${fmtD(days[6])}</h2>
     <span style="margin-left:auto;display:flex;gap:6px"><button class="btn" data-gen>${ic('refresh', 'sm')} Générer depuis les modèles (30 j)</button><button class="btn" data-print>${ic('printer', 'sm')} Imprimer</button></span></div>
     <p class="muted small no-print">Cliquez sur une case vide pour planifier une intervention ; les occurrences en italique proviennent des modèles récurrents (non encore générées).</p>
-    ${agents.length ? `<div class="tbl-wrap"><table class="pg" id="gvpg"><thead><tr><th>Agent</th>${days.map(d => `<th class="${d === today() ? 'k-blue' : ''}">${JOURS[pd(d).getDay()].slice(0, 3)}. ${fmtD(d).slice(0, 5)}</th>`).join('')}</tr></thead><tbody>${agents.map(a => `<tr><th>${esc(a.matricule)}<br><span class="muted small">${esc(a.libelle)}</span></th>${days.map(d => cell(a, d)).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Créez d’abord les fiches agents (onglet « Agents »).</div>'}
+    ${agents.length ? `<div class="tbl-wrap"><table class="pg" id="gvpg"><thead><tr><th>Agent</th>${days.map(d => `<th class="${d === today() ? 'k-blue' : ''}">${JOURS[pd(d).getDay()].slice(0, 3)}. ${fmtD(d).slice(0, 5)}</th>`).join('')}</tr></thead><tbody>${agents.map(a => `<tr><th>${esc(gvAgentName(a, false))}<br><span class="muted small">${esc(a.grade || a.fonction || '')}</span></th>${days.map(d => cell(a, d)).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Créez d’abord les fiches agents (onglet « Agents »).</div>'}
     ${unassigned.length ? `<div class="notice warn" style="margin-top:10px">${ic('alert')}<div>${plural(unassigned.length, 'intervention')} sans agent affecté cette semaine : ${unassigned.map(i => esc(fmtD(i.date) + ' ' + i.title)).join(' ; ')}</div></div>` : ''}`;
   $$('[data-w]', host).forEach(b => b.onclick = () => { UI.gvw = b.dataset.w === '0' ? startOfWeek(today()) : addDays(UI.gvw, +b.dataset.w); renderGvPlanning(host); });
   $('[data-gen]', host).onclick = () => { const n = generateFromModels(30); toast(n ? plural(n, 'intervention') + ' générée(s) à partir des modèles.' : 'Aucune nouvelle intervention à générer.', n ? 'ok' : 'info'); renderGvPlanning(host); };
@@ -2498,6 +2476,7 @@ registerPage({
   count: () => cached('cnt.gv', () => allAlerts().filter(a => a.col && a.col.startsWith('gv_') && (a.type === 'late' || a.type === 'conflict')).length),
   kpi: () => { const t = today(); return { v: DB.all('gv_interventions').filter(i => i.date >= startOfWeek(t) && i.date <= addDays(startOfWeek(t), 6)).length, l: 'interventions cette semaine' }; },
   tabs: [
+    { id: 'plan', label: 'Plan de travail du jour', icon: 'spark', render: renderGvPlan },
     { id: 'planning', label: 'Planning', icon: 'calendar', render: renderGvPlanning },
     { id: 'interventions', label: 'Interventions', icon: 'wrench', col: 'gv_interventions', opts: { extraBtns: [{ label: 'Générer depuis les modèles', icon: 'refresh', run: () => { const n = generateFromModels(30); toast(plural(n, 'intervention') + ' générée(s).', n ? 'ok' : 'info'); rerender(); } }] } },
     { id: 'agents', label: 'Agents', icon: 'users', col: 'gv_agents' },
@@ -2507,9 +2486,301 @@ registerPage({
     { id: 'equipements', label: 'Équipements', col: 'gv_equipements' },
     { id: 'fournitures', label: 'Fournitures', col: 'gv_fournitures' },
     { id: 'modeles', label: 'Interventions récurrentes', icon: 'repeat', col: 'gv_modeles', notice: "Les modèles apparaissent automatiquement dans l'agenda et le planning (en italique). « Générer » crée les interventions réelles pour les 30 prochains jours, sans doublon." },
+    { id: 'guide', label: 'Guide saisonnier', icon: 'book', render: renderGvGuide },
     { id: 'bilan', label: "Bilan d'activité", icon: 'chart', render: renderGvBilan },
   ],
 });
+
+/* ==========================================================================
+   Module 21 bis : guide saisonnier des espaces verts (caserne, Centre-Val de
+   Loire) et plan de travail quotidien par agent, établi selon le mois, la
+   saison, les événements de la caserne et la fiche de poste.
+   Le plan est une PROPOSITION : il n'est enregistré qu'après validation.
+   ========================================================================== */
+
+/* ---------- Fiche de poste (agent technique des espaces verts — RIFSEEP groupe 2) ---------- */
+const GV_FICHE = [
+  ['ev', 'Opérations courantes d’entretien des espaces verts'],
+  ['secu', 'Respect des normes de sécurité et des procédures qualité'],
+  ['surv', 'Surveillance des infrastructures de la caserne'],
+  ['auto', 'Entretien de premier niveau du parc automobile de la section commandement'],
+  ['manu', 'Manutention interne (missions de la section commandement)'],
+  ['loge', 'Vérification des logements attribués aux stagiaires et aux GAV'],
+  ['mat', 'Entretien du matériel'],
+  ['devis', 'Établissement de devis relatifs à l’entretien des espaces verts'],
+];
+const GV_DOM = Object.fromEntries(GV_FICHE);
+const SAISONS = { 12: 'Hiver', 1: 'Hiver', 2: 'Hiver', 3: 'Printemps', 4: 'Printemps', 5: 'Printemps', 6: 'Été', 7: 'Été', 8: 'Été', 9: 'Automne', 10: 'Automne', 11: 'Automne' };
+/** Intervalles (jours) entre deux réalisations. */
+const GV_FREQ = { quot: [1, 'Chaque jour'], bihebdo: [3, '2 fois par semaine'], hebdo: [7, 'Chaque semaine'], quinz: [14, 'Tous les 15 jours'], mens: [28, 'Chaque mois'], saison: [150, 'Une fois dans la période'] };
+const MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const M_ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const SEC_BASE = 'EPI : chaussures de sécurité, gants.';
+/**
+ * Catalogue des travaux. m : mois concernés ; f : fréquence (ou { mois: fréquence }) ;
+ * h : durée indicative (h) ; j : jour préférentiel (1 = lundi … 5 = vendredi) ; p : priorité (1 à 3).
+ */
+const GV_GUIDE = [
+  // — Surveillance et sûreté
+  { id: 'surv-tour', dom: 'surv', label: 'Tour de surveillance des infrastructures', nature: 'Tour de surveillance des infrastructures', zone: 'Ensemble du site', m: M_ALL, f: 'quot', h: 0.5, p: 3, first: true,
+    conseil: "Clôture périphérique, portails, barrières, éclairage extérieur, façades et toitures visibles, regards et avaloirs. Toute brèche, dégradation ou objet suspect est signalé immédiatement au poste de garde et au N+1, puis consigné en anomalie.", sec: SEC_BASE + ' Badge porté ; respect des zones à accès réglementé.' },
+  { id: 'surv-cloture', dom: 'surv', label: 'Dégagement de la végétation le long de la clôture, des caméras et des éclairages', nature: 'Débroussaillage', zone: 'Clôture périphérique', m: [4, 5, 6, 7, 8, 9, 10], f: 'mens', h: 3, p: 2,
+    conseil: "Maintenir une bande dégagée de part et d'autre de la clôture et autour des caméras, projecteurs, portails et du poste de garde : la visibilité participe à la sûreté du site.", sec: 'Débroussailleuse : visière ou lunettes, protection auditive, jambières, gants ; périmètre de sécurité de 15 m.' },
+  { id: 'surv-gouttieres', dom: 'surv', label: 'Nettoyage des avaloirs, caniveaux et descentes d’eaux pluviales accessibles du sol', nature: 'Nettoyage des abords', zone: 'Ensemble du site', m: [11, 12, 1], f: 'saison', h: 2, p: 2,
+    conseil: 'Après la chute des feuilles, éviter les engorgements et inondations des sous-sols. Ne pas monter sur les toitures : signaler les gouttières obstruées en hauteur pour intervention spécialisée.', sec: SEC_BASE + ' Aucun travail en hauteur sans moyen adapté.' },
+  // — Espaces verts
+  { id: 'ev-honneur', dom: 'ev', label: 'Tonte et finitions de la cour d’honneur et des abords du mât des couleurs', nature: 'Tonte', zone: "Cour d'honneur", m: [4, 5, 6, 7, 8, 9, 10], f: { 4: 'hebdo', 5: 'hebdo', 6: 'hebdo', 7: 'quinz', 8: 'quinz', 9: 'hebdo', 10: 'quinz' }, h: 1.5, p: 3, j: 4,
+    conseil: 'Espace de cérémonie (levée des couleurs, prises d’armes) : entretien soigné, bordures nettes, aucun déchet. Intervenir en dehors des cérémonies et prises d’armes.', sec: 'Protection auditive ; tonte interdite en présence de personnes à proximité immédiate.' },
+  { id: 'ev-tonte', dom: 'ev', label: 'Tonte des pelouses du site', nature: 'Tonte', zone: 'Parc nord', m: [3, 4, 5, 6, 7, 8, 9, 10, 11], f: { 3: 'quinz', 4: 'hebdo', 5: 'hebdo', 6: 'hebdo', 7: 'quinz', 8: 'quinz', 9: 'hebdo', 10: 'quinz', 11: 'mens' }, h: 3, p: 2,
+    conseil: 'Hauteur de coupe 5 à 7 cm ; la relever (8 cm et plus) en période sèche ou de canicule. Première tonte haute fin mars, dernière fin octobre ou en novembre selon la pousse. Pas de tonte sur sol détrempé ou gelé.', sec: 'Autoportée : autorisation de conduite ; vérifier l’absence de pierres et d’objets ; pente : prudence au retournement.' },
+  { id: 'ev-bordures', dom: 'ev', label: 'Bordures, coupe-bordures et pieds de murs', nature: 'Débroussaillage', zone: 'Abords bâtiment A', m: [4, 5, 6, 7, 8, 9, 10], f: 'quinz', h: 2, p: 1,
+    conseil: 'Finitions après tonte, pieds d’arbres protégés (ne pas blesser les troncs).', sec: 'Visière, protection auditive, jambières.' },
+  { id: 'ev-desherb', dom: 'ev', label: 'Désherbage mécanique ou thermique des allées, cours et parkings', nature: 'Désherbage', zone: 'Parking principal', m: [3, 4, 5, 6, 7, 8, 9, 10], f: 'quinz', h: 2, p: 1,
+    conseil: 'Zéro produit phytosanitaire : binette, désherbeur thermique, brosse rotative, paillage. Intervenir sur jeunes pousses, plus efficace.', sec: 'Désherbeur thermique : jamais près de matières sèches ni en période de sécheresse ; extincteur à proximité.' },
+  { id: 'ev-massifs', dom: 'ev', label: 'Entretien des massifs (désherbage manuel, taille des fleurs fanées)', nature: 'Désherbage', zone: "Cour d'honneur", m: [4, 5, 6, 7, 8, 9, 10], f: 'quinz', h: 1.5, p: 1, conseil: 'Griffage léger, retrait des fleurs fanées, contrôle des tuteurs.', sec: SEC_BASE },
+  { id: 'ev-arrosage', dom: 'ev', label: 'Arrosage des massifs, jardinières et plantations récentes', nature: 'Arrosage', zone: "Cour d'honneur", m: [5, 6, 7, 8, 9], f: { 5: 'hebdo', 6: 'bihebdo', 7: 'bihebdo', 8: 'bihebdo', 9: 'hebdo' }, h: 1, p: 2, first: true,
+    conseil: 'Arroser tôt le matin, au pied, à fond et moins souvent. Respecter les arrêtés préfectoraux de restriction d’eau en vigueur (niveau de sécheresse du département).', sec: 'Chaleur : hydratation, couvre-chef, pauses à l’ombre.' },
+  { id: 'ev-fleur', dom: 'ev', label: 'Fleurissement : plantation des annuelles et des jardinières', nature: 'Plantation', zone: "Cour d'honneur", m: [5, 6], f: 'saison', h: 3, p: 2, conseil: 'Après les « saints de glace » (11 au 13 mai) : risque de gelée écarté en Centre-Val de Loire. Paillage au pied.', sec: SEC_BASE + ' Port de charges : sacs de terreau à deux ou au diable.' },
+  { id: 'ev-haies-hiver', dom: 'ev', label: 'Taille des haies (taille de fin d’hiver)', nature: 'Taille de haies', zone: 'Haies périphériques', m: [2, 3], f: 'saison', h: 4, p: 2, until: '03-15',
+    conseil: 'À terminer avant le 15 mars (début de la nidification). Taille de formation, évacuation des branches au broyeur ou en déchetterie.', sec: 'Taille-haie : lunettes, gants, protection auditive ; pas de taille depuis une échelle instable.' },
+  { id: 'ev-haies-automne', dom: 'ev', label: 'Taille des haies (taille d’automne)', nature: 'Taille de haies', zone: 'Haies périphériques', m: [9, 10], f: 'saison', h: 4, p: 2,
+    conseil: 'Après la période de nidification (après le 31 juillet). Taille principale de l’année.', sec: 'Taille-haie : lunettes, gants, protection auditive.' },
+  { id: 'ev-arbustes', dom: 'ev', label: 'Taille des arbustes à fleurs', nature: 'Taille de haies', zone: 'Abords bâtiment A', m: [2, 3, 5, 6], f: 'saison', h: 2, p: 1, conseil: 'Arbustes à floraison estivale : en fin d’hiver. Arbustes à floraison printanière : juste après la floraison (mai-juin).', sec: SEC_BASE },
+  { id: 'ev-elagage', dom: 'ev', label: 'Taille et élagage des arbres accessibles du sol ; recensement des branches dangereuses', nature: 'Élagage', zone: 'Parc nord', m: [11, 12, 1, 2], f: 'saison', h: 3, p: 2,
+    conseil: 'Hors période de végétation et hors gel. Au-delà de ce qui se fait au sol (perche) : établir un devis pour une entreprise spécialisée (nacelle, abattage).', sec: 'Casque, lunettes, gants ; balisage de la zone de chute ; aucun élagage sur échelle.' },
+  { id: 'ev-feuilles', dom: 'ev', label: 'Ramassage des feuilles (cheminements, cours, parkings)', nature: 'Ramassage des feuilles', zone: 'Abords bâtiment A', m: [10, 11, 12], f: { 10: 'hebdo', 11: 'bihebdo', 12: 'hebdo' }, h: 2, p: 2,
+    conseil: 'Priorité aux cheminements piétons, escaliers et accès (feuilles mouillées glissantes). Feuilles valorisées en paillage ou compost.', sec: 'Souffleur : protection auditive et lunettes, pas de projection vers les personnes ni les véhicules.' },
+  { id: 'ev-scarif', dom: 'ev', label: 'Scarification, aération et regarnissage des pelouses', nature: 'Scarification / aération', zone: "Cour d'honneur", m: [3, 4, 9, 10], f: 'saison', h: 3, p: 1, conseil: 'Au printemps ou au début de l’automne, sur sol ressuyé ; regarnir les zones dégarnies.', sec: SEC_BASE + ' Protection auditive.' },
+  { id: 'ev-plant', dom: 'ev', label: 'Plantations d’automne (bulbes, arbustes, arbres)', nature: 'Plantation', zone: 'Parc nord', m: [10, 11, 12], f: 'saison', h: 3, p: 1, conseil: '« À la Sainte-Catherine (25 novembre), tout bois prend racine » : période idéale pour arbres et arbustes. Bulbes de printemps en octobre.', sec: SEC_BASE },
+  { id: 'ev-paillage', dom: 'ev', label: 'Paillage des massifs et pieds d’arbres', nature: 'Paillage', zone: 'Abords bâtiment A', m: [3, 4, 11], f: 'saison', h: 2, p: 1, conseil: 'Limite le désherbage et l’arrosage ; utiliser le broyat des tailles du site.', sec: SEC_BASE },
+  { id: 'ev-dechets', dom: 'ev', label: 'Gestion des déchets verts (compostage, broyage, évacuation)', nature: 'Traitement des déchets verts', zone: 'Atelier / local matériel', m: M_ALL, f: 'mens', h: 1, p: 1, conseil: 'Brûlage des déchets verts à l’air libre interdit : compost, broyat en paillage, déchetterie.', sec: SEC_BASE },
+  { id: 'ev-hiver', dom: 'ev', label: 'Préparation de la viabilité hivernale (sel, pelles, raclettes, accès prioritaires)', nature: 'Déneigement / salage', zone: 'Poste de garde / accès', m: [11], f: 'saison', h: 1, p: 2, conseil: 'Vérifier le stock de sel et le matériel. Accès prioritaires : poste de garde, entrées piétons et véhicules, escaliers, accès des secours. Le déneigement lui-même se déclenche selon la météo.', sec: SEC_BASE },
+  { id: 'ev-poste', dom: 'surv', label: 'Propreté et visibilité des abords du poste de garde et des entrées', nature: 'Nettoyage des abords', zone: 'Poste de garde / accès', m: M_ALL, f: 'hebdo', h: 1, p: 2, j: 1, conseil: 'Première image de la caserne : signalétique lisible, champ de vision du poste dégagé, poubelles vidées.', sec: SEC_BASE + ' Ne pas gêner la circulation aux entrées.' },
+  // — Parc automobile de la section commandement (1er niveau)
+  { id: 'auto-niv', dom: 'auto', label: 'Entretien de premier niveau des véhicules de la section (niveaux, pressions, éclairage, lot de bord)', nature: 'Entretien 1er niveau véhicules', zone: 'Parc automobile SC', m: M_ALL, f: 'hebdo', h: 1, p: 2, j: 1,
+    conseil: 'Huile, liquide de refroidissement, lave-glace (antigel en hiver), pression des pneus à froid, éclairage, propreté, carnet de bord. Tout défaut est signalé au gestionnaire du pool : pas de réparation mécanique.', sec: SEC_BASE + ' Moteur froid ; frein de parc serré.' },
+  { id: 'auto-lavage', dom: 'auto', label: 'Nettoyage des véhicules de la section', nature: 'Nettoyage de véhicule', zone: 'Parc automobile SC', m: M_ALL, f: 'quinz', h: 1.5, p: 1, j: 4, conseil: 'Intérieur et extérieur ; aire de lavage prévue à cet effet (eaux usées).', sec: SEC_BASE },
+  // — Manutention
+  { id: 'manu', dom: 'manu', label: 'Créneau de manutention interne (demandes de la section commandement)', nature: 'Manutention', zone: 'Ensemble du site', m: M_ALL, f: 'hebdo', h: 1.5, p: 1, j: 3, conseil: 'Déménagements de bureaux, installation de salles, livraisons. Créneau ajustable selon les demandes reçues.', sec: 'Gestes et postures ; charges lourdes à deux ou avec diable / transpalette.' },
+  // — Logements
+  { id: 'loge-mens', dom: 'loge', label: 'Contrôle des logements vacants (aération, fuites, chauffage, détecteurs de fumée)', nature: 'Vérification de logement', zone: 'Logements stagiaires / GAV', m: M_ALL, f: 'mens', h: 2, p: 1, conseil: 'En hiver : hors-gel et chauffage ; en été : aération. Toute anomalie est saisie dans Hébergements › Anomalies.', sec: SEC_BASE + ' Ne jamais entrer dans un logement occupé sans l’accord de l’occupant ou de la hiérarchie.' },
+  // — Matériel
+  { id: 'mat-hebdo', dom: 'mat', label: 'Entretien courant du matériel (nettoyage, affûtage, graissage, pleins)', nature: 'Entretien du matériel', zone: 'Atelier / local matériel', m: M_ALL, f: 'hebdo', h: 1, p: 2, j: 5, conseil: 'Nettoyer après usage, contrôler lames et fils, stocker le carburant dans des bidons homologués, local fermé.', sec: 'Moteur arrêté et bougie débranchée pour toute intervention sur les lames.' },
+  { id: 'mat-hiver', dom: 'mat', label: 'Révision et hivernage du matériel motorisé', nature: 'Entretien du matériel', zone: 'Atelier / local matériel', m: [11, 12, 1], f: 'saison', h: 4, p: 2, conseil: 'Vidange, filtres, bougies, affûtage des lames, vidange ou stabilisation du carburant. Révision lourde : devis atelier agréé.', sec: SEC_BASE + ' Huiles usagées en filière de collecte.' },
+  { id: 'mat-reprise', dom: 'mat', label: 'Remise en route du matériel avant la saison de tonte', nature: 'Entretien du matériel', zone: 'Atelier / local matériel', m: [2, 3], f: 'saison', h: 2, p: 2, conseil: 'Essais, niveaux, pression des pneus de l’autoportée, contrôle des sécurités (arrêt d’urgence, présence opérateur).', sec: SEC_BASE },
+  { id: 'mat-atelier', dom: 'mat', label: 'Rangement et nettoyage de l’atelier et du local matériel', nature: 'Entretien du matériel', zone: 'Atelier / local matériel', m: M_ALL, f: 'mens', h: 1, p: 1, conseil: 'Inventaire rapide des consommables ; besoins saisis dans « Fournitures ».', sec: SEC_BASE },
+  // — Devis
+  { id: 'devis-print', dom: 'devis', label: 'Préparation des devis de printemps (plants, terreau, travaux externalisés)', nature: 'Établissement de devis', zone: 'Ensemble du site', m: [1, 2], f: 'saison', h: 2, p: 2, conseil: 'Recenser les besoins, demander plusieurs devis, transmettre au N+1 pour validation selon les règles de la commande publique.', sec: '—' },
+  { id: 'devis-auto', dom: 'devis', label: 'Préparation des devis d’automne et d’hiver (élagage, abattage, plantations)', nature: 'Établissement de devis', zone: 'Ensemble du site', m: [9, 10], f: 'saison', h: 2, p: 2, conseil: 'Travaux en hauteur ou dangereux : toujours externalisés. Joindre photos et localisation.', sec: '—' },
+];
+/** Cérémonies fixes : mise en valeur de la cour d'honneur les jours ouvrés qui précèdent. */
+const GV_CEREMONIES = [['05-08', 'Commémoration du 8 mai 1945'], ['07-14', 'Fête nationale (14 juillet)'], ['11-11', 'Commémoration du 11 novembre'], ['11-26', 'Sainte-Geneviève, patronne de la gendarmerie (26 novembre)']];
+const GV_MONTH_NOTES = {
+  1: 'Repos végétatif. Taille et élagage hors gel, révision du matériel, viabilité hivernale, préparation des devis de printemps.',
+  2: 'Fin de la taille des arbres et arbustes, taille des haies à terminer avant le 15 mars, remise en route du matériel, plantations hors gel.',
+  3: 'Reprise de la végétation. Première tonte haute en fin de mois, scarification, paillage, désherbage des allées. Gelées encore possibles.',
+  4: 'Démarrage des tontes hebdomadaires, désherbage, dégagement de la clôture. Préparer la cour d’honneur pour le 8 mai.',
+  5: 'Pleine pousse. Plantations et fleurissement après les saints de glace (11 au 13 mai), taille des arbustes défleuris, cérémonie du 8 mai.',
+  6: 'Tontes, arrosage, fleurissement. Pas de taille des haies (nidification). Fortes chaleurs : travaux physiques tôt le matin.',
+  7: 'Cour d’honneur impeccable pour le 14 juillet. Arrosage (arrêtés sécheresse), tonte espacée et coupe relevée. Canicule : horaires adaptés.',
+  8: 'Période de congés : priorité à l’arrosage, aux abords des accès et à la sûreté. Tonte réduite si sec.',
+  9: 'Reprise de la pousse, scarification et regarnissage, taille d’automne des haies, devis des plantations et de l’élagage.',
+  10: 'Ramassage des feuilles, plantation des bulbes, dernières tontes, taille des haies.',
+  11: 'Feuilles, avaloirs et caniveaux, plantations d’arbres, cérémonies du 11 novembre et de la Sainte-Geneviève, hivernage du matériel, préparation de la viabilité hivernale.',
+  12: 'Élagage hors gel, viabilité hivernale (déneigement, salage selon météo), révision du matériel, bilan annuel.',
+};
+const GV_CASERNE = [
+  ['Cour d’honneur et mât des couleurs', 'Lieu des cérémonies, des prises d’armes et de la levée des couleurs : entretien prioritaire et irréprochable, surtout avant le 8 mai, le 14 juillet, le 11 novembre, la Sainte-Geneviève (26 novembre), les remises de décorations et les visites d’autorités. Pas de travaux bruyants pendant une cérémonie.'],
+  ['Sûreté du site', 'Végétation dégagée le long de la clôture, autour des caméras, des éclairages, des portails et du poste de garde. Toute brèche, dégradation ou présence suspecte est signalée sans délai au poste de garde et au N+1. Badge porté, zones à accès réglementé respectées.'],
+  ['Coordination avec le poste de garde', 'Prévenir le poste de garde des travaux près des accès ou bruyants, ainsi que de la zone d’intervention en cas de travail isolé. Ne jamais encombrer les accès ni les voies des secours.'],
+  ['Vie de la caserne', 'Logements et personnels de nuit : engins bruyants à des horaires compatibles avec le repos. Respect des cérémonies, couleurs et rassemblements.'],
+  ['Logements stagiaires et GAV', 'Vérification technique avant chaque entrée et après chaque sortie (plomberie, électricité visible, chauffage, détecteur de fumée, propreté). Discrétion : pas d’entrée dans un logement occupé sans accord.'],
+  ['Parc automobile de la section', 'Entretien de premier niveau uniquement (niveaux, pressions, éclairage, propreté, lot de bord) ; tout défaut est signalé au gestionnaire. Nettoyage après les missions.'],
+];
+const GV_REGLES = [
+  ['Produits phytosanitaires', 'Interdiction pour les personnes publiques d’utiliser des produits phytopharmaceutiques pour l’entretien des espaces verts, forêts, promenades et voiries accessibles ou ouverts au public (code rural et de la pêche maritime, art. L. 253-7, dit « loi Labbé », depuis le 1er janvier 2017), étendue depuis le 1er juillet 2022 à d’autres lieux par arrêté du 15 janvier 2021. Application exacte à l’emprise de la caserne : à vérifier auprès du service infrastructure. En pratique : zéro phyto (désherbage mécanique, thermique, paillage).'],
+  ['Brûlage des déchets verts', 'Brûlage à l’air libre interdit (règlement sanitaire départemental ; code de l’environnement). Compostage, broyage ou déchetterie. Référence exacte à vérifier.'],
+  ['Haies et oiseaux', 'Éviter la taille des haies et l’élagage du 15 mars au 31 juillet (nidification). Obligation pour les exploitations agricoles, recommandation de l’Office français de la biodiversité dans les autres cas. La destruction de nids d’espèces protégées est interdite (code de l’environnement, art. L. 411-1).'],
+  ['Restrictions d’eau', 'En été, respecter les arrêtés préfectoraux de limitation des usages de l’eau (niveau de vigilance du département, consultable sur VigiEau).'],
+  ['Sécurité au travail', 'Équipements de protection adaptés à chaque engin. Autorisation de conduite délivrée par l’employeur pour les engins automoteurs à conducteur porté, comme l’autoportée (code du travail, art. R. 4323-56, à vérifier). Pas de travail en hauteur sans moyen adapté. Prévention chaleur et froid. Travail isolé signalé.'],
+];
+
+/* ---------- Jours fériés (France) ---------- */
+function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return `${y}-${pad(mo)}-${pad(da)}`; }
+function holidays(y) {
+  const e = easter(y);
+  return { [`${y}-01-01`]: 'Jour de l’an', [addDays(e, 1)]: 'Lundi de Pâques', [`${y}-05-01`]: 'Fête du travail', [`${y}-05-08`]: 'Victoire 1945', [addDays(e, 39)]: 'Ascension', [addDays(e, 50)]: 'Lundi de Pentecôte', [`${y}-07-14`]: 'Fête nationale', [`${y}-08-15`]: 'Assomption', [`${y}-11-01`]: 'Toussaint', [`${y}-11-11`]: 'Armistice 1918', [`${y}-12-25`]: 'Noël' };
+}
+function holidayOf(d) { return holidays(+d.slice(0, 4))[d] || ''; }
+
+/* ---------- Moteur du plan de travail ---------- */
+function gvFreq(g, month) { const f = typeof g.f === 'object' ? g.f[month] : g.f; return GV_FREQ[f] || GV_FREQ.mens; }
+function gvActiveIn(g, d) { const mo = +d.slice(5, 7); if (!g.m.includes(mo)) return false; if (g.until && d.slice(5) > g.until && mo === +g.until.slice(0, 2)) return false; return true; }
+/** Dernière date (réalisée ou planifiée) d'une activité du guide, avant le jour donné inclus. */
+function gvLast(gid, before, extra) {
+  let last = '';
+  for (const i of DB.all('gv_interventions')) if (i.guide === gid && statusKind('gv_interventions', i.statut) !== 'cancel' && i.date <= before && i.date > last) last = i.date;
+  for (const p of extra) if (p.guide === gid && p.date <= before && p.date > last) last = p.date;
+  return last;
+}
+/** Échéances liées aux autres modules (logements, véhicules, cérémonies, agenda). */
+function gvEventTasks(d) {
+  const out = [];
+  const nextWork = n => { let x = d, k = 0; while (k < n) { x = addDays(x, 1); if (!isWeekend(x) && !holidayOf(x)) k++; } return x; };
+  // Cérémonies fixes et événements de l'agenda (cérémonie, prise d'armes, visite…) dans les 3 jours ouvrés
+  const horizon = nextWork(2);
+  const ev = GV_CEREMONIES.map(([md, l]) => ({ date: d.slice(0, 4) + '-' + md, l })).concat(GV_CEREMONIES.map(([md, l]) => ({ date: (+d.slice(0, 4) + 1) + '-' + md, l })))
+    .concat(DB.all('events').filter(e => /c[ée]r[ée]monie|prise d.armes|visite|d[ée]coration|inauguration|couleurs|commémoration/i.test((e.titre || '') + ' ' + (e.type || ''))).map(e => ({ date: e.date, l: e.titre })));
+  for (const e of ev) if (e.date > d && e.date <= horizon) out.push({ gid: 'evt-' + e.date, dom: 'ev', label: `Mise en valeur de la cour d’honneur et des abords — ${e.l} (${fmtD(e.date)})`, nature: 'Mise en valeur (cérémonie)', zone: "Cour d'honneur", h: 2, p: 4, motif: 'Événement de la caserne le ' + fmtD(e.date), conseil: 'Tonte, bordures, ramassage, propreté du mât des couleurs et des cheminements ; terminer la veille.', sec: SEC_BASE });
+  // Logements : entrées et sorties à J+2 / J-1
+  if (DEFS.heb_attributions) for (const a of DB.all('heb_attributions')) {
+    if (isArchived('heb_attributions', a)) continue;
+    const lg = DB.title('heb_logements', a.logement) || 'logement';
+    if (a.entree && a.entree > d && a.entree <= nextWork(2)) out.push({ gid: 'loge-in-' + a.id, dom: 'loge', label: `Vérification du logement ${lg} avant l’entrée du ${fmtD(a.entree)}`, nature: 'Vérification de logement', zone: 'Logements stagiaires / GAV', h: 1, p: 4, motif: 'Entrée prévue (Hébergements)', conseil: 'État technique, propreté, chauffage, détecteur de fumée, clés et badges prêts.', sec: SEC_BASE });
+    if (a.sortie && a.sortie < d && a.sortie >= addDays(d, -3) && !a.edlSortie) out.push({ gid: 'loge-out-' + a.id, dom: 'loge', label: `Vérification du logement ${lg} après la sortie du ${fmtD(a.sortie)}`, nature: 'Vérification de logement', zone: 'Logements stagiaires / GAV', h: 1, p: 4, motif: 'Sortie récente (Hébergements)', conseil: 'Relever les dégradations, signaler les réparations en anomalie.', sec: SEC_BASE });
+  }
+  // Véhicules : nettoyage après restitution
+  if (DEFS.reservations) for (const r of DB.all('reservations')) if (r.dateRestitution && r.dateRestitution >= addDays(d, -2) && r.dateRestitution < d) out.push({ gid: 'auto-rest-' + r.id, dom: 'auto', label: `Nettoyage et contrôle du véhicule ${DB.title('vehicules', r.vehicule) || ''} après mission`, nature: 'Nettoyage de véhicule', zone: 'Parc automobile SC', h: 1, p: 3, motif: 'Véhicule restitué le ' + fmtD(r.dateRestitution), conseil: 'Propreté, niveaux, dommages éventuels signalés au gestionnaire.', sec: SEC_BASE });
+  // Anomalies espaces verts graves non traitées → devis
+  for (const a of DB.all('gv_anomalies')) if (a.gravite === 'Élevée' && !isDone('gv_anomalies', a)) out.push({ gid: 'devis-ano-' + a.id, dom: 'devis', label: `Préparer le devis de remise en état : ${short(a.description, 60)}`, nature: 'Établissement de devis', zone: a.zone || 'Ensemble du site', h: 1, p: 3, once: true, motif: 'Anomalie de gravité élevée ouverte', conseil: 'Photos, localisation, plusieurs devis, transmission au N+1.', sec: '—' });
+  return out;
+}
+/**
+ * Propose le plan de travail sur une période : pour chaque agent présent et chaque jour ouvré,
+ * une ou plusieurs tâches tenant compte du mois, de la saison, des événements et de la fiche de poste.
+ */
+function gvProposePlan(from, to, agentIds) {
+  const agents = DB.all('gv_agents').filter(a => a.actif !== false && (!agentIds || !agentIds.length || agentIds.includes(a.id)));
+  const plan = [];
+  for (const d of rangeDays(from, to)) {
+    if (isWeekend(d) || holidayOf(d)) continue;
+    const present = agents.filter(a => !DB.all('gv_absences').some(x => x.agent === a.id && x.debut <= d && x.fin >= d));
+    if (!present.length) continue;
+    const mo = +d.slice(5, 7), wd = pd(d).getDay();
+    // capacité restante (interventions déjà planifiées ce jour)
+    const cap = {}; for (const a of present) cap[a.id] = gvCapacity(a) - DB.all('gv_interventions').filter(i => i.agent === a.id && i.date === d && statusKind('gv_interventions', i.statut) !== 'cancel').reduce((s, i) => s + (+i.duree || 1), 0);
+    const already = new Set(DB.all('gv_interventions').filter(i => i.date === d && i.guide).map(i => i.guide));
+    // candidats : événements puis catalogue saisonnier
+    const cand = [];
+    for (const t of gvEventTasks(d)) { if (already.has(t.gid) || plan.some(p => p.guide === t.gid) || DB.all('gv_interventions').some(i => i.guide === t.gid && statusKind('gv_interventions', i.statut) !== 'cancel')) continue; cand.push({ ...t, score: 1000 + t.p * 10 }); }
+    for (const g of GV_GUIDE) {
+      if (!gvActiveIn(g, d) || already.has(g.id)) continue;
+      const [iv, fl] = gvFreq(g, mo); const last = gvLast(g.id, addDays(d, -1), plan);
+      const since = last ? dDiff(d, last) : 999;
+      if (since < iv) continue;
+      if (g.j && g.j !== wd && since < iv * 2 && iv >= 7) continue;          // jour préférentiel, sauf retard
+      const overdue = last ? since / iv : 1.5;
+      cand.push({ gid: g.id, dom: g.dom, label: g.label, nature: g.nature, zone: g.zone, h: g.h, p: g.p, first: g.first, conseil: g.conseil, sec: g.sec,
+        motif: `${SAISONS[mo]} — ${fl.toLowerCase()}${last ? ' (dernière : ' + fmtD(last) + ')' : ' (jamais planifiée)'}`, score: (g.first ? 500 : 0) + g.p * 30 + Math.min(overdue, 4) * 20 + (g.j === wd ? 25 : 0) });
+    }
+    cand.sort((a, b) => b.score - a.score);
+    const got = {}; present.forEach(a => got[a.id] = []);
+    for (const t of cand) {
+      const a = present.filter(x => cap[x.id] >= t.h || (!got[x.id].length && cap[x.id] > 0)).sort((x, y) => (cap[y.id] - cap[x.id]) || (got[x.id].length - got[y.id].length))[0];
+      if (!a) continue;
+      cap[a.id] -= t.h; got[a.id].push(t);
+    }
+    // anticipation : compléter les journées peu chargées avec les travaux de saison bientôt dus
+    for (const a of present) {
+      if (cap[a.id] < 1) continue;
+      const pre = GV_GUIDE.filter(g => gvActiveIn(g, d) && !already.has(g.id) && gvFreq(g, mo)[0] >= 7 && !Object.values(got).some(L => L.some(t => t.gid === g.id)))
+        .map(g => { const [iv] = gvFreq(g, mo); const last = gvLast(g.id, addDays(d, -1), plan); const since = last ? dDiff(d, last) : 999; return { g, r: since / iv, last }; })
+        .filter(x => x.r >= 0.5).sort((x, y) => y.r - x.r || y.g.p - x.g.p);
+      for (const { g, last } of pre) { if (cap[a.id] < Math.min(g.h, 1)) break; const h = Math.min(g.h, cap[a.id]); got[a.id].push({ gid: g.id, dom: g.dom, label: g.label, nature: g.nature, zone: g.zone, h, conseil: g.conseil, sec: g.sec, motif: `${SAISONS[mo]} — anticipation${last ? ' (dernière : ' + fmtD(last) + ')' : ''}` }); cap[a.id] -= h; }
+    }
+    // au moins une tâche par agent présent : complément saisonnier
+    for (const a of present) if (!got[a.id].length && cap[a.id] > 0) {
+      const g = GV_GUIDE.filter(x => gvActiveIn(x, d) && x.dom === 'ev').sort((x, y) => y.p - x.p)[0] || GV_GUIDE.find(x => x.id === 'mat-atelier');
+      got[a.id].push({ gid: g.id, dom: g.dom, label: g.label, nature: g.nature, zone: g.zone, h: Math.min(g.h, cap[a.id]), conseil: g.conseil, sec: g.sec, motif: SAISONS[mo] + ' — travaux de la saison' });
+    }
+    for (const a of present) {
+      // remplissage matin (jusqu'à 12h00) puis après-midi (à partir de 13h30)
+      const start = timeToMin(a.heureDebut || '08:00'); const slots = [{ t: start, end: 720 }, { t: 810, end: 24 * 60 }];
+      const L = got[a.id].slice().sort((x, y) => (y.first ? 1 : 0) - (x.first ? 1 : 0) || (y.p || 0) - (x.p || 0) || y.h - x.h);
+      const placed = [];
+      for (const t of L) { const sl = slots.find(z => z.t + t.h * 60 <= z.end) || slots[1]; placed.push([sl.t, t]); sl.t += t.h * 60; }
+      for (const [t0, t] of placed.sort((x, y) => x[0] - y[0]))
+        plan.push({ date: d, agent: a.id, guide: t.gid, dom: t.dom, label: t.label, nature: t.nature, zone: t.zone, duree: t.h, heure: pad(Math.floor(t0 / 60)) + ':' + pad(Math.round(t0 % 60)), motif: t.motif, conseil: t.conseil, sec: t.sec, on: true });
+    }
+  }
+  return plan;
+}
+function gvCreateFromPlan(plan) {
+  let n = 0;
+  for (const p of plan.filter(x => x.on)) {
+    DB.insert('gv_interventions', { date: p.date, heure: p.heure, agent: p.agent, nature: p.nature, zone: p.zone, duree: p.duree, statut: firstStatus('gv_interventions', 'todo'), guide: p.guide,
+      description: `${p.label}\nMission (fiche de poste) : ${GV_DOM[p.dom] || ''}\nConseils : ${p.conseil || '—'}\nSécurité : ${p.sec || '—'}` }, { action: 'Création (plan de travail validé)' }); n++;
+  }
+  return n;
+}
+
+/* ---------- Onglet « Plan de travail » ---------- */
+function renderGvPlan(host) {
+  const t = today(); const st = UI.gvplan = Object.assign({ from: '', to: '', agent: '', plan: null }, UI.gvplan || {});
+  if (!st.from) { let d = addDays(t, 1); while (isWeekend(d) || holidayOf(d)) d = addDays(d, 1); st.from = d; st.to = d; }
+  const agents = DB.all('gv_agents').filter(a => a.actif !== false);
+  const sel = st.plan || [];
+  const byDay = {}; sel.forEach((p, i) => { (byDay[p.date] = byDay[p.date] || []).push([p, i]); });
+  const mo = +st.from.slice(5, 7);
+  host.innerHTML = `<div class="notice">${ic('info')}<div><b>Plan proposé automatiquement</b> selon le mois (${esc(MOIS[mo - 1])}, ${esc(SAISONS[mo].toLowerCase())}), les cérémonies et événements de la caserne, les entrées et sorties de logements, les restitutions de véhicules, les absences et jours fériés, et les missions de la fiche de poste. <b>Rien n’est enregistré avant votre validation.</b></div></div>
+    <div class="toolbar"><div class="tb-l"><span class="per">Du <input type="date" data-p="from" value="${esc(st.from)}"> au <input type="date" data-p="to" value="${esc(st.to)}"></span>
+      <button class="btn sm" data-q="t">Aujourd'hui</button><button class="btn sm" data-q="n">Prochain jour ouvré</button><button class="btn sm" data-q="w">Semaine prochaine</button>
+      <select data-p="agent"><option value="">Tous les agents (${agents.length})</option>${agents.map(a => `<option value="${esc(a.id)}" ${st.agent === a.id ? 'selected' : ''}>${esc(gvAgentName(a))}</option>`).join('')}</select></div>
+      <div class="tb-r"><button class="btn primary" data-go>${ic('spark', 'sm')} Proposer le plan</button></div></div>
+    ${!agents.length ? '<div class="empty">Aucun agent actif : créez la fiche du jardinier dans l’onglet « Agents ».</div>' : !st.plan ? '<div class="empty">Choisissez la période puis « Proposer le plan ».</div>' : !sel.length ? '<div class="empty">Aucune tâche à proposer sur cette période (jours non ouvrés, absences ou planning déjà complet).</div>' :
+    Object.entries(byDay).map(([d, rows]) => `<div class="card" style="margin-bottom:12px"><div class="card-h">${ic('calendar')} ${esc(fmtLong(d))} <span class="r muted small">${esc(SAISONS[+d.slice(5, 7)])}</span></div><div class="card-b" style="padding:0"><table class="t static"><thead><tr><th class="nosort"></th><th class="nosort">Agent</th><th class="nosort">Heure</th><th class="nosort">Tâche</th><th class="nosort">Zone</th><th class="nosort">Durée</th><th class="nosort">Mission</th><th class="nosort">Motif</th></tr></thead><tbody>
+      ${rows.map(([p, i]) => `<tr title="${esc('Conseils : ' + (p.conseil || '') + '\nSécurité : ' + (p.sec || ''))}"><td><input type="checkbox" data-on="${i}" ${p.on ? 'checked' : ''}></td><td>${esc(gvAgentName(DB.get('gv_agents', p.agent), false))}</td><td>${esc(p.heure)}</td><td><b>${esc(p.label)}</b></td><td>${esc(p.zone)}</td><td>${fmtNum(p.duree, 1)} h</td><td class="small">${esc(GV_DOM[p.dom] || '')}</td><td class="small muted">${esc(p.motif || '')}</td></tr>`).join('')}
+      </tbody></table><div class="muted small" style="padding:6px 12px">${agents.filter(a => rows.some(([p]) => p.agent === a.id)).map(a => `${esc(gvAgentName(a, false))} : ${fmtNum(rows.filter(([p]) => p.agent === a.id && p.on).reduce((s, [p]) => s + p.duree, 0), 1)} h / ${fmtNum(gvCapacity(a), 1)} h`).join(' · ')}</div></div></div>`).join('') +
+    `<div class="row-btns"><button class="btn primary" data-ok>${ic('check', 'sm')} Valider et créer ${sel.filter(p => p.on).length} intervention(s)</button><button class="btn" data-print>${ic('printer', 'sm')} Imprimer les fiches de travail</button><span class="muted small">Survolez une ligne pour voir les conseils et consignes de sécurité.</span></div>`}`;
+  host.onchange = e => {
+    const k = e.target.dataset.p; if (k) { st[k] = e.target.value; if (st.to < st.from) st.to = st.from; if (dDiff(st.to, st.from) > 31) st.to = addDays(st.from, 31); st.plan = null; renderGvPlan(host); return; }
+    if (e.target.dataset.on != null) { st.plan[+e.target.dataset.on].on = e.target.checked; }
+  };
+  host.onclick = e => {
+    const q = e.target.closest('[data-q]')?.dataset.q;
+    if (q) { let d = q === 't' ? t : addDays(t, 1); if (q === 'n') while (isWeekend(d) || holidayOf(d)) d = addDays(d, 1); if (q === 'w') { st.from = addDays(startOfWeek(t), 7); st.to = addDays(st.from, 4); } else { st.from = d; st.to = d; } st.plan = null; renderGvPlan(host); return; }
+    if (e.target.closest('[data-go]')) { st.plan = gvProposePlan(st.from, st.to, st.agent ? [st.agent] : null); renderGvPlan(host); return; }
+    if (e.target.closest('[data-ok]')) { const n = gvCreateFromPlan(st.plan); st.plan = null; toast(plural(n, 'intervention') + ' créée(s) : elles figurent au planning, dans l’agenda et sur les fiches de travail.'); go('espaces-verts', 'planning'); return; }
+    if (e.target.closest('[data-print]')) printGvSheets(st.plan.filter(p => p.on));
+  };
+}
+function printGvSheets(plan) {
+  const groups = {}; plan.forEach(p => { const k = p.date + '|' + p.agent; (groups[k] = groups[k] || []).push(p); });
+  const html = Object.entries(groups).map(([k, rows]) => { const [d, aid] = k.split('|'); const a = DB.get('gv_agents', aid);
+    return `<div style="page-break-after:always"><h2 style="margin:0">Fiche de travail du ${esc(fmtLong(d))}</h2><p>Agent : <b>${esc(gvAgentName(a))}</b> — ${esc(SAISONS[+d.slice(5, 7)])} · capacité ${fmtNum(gvCapacity(a), 1)} h</p>
+    <table><thead><tr><th>Heure</th><th>Tâche</th><th>Zone</th><th>Durée</th><th>Consignes et sécurité</th><th>Fait</th></tr></thead><tbody>${rows.map(p => `<tr><td>${esc(p.heure)}</td><td><b>${esc(p.label)}</b><br><i>${esc(GV_DOM[p.dom] || '')}</i></td><td>${esc(p.zone)}</td><td>${fmtNum(p.duree, 1)} h</td><td>${esc(p.conseil || '')}<br><b>Sécurité :</b> ${esc(p.sec || '')}</td><td>☐</td></tr>`).join('')}</tbody></table>
+    <p style="font-size:9pt">Rappels : signaler immédiatement au poste de garde et au N+1 toute anomalie de sûreté. Port des EPI obligatoire. Observations : ………………………………………………</p></div>`; }).join('');
+  printHTML('Fiches de travail — espaces verts', html || '<p>Aucune tâche.</p>');
+}
+
+/* ---------- Onglet « Guide saisonnier » ---------- */
+function renderGvGuide(host) {
+  const st = UI.gvg = UI.gvg || { m: +today().slice(5, 7) };
+  const m = st.m; const list = GV_GUIDE.filter(g => g.m.includes(m));
+  const freqL = g => gvFreq(g, m)[1];
+  host.innerHTML = `<div class="toolbar"><div class="tb-l"><div class="seg">${MOIS_C.map((x, i) => `<button data-m="${i + 1}" class="${i + 1 === m ? 'on' : ''}">${x}</button>`).join('')}</div></div><div class="tb-r"><button class="btn" data-print>${ic('printer', 'sm')} Imprimer le guide</button></div></div>
+    <div class="grid g2"><div class="card" style="grid-column:1/-1"><div class="card-h">${ic('leaf')} ${esc(MOIS[m - 1][0].toUpperCase() + MOIS[m - 1].slice(1))} — ${esc(SAISONS[m])} <span class="r muted small">climat océanique dégradé (Centre-Val de Loire)</span></div><div class="card-b"><p style="margin:0">${esc(GV_MONTH_NOTES[m])}</p>
+      ${GV_CEREMONIES.filter(([md]) => +md.slice(0, 2) === m).map(([md, l]) => `<p style="margin:6px 0 0"><span class="badge k-violet">${esc(md.slice(3) + '/' + md.slice(0, 2))}</span> ${esc(l)} : mise en valeur de la cour d’honneur les jours précédents.</p>`).join('')}</div></div>
+    ${GV_FICHE.map(([dom, lab]) => { const L = list.filter(g => g.dom === dom); if (!L.length && dom !== 'secu') return ''; if (dom === 'secu') return `<div class="card"><div class="card-h">${ic('shield')} ${esc(lab)}</div><div class="card-b small">Chaque tâche du guide précise les équipements de protection et les consignes. Travail isolé : prévenir le poste de garde. Chaleur et froid : horaires adaptés, hydratation, pauses.</div></div>`;
+      return `<div class="card"><div class="card-h">${ic(dom === 'auto' ? 'car' : dom === 'loge' ? 'building' : dom === 'mat' ? 'wrench' : dom === 'devis' ? 'file' : dom === 'surv' ? 'eye' : dom === 'manu' ? 'box' : 'leaf')} ${esc(lab)}</div><div class="card-b"><div class="listed">${L.map(g => `<div class="li" style="cursor:default"><i class="bar ${g.p >= 3 ? 'red' : g.p === 2 ? 'orange' : 'blue'}"></i><div class="lt"><div><b>${esc(g.label)}</b></div><div class="s">${esc(freqL(g))} · env. ${fmtNum(g.h, 1)} h · ${esc(g.zone)}${g.j ? ' · de préférence le ' + JOURS[g.j] : ''}</div><div class="s">${esc(g.conseil)}</div><div class="s"><b>Sécurité :</b> ${esc(g.sec)}</div></div></div>`).join('')}</div></div></div>`; }).join('')}
+    <div class="card"><div class="card-h">${ic('flag')} Spécificités d’une caserne</div><div class="card-b">${GV_CASERNE.map(([t, x]) => `<p style="margin:0 0 8px"><b>${esc(t)}.</b> ${esc(x)}</p>`).join('')}</div></div>
+    <div class="card"><div class="card-h">${ic('book')} Cadre réglementaire (points à vérifier)</div><div class="card-b">${GV_REGLES.map(([t, x]) => `<p style="margin:0 0 8px"><b>${esc(t)}.</b> ${esc(x)}</p>`).join('')}<p class="muted small">Références à confirmer sur Légifrance et auprès du service infrastructure et de la prévention avant toute diffusion.</p></div></div>
+    <div class="card" style="grid-column:1/-1"><div class="card-h">${ic('calendar')} Calendrier annuel des travaux</div><div class="card-b" style="overflow:auto"><table class="t static" id="gvyear"><thead><tr><th class="nosort">Travaux</th>${MOIS_C.map((x, i) => `<th class="nosort ${i + 1 === m ? 'k-blue' : ''}" style="text-align:center">${x}</th>`).join('')}</tr></thead><tbody>${GV_GUIDE.map(g => `<tr><td>${esc(g.label)}</td>${M_ALL.map(i => `<td style="text-align:center">${g.m.includes(i) ? `<span title="${esc(gvFreq(g, i)[1])}">${{ quot: '●●●', bihebdo: '●●', hebdo: '●●', quinz: '●', mens: '○', saison: '◆' }[typeof g.f === 'object' ? g.f[i] : g.f] || '○'}</span>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <p class="muted small">●●● quotidien · ●● hebdomadaire ou plus · ● tous les 15 jours · ○ mensuel · ◆ une fois dans la période.</p></div></div></div>`;
+  host.onclick = e => { const b = e.target.closest('[data-m]'); if (b) { st.m = +b.dataset.m; renderGvGuide(host); } if (e.target.closest('[data-print]')) printHTML('Guide saisonnier des espaces verts — ' + MOIS[m - 1], `<h2>${esc(MOIS[m - 1])} — ${esc(SAISONS[m])}</h2><p>${esc(GV_MONTH_NOTES[m])}</p><table><thead><tr><th>Mission</th><th>Travaux</th><th>Fréquence</th><th>Conseils</th><th>Sécurité</th></tr></thead><tbody>${list.map(g => `<tr><td>${esc(GV_DOM[g.dom])}</td><td>${esc(g.label)}</td><td>${esc(freqL(g))}</td><td>${esc(g.conseil)}</td><td>${esc(g.sec)}</td></tr>`).join('')}</tbody></table><h3>Spécificités d’une caserne</h3>${GV_CASERNE.map(([t, x]) => `<p><b>${esc(t)}.</b> ${esc(x)}</p>`).join('')}<h3>Calendrier annuel</h3>${$('#gvyear', host).outerHTML}`); };
+}
+
+/* ---------- Migrations de données (mise à jour du logiciel) ---------- */
+function runMigrations() {
+  const M = S.meta.migr = Array.isArray(S.meta.migr) ? S.meta.migr : [];
+  if (!M.includes('gv2')) {
+    for (const a of DB.all('gv_agents')) if (!a.nom && a.libelle) { a.nom = String(a.libelle).toUpperCase(); a.prenom = a.prenom || ''; if (!a.heuresJour) a.heuresJour = 7; }
+    const L = S.settings.lists;
+    for (const k of ['gvNatures', 'zonesGV', 'gradesGV']) for (const v of DEFAULT_LISTS[k] || []) if (Array.isArray(L[k]) && !L[k].includes(v)) L[k].push(v);
+    M.push('gv2');
+  }
+  if (!M.includes('odt1')) { const P = S.settings.profile; if (P.ville === undefined) P.ville = 'Orléans'; M.push('odt1'); }
+}
 
 /* ==========================================================================
    Module 22 : suivi administratif des hébergements (GAV, CSTAGN, stagiaires)
@@ -3369,7 +3640,7 @@ DEFS.demandes = {
   ranges: [['date', 'dateReponse', 'La réponse ne peut précéder la demande']],
   beforeSave(r) { if (statusKind('demandes', r.statut) === 'done' && !r.dateReponse) r.dateReponse = today(); },
   dates: r => r.echeance ? [{ date: r.echeance, label: 'Demande ' + (r.service || '') + ' : ' + r.objet, alert: true }] : [],
-  alerts(r) { const d = +S.settings.alerts.messageRelance || 5; const since = (r.updatedAt || r.date || '').slice(0, 10); if (recKind('demandes', r) === 'waiting' && dDiff(today(), since) >= d) return [{ type: 'noreply', sev: 'yellow', title: 'Demande sans réponse : ' + r.objet, date: since, detail: 'En attente depuis le ' + fmtD(since) }]; return []; },
+  alerts(r) { const d = +S.settings.alerts.demandeRelance || 5; const since = (r.updatedAt || r.date || '').slice(0, 10); if (recKind('demandes', r) === 'waiting' && dDiff(today(), since) >= d) return [{ type: 'noreply', sev: 'yellow', title: 'Demande sans réponse : ' + r.objet, date: since, detail: 'En attente depuis le ' + fmtD(since) }]; return []; },
   actions: [{ label: 'Créer une tâche', icon: 'checksq', primary: true, show: r => !isDone('demandes', r), run: r => taskFromRecord('demandes', r, { titre: 'Demande ' + r.service + ' : ' + r.objet, echeance: r.echeance || addDays(today(), 5), responsable: r.responsable }) }],
 };
 
@@ -3432,6 +3703,157 @@ registerPage({
 });
 
 /* ==========================================================================
+   Module 27 bis : mise en page des documents selon les modèles ODT fournis
+   (compte rendu, note de service). Le modèle est rempli localement puis
+   enregistré au format ODT (LibreOffice / Word) ; rien n'est transmis.
+   Le document produit reste un PROJET : il n'est ni validé ni signé.
+   ========================================================================== */
+const LAYOUTS = { '': 'Texte simple', cr: 'Compte rendu (modèle officiel)', ns: 'Note de service (modèle officiel)' };
+const odtAvailable = k => typeof ODT_MODELS !== 'undefined' && !!ODT_MODELS[k];
+
+/* ---------- En-tête du texte : « Clé : valeur » en tête de document ---------- */
+const DOC_KEYS = [['num', /^n[°o]\s*:/i], ['date', /^date\s*:/i], ['exp', /^exp[ée]diteur\s*:/i], ['dest', /^destinataire\s*:/i], ['objet', /^objet\s*:/i],
+  ['refs', /^r[ée]f[ée]rences?\s*:/i], ['annexes', /^annexe\(?s?\)?\s*:/i], ['pj', /^pi[èe]ces?\(?s?\)?\s*jointes?\(?s?\)?\s*:/i], ['sign', /^signataire\s*:/i], ['fonction', /^fonction\s*:/i]];
+function parseDocText(text) {
+  const lines = String(text || '').replace(/\r/g, '').split('\n'); const f = {}; let i = 0;
+  while (i < lines.length && !lines[i].trim()) i++;
+  for (; i < lines.length; i++) {
+    const l = lines[i]; if (!l.trim()) { i++; break; }
+    const k = DOC_KEYS.find(([, re]) => re.test(l.trim()));
+    if (k) { f[k[0]] = l.trim().replace(k[1], '').trim(); continue; }
+    if (/^\s+\S/.test(l) && Object.keys(f).length) { const last = Object.keys(f).pop(); f[last] += '\n' + l.trim(); continue; }   // suite indentée
+    break;
+  }
+  return { f, body: lines.slice(i).join('\n').replace(/\n+$/, '') };
+}
+const splitMulti = v => String(v || '').split(/\n|\s\/\s/).map(x => x.trim()).filter(Boolean);
+function docDateText(v) {
+  const p = S.settings.profile; let d = today();
+  if (v) { const m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if (m) d = `${m[3]}-${pad(+m[2])}-${pad(+m[1])}`; else return v; }
+  const long = fmtLong(d).replace(/^\S+ /, '').replace(/^1 /, '1er ');
+  return (p.ville ? p.ville + ', le ' : 'Le ') + long;
+}
+
+/* ---------- XML ---------- */
+const xesc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+function xtext(s) { return xesc(s).replace(/\t/g, '<text:tab/>').replace(/ {2,}/g, m => ' <text:s text:c="' + (m.length - 1) + '"/>'); }
+const xpara = (style, s, span) => !s ? `<text:p text:style-name="${style}"/>` : span ? `<text:p text:style-name="${style}"><text:span text:style-name="${span}">${xtext(s)}</text:span></text:p>` : `<text:p text:style-name="${style}">${xtext(s)}</text:p>`;
+const EMPTY_P = '<text:p text:style-name="([^"]+)"(?:/>|>(?:<text:span[^>]*/>)?</text:p>)';
+
+/* ---------- Remplissage d'un modèle ---------- */
+function odtFiles(k) { return ODT_MODELS[k].map(([n, b]) => [n, b64.dec(b)]); }
+const u8str = u => new TextDecoder().decode(u), strU8 = s => new TextEncoder().encode(s);
+/** Texte des paragraphes de la cellule « Unité » du modèle (pour l'impression). */
+function odtUnitLines(k) {
+  const c = u8str(odtFiles(k).find(x => x[0] === 'content.xml')[1]);
+  const i = c.indexOf('text:name="Unite"'); if (i < 0) return [];
+  const cell = c.slice(c.lastIndexOf('<table:table-cell', i), c.indexOf('</table:table-cell>', i));
+  return [...cell.matchAll(/<text:p[^>]*>(.*?)<\/text:p>/g)].map(m => m[1].replace(/<[^>]+>/g, '').replace(/&apos;/g, "'").replace(/&amp;/g, '&')).filter(Boolean);
+}
+function odtLogo(k) { const f = ODT_MODELS[k].find(([n]) => n.startsWith('Pictures/')); return f ? 'data:image/png;base64,' + f[1] : ''; }
+function docData(text) {
+  const { f, body } = parseDocText(text); const p = S.settings.profile;
+  const who = [p.grade, p.nom].filter(Boolean).join(' ');
+  return {
+    num: /^\[/.test(f.num || '') ? '' : (f.num || ''), date: docDateText(f.date), objet: f.objet || '', refs: f.refs || '', annexes: f.annexes || '', pj: f.pj || '',
+    exp: f.exp || [who, p.fonction].filter(Boolean).join(', '), dest: f.dest || '',
+    sign: f.sign || p.nom || '', fonction: f.fonction || p.fonction || '', body,
+  };
+}
+function fillContent(k, xml, d) {
+  const rep = (re, fn) => { xml = xml.replace(re, fn); };
+  rep(/<text:span text:style-name="[^"]+">\{\{date\}\}<\/text:span>|\{\{date\}\}/, xesc(d.date));
+  rep(/N° (?:<text:span text:style-name="[^"]+">)?[xX]+(?:<\/text:span>)?\/(\d{4})/, (m, y) => d.num ? 'N° ' + xesc(d.num) : m.replace(y, today().slice(0, 4)));
+  if (k === 'cr') {
+    if (d.exp) rep(/(<text:p text:style-name="[^"]+">)Grade NOM Prénom Fonction(<\/text:p>)/, (m, a, b) => splitMulti(d.exp).map(l => a + xtext(l) + b).join(''));
+    if (d.dest) rep(/(<text:p text:style-name="([^"]+)">)\[--DESTINATAIRE--\](<\/text:p>)/, (m, a, st, b) => { const blk = (/<text:p text:style-name="([^"]+)">au <\/text:p>/.exec(xml) || [])[1]; const a2 = blk ? `<text:p text:style-name="${blk}">` : a; return splitMulti(d.dest).map(l => a2 + xtext(l) + b).join(''); });   // style noir de la ligne « au » (le modèle signale le gabarit en bleu)
+    rep(/(OBJET<\/text:span> :)( ?<\/text:p>)/, (m, a, b) => a + ' ' + xtext(d.objet) + '</text:p>');
+    const at = xml.indexOf('OBJET</text:span>');
+    xml = injectBody(xml, at, d.body, 0, true);
+  } else {
+    const lab = (L, v) => rep(new RegExp('(' + L + '<text:span text:style-name="([^"]+)"><text:tab/>:)(</text:span></text:p>)'), (m, a, st, b) => {
+      const vals = splitMulti(v); if (!vals.length) return m;
+      return a + ' ' + xtext(vals[0]) + b + vals.slice(1).map(x => `<text:p text:style-name="P9"><text:span text:style-name="${st}"><text:tab/><text:tab/>${xtext(x)}</text:span></text:p>`).join('');
+    });
+    lab('OBJET', d.objet); lab('RÉFÉRENCES', d.refs); lab('ANNEXE\\(S\\)', d.annexes); lab('PIÈCE\\(S\\) JOINTE\\(S\\)', d.pj);
+    if (d.sign) rep(/(<text:p text:style-name="[^"]+">)<text:span text:style-name="([^"]+)">NOM P<\/text:span><text:span text:style-name="[^"]+">rénom<\/text:span>(<\/text:p>)/, (m, a, st, b) => `${a}<text:span text:style-name="${st}">${xtext(d.sign)}</text:span>${b}`);
+    if (d.fonction) rep(/>\(Fonction\)</, '>(' + xesc(d.fonction) + ')<');
+    const at = xml.indexOf('JOINTE(S)');
+    xml = injectBody(xml, at, d.body, 1);
+  }
+  return xml;
+}
+/** Remplace la suite de paragraphes vides suivant « at » par le corps du texte. */
+function injectBody(xml, at, body, keepAfter, useLast) {
+  const paras = body.split('\n');
+  if (at < 0) return xml.replace('</office:text>', paras.map(l => xpara('Standard', l)).join('') + '</office:text>');
+  const end = xml.indexOf('</text:p>', at) + 9;
+  const run = new RegExp('^(?:' + EMPTY_P + ')+').exec(xml.slice(end));
+  if (!run) return xml.slice(0, end) + paras.map(l => xpara('Standard', l)).join('') + xml.slice(end);
+  const all = [...run[0].matchAll(/<text:p text:style-name="([^"]+)"/g)].map(m => m[1]);
+  const st = useLast ? all[all.length - 1] : all[0];   // CR : dernier paragraphe = corps de texte (justifié, alinéa)
+  const sp = useLast ? undefined : (/^<text:p[^>]*><text:span text:style-name="([^"]+)"\/>/.exec(run[0]) || [])[1];   // mise en forme du texte prévue par le modèle
+  const n = (run[0].match(/<text:p /g) || []).length;
+  const html = xpara(st, '') + paras.map(l => xpara(st, l, sp)).join('') + Array(Math.max(0, Math.min(keepAfter, n - 1))).fill(xpara(st, '')).join('');
+  return xml.slice(0, end) + html + xml.slice(end + run[0].length);
+}
+function fillStyles(xml) {
+  const p = S.settings.profile; if (!p.adresse && !p.tel && !p.fax && !p.mail) return xml;
+  xml = xml.replace(/(<text:p text:style-name="[^"]+">),\s*(?:<text:s\/>)?\s*- tph : (?:<text:s\/>)?\s*- fax : <\/text:p>/, (m, a) => `${a}${xtext(p.adresse || '')} - tph : ${xtext(p.tel || '')} - fax : ${xtext(p.fax || '')}</text:p>`);
+  return xml.replace(/(<text:p text:style-name="[^"]+">)mail : (<text:span[^>]*\/>)?<\/text:p>/, (m, a) => `${a}mail : ${xtext(p.mail || '')}</text:p>`);
+}
+function buildODT(k, text) {
+  const d = docData(text);
+  const files = odtFiles(k).map(([n, u]) => {
+    if (n === 'content.xml') return [n, strU8(fillContent(k, u8str(u), d))];
+    if (n === 'styles.xml') return [n, strU8(fillStyles(u8str(u)))];
+    if (n === 'meta.xml') return [n, strU8(u8str(u).replace(/<dc:date>[^<]*<\/dc:date>/, '<dc:date>' + new Date().toISOString().slice(0, 19) + '</dc:date>').replace('<office:meta>', `<office:meta><dc:title>${xesc('PROJET — ' + (d.objet || LAYOUTS[k]))}</dc:title>`))];
+    return [n, u];
+  });
+  return zipStore(files);
+}
+
+/* ---------- Archive ZIP (sans compression, conforme ODF : « mimetype » en premier) ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  files = files.slice().sort((a, b) => (a[0] === 'mimetype' ? -1 : b[0] === 'mimetype' ? 1 : 0));
+  const parts = [], central = []; let off = 0;
+  const now = new Date(), dt = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)), dd = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate());
+  for (const [name, data] of files) {
+    const nm = strU8(name), crc = crc32(data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), nm, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dt, true); c.setUint16(14, dd, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), nm);
+    off += 30 + nm.length + data.length;
+  }
+  const csize = central.reduce((s, u) => s + u.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob(parts.concat(central, [new Uint8Array(e.buffer)]), { type: 'application/vnd.oasis.opendocument.text' });
+}
+
+/* ---------- Impression (A4 / PDF) reproduisant la mise en page du modèle ---------- */
+function layoutHTML(k, text) {
+  const d = docData(text); const p = S.settings.profile; const unit = odtAvailable(k) ? odtUnitLines(k) : [p.unite];
+  const br = v => splitMulti(v).map(esc).join('<br>');
+  const body = d.body.split('\n').map(l => l.trim() ? `<p>${esc(l)}</p>` : '<p>&nbsp;</p>').join('');
+  const head = `<table class="odt-h"><tr><td>${odtAvailable(k) ? `<img src="${odtLogo(k)}" alt="" class="odt-logo">` : ''}<div class="odt-unit">${unit.map(esc).join('<br>')}</div></td><td class="odt-r">${esc(d.date)}<br>N° ${esc(d.num || 'xxxxx/' + today().slice(0, 4))}</td></tr></table>`;
+  const foot = (p.adresse || p.tel || p.mail) ? `<div class="odt-foot">${esc(p.adresse || '')} - tph : ${esc(p.tel || '')} - fax : ${esc(p.fax || '')}<br>mail : ${esc(p.mail || '')}</div>` : '';
+  if (k === 'cr') return `<div class="odt-doc odt-cr">${head}<div class="odt-exp">${br(d.exp)}<br><br>au<br>${br(d.dest) || '[destinataire]'}</div><p class="odt-obj"><u><b>OBJET</b></u> : ${esc(d.objet)}</p><div class="odt-body">${body}</div>${foot}</div>`;
+  return `<div class="odt-doc odt-ns">${head}<h2 class="odt-title">NOTE DE SERVICE</h2><table class="odt-refs"><tr><td>OBJET</td><td>: ${esc(d.objet)}</td></tr><tr><td><u><b>RÉFÉRENCES</b></u></td><td>: ${br(d.refs)}</td></tr><tr><td><u><b>ANNEXE(S)</b></u></td><td>: ${esc(d.annexes)}</td></tr><tr><td><u><b>PIÈCE(S) JOINTE(S)</b></u></td><td>: ${esc(d.pj)}</td></tr></table><div class="odt-body">${body}</div><div class="odt-sign">${esc(d.sign)}<br>(${esc(d.fonction)})</div>${foot}</div>`;
+}
+function exportODT(k, text, title) {
+  if (!odtAvailable(k)) { toast('Modèle ODT non intégré à cette version.', 'err'); return; }
+  const { f } = parseDocText(text);
+  download(`PROJET_${k === 'cr' ? 'Compte_rendu' : 'Note_de_service'}_${stampName()}.odt`, buildODT(k, text));
+  toast(`Projet enregistré au format ODT${f.objet ? '' : ' (objet non renseigné)'} : à relire, compléter et soumettre à validation avant signature.`, 'ok', 5500);
+}
+
+/* ==========================================================================
    Module 27 : assistant de rédaction administrative — modèles personnalisables
    et données locales uniquement. Aucun document n'est réputé validé ou signé.
    ========================================================================== */
@@ -3455,11 +3877,15 @@ Référence : {{fiche.reference}}
 Je vous prie d'agréer, {{formule_appel_fin}}, l'expression de ma considération distinguée.
 
 {{signataire}}` },
-  { key: 'note', name: 'Note de service', sources: [], body: DOC_HEAD + `NOTE DE SERVICE N° [À COMPLÉTER]
-du {{date}}
-
+  { key: 'note', name: 'Note de service', sources: [], layout: 'ns', body: `N° : [À COMPLÉTER]
 Objet : [À COMPLÉTER]
-Destinataires : [À COMPLÉTER]
+Références : [À COMPLÉTER ou Néant]
+Annexe(s) : Néant
+Pièce(s) jointe(s) : Néant
+Signataire : [À COMPLÉTER : NOM Prénom]
+Fonction : {{signataire}}
+
+DESTINATAIRES : [À COMPLÉTER]
 
 1. Contexte
 [À COMPLÉTER]
@@ -3468,10 +3894,11 @@ Destinataires : [À COMPLÉTER]
 [À COMPLÉTER]
 
 3. Entrée en vigueur
-La présente note prend effet à compter du [À COMPLÉTER].
-
-{{signataire}}` },
-  { key: 'cr', name: 'Compte rendu de réunion', sources: ['reunions'], body: DOC_HEAD + `COMPTE RENDU DE RÉUNION
+La présente note prend effet à compter du [À COMPLÉTER].` },
+  { key: 'cr', name: 'Compte rendu de réunion', sources: ['reunions'], layout: 'cr', body: `N° : [À COMPLÉTER]
+Expéditeur : {{auteur}}
+Destinataire : [À COMPLÉTER : autorité destinataire]
+Objet : compte rendu de la réunion « {{fiche.titre}} »
 
 Réunion : {{fiche.titre}}
 Date : {{fiche.date}} — {{fiche.heure}} à {{fiche.heureFin}}
@@ -3485,9 +3912,7 @@ Participants : {{fiche.participants}}
 {{fiche.compteRendu}}
 
 3. Actions décidées
-{{fiche.actionsCR}}
-
-Rédacteur : {{nom}}` },
+{{fiche.actionsCR}}` },
   { key: 'intervention', name: "Fiche d'intervention (espaces verts)", sources: ['gv_interventions'], body: DOC_HEAD + `FICHE D'INTERVENTION
 
 Date : {{fiche.date}} {{fiche.heure}}
@@ -3540,7 +3965,7 @@ N° d'enregistrement : {{fiche.num}}
 
 Fait le {{date}}
 {{signataire}}` },
-  { key: 'relance', name: 'Message de relance', sources: ['courriers', 'messages', 'demandes'], body: `Objet : RELANCE — {{fiche.objet}}
+  { key: 'relance', name: 'Message de relance', sources: ['courriers', 'demandes'], body: `Objet : RELANCE — {{fiche.objet}}
 
 {{formule_appel}},
 
@@ -3552,14 +3977,14 @@ Je vous remercie par avance.
 
 {{nom}}
 {{fonction}}` },
-  { key: 'bilan', name: "Bilan d'activité", sources: [], period: true, body: DOC_HEAD + `BILAN D'ACTIVITÉ DE LA SECTION COMMANDEMENT
-Période du {{periode_debut}} au {{periode_fin}}
+  { key: 'bilan', name: "Bilan d'activité", sources: [], period: true, layout: 'cr', body: `N° : [À COMPLÉTER]
+Expéditeur : {{auteur}}
+Destinataire : [À COMPLÉTER : autorité destinataire]
+Objet : bilan d'activité de la section commandement du {{periode_debut}} au {{periode_fin}}
 
 {{bloc.bilan}}
 
-Points marquants : [À COMPLÉTER]
-
-Établi par {{nom}}, le {{date}}` },
+Points marquants : [À COMPLÉTER]` },
   { key: 'passation', name: 'Passation de consignes', sources: [], period: true, body: `PASSATION DE CONSIGNES
 Absence du {{periode_debut}} au {{periode_fin}} — établie le {{date}} par {{nom}}
 
@@ -3585,7 +4010,10 @@ Absence du {{periode_debut}} au {{periode_fin}} — établie le {{date}} par {{n
 {{bloc.consignes}}
 
 Points de contact : [À COMPLÉTER]` },
-  { key: 'point', name: 'Point de situation', sources: [], period: true, body: DOC_HEAD + `POINT DE SITUATION — {{date}}
+  { key: 'point', name: 'Point de situation', sources: [], period: true, layout: 'cr', body: `N° : [À COMPLÉTER]
+Expéditeur : {{auteur}}
+Destinataire : [À COMPLÉTER : autorité destinataire]
+Objet : point de situation de la section commandement au {{date_courte}}
 
 1. Synthèse
 {{bloc.synthese}}
@@ -3603,7 +4031,7 @@ Points de contact : [À COMPLÉTER]` },
 {{bloc.bilan}}` },
 ];
 const DOC_VARS = {
-  'date': 'date du jour en toutes lettres', 'date_courte': 'date du jour (JJ/MM/AAAA)', 'lieu_date': '« Orléans, le … » (lieu à adapter)', 'nom': 'nom / fonction de l’utilisateur', 'fonction': 'fonction', 'unite': 'unité', 'signataire': 'bloc signataire',
+  'date': 'date du jour en toutes lettres', 'date_courte': 'date du jour (JJ/MM/AAAA)', 'lieu_date': '« Ville, le … » (ville du profil)', 'nom': 'nom / fonction de l’utilisateur', 'auteur': 'grade, nom et fonction (expéditeur)', 'ville': 'ville (lieu de rédaction)', 'fonction': 'fonction', 'unite': 'unité', 'signataire': 'bloc signataire',
   'formule_appel': 'Madame, Monsieur', 'formule_appel_fin': 'Madame, Monsieur', 'periode_debut': 'début de période', 'periode_fin': 'fin de période',
   'fiche.<champ>': 'champ de la fiche source (ex. fiche.objet)', 'fiche.titre': 'intitulé de la fiche', 'fiche.details': 'liste de tous les champs renseignés',
   'bloc.synthese': 'synthèse quotidienne', 'bloc.urgences': 'urgences et retards', 'bloc.echeances': 'échéances de la période', 'bloc.taches_ouvertes': 'tâches non clôturées',
@@ -3658,7 +4086,7 @@ function fillTemplate(body, { col, id, from, to }) {
   return body.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, key) => {
     if (key.startsWith('bloc.')) return docBlock(key.slice(5), from || t, to || addDays(t, 7));
     if (key.startsWith('fiche.')) { if (!r) return `[À COMPLÉTER : ${key.slice(6)}]`; const v = ficheValue(col, r, key.slice(6)); return v == null ? `[À COMPLÉTER : ${key.slice(6)}]` : v; }
-    const vars = { date: fmtLong(t), date_courte: fmtD(t), lieu_date: 'Orléans, le ' + fmtLong(t).replace(/^\S+ /, ''), nom: p.nom, fonction: p.fonction, unite: p.unite, signataire: p.signataire, formule_appel: 'Madame, Monsieur', formule_appel_fin: 'Madame, Monsieur', periode_debut: fmtD(from || t), periode_fin: fmtD(to || addDays(t, 7)) };
+    const vars = { date: fmtLong(t), date_courte: fmtD(t), lieu_date: (p.ville || 'Orléans') + ', le ' + fmtLong(t).replace(/^\S+ /, ''), nom: p.nom, ville: p.ville || '', auteur: [[p.grade, p.nom].filter(Boolean).join(' '), p.fonction].filter(Boolean).join(', '), fonction: p.fonction, unite: p.unite, signataire: p.signataire, formule_appel: 'Madame, Monsieur', formule_appel_fin: 'Madame, Monsieur', periode_debut: fmtD(from || t), periode_fin: fmtD(to || addDays(t, 7)) };
     return key in vars ? vars[key] : `[À COMPLÉTER : ${key}]`;
   });
 }
@@ -3669,6 +4097,7 @@ function renderDocGen(host) {
   if (!st.tplKey && st.col && !st.text) st.tplKey = (T.find(t => t.sources.includes(st.col)) || T[0] || {}).key || '';
   if (st.tplKey && !T.find(t => t.key === st.tplKey) && !st.text) st.tplKey = T[0]?.key || '';
   const tpl = T.find(t => t.key === st.tplKey);
+  if (st.layout === undefined || st.layoutFor !== st.tplKey) { st.layout = tpl ? (tpl.layout || '') : (st.layout || ''); st.layoutFor = st.tplKey; }
   if (tpl && st.col && !tpl.sources.includes(st.col)) { st.col = tpl.sources[0] || ''; st.id = ''; }
   if (tpl && !st.col && tpl.sources.length) st.col = tpl.sources[0];
   if (!st.from) st.from = tpl && tpl.key === 'bilan' ? startOfWeek(today()) : today();
@@ -3683,20 +4112,22 @@ function renderDocGen(host) {
         <div class="fld"><label>Fiche (données reprises automatiquement)</label><select data-s="id"><option value="">— aucune (mentions à compléter) —</option>${recs.map(r => `<option value="${esc(r.id)}" ${r.id === st.id ? 'selected' : ''}>${esc(short(DEFS[st.col].title(r), 70))}</option>`).join('')}</select></div>` : ''}
       <div class="fld"><label>Période (blocs automatiques)</label><div style="display:flex;gap:6px"><input type="date" data-s="from" value="${esc(st.from)}"><input type="date" data-s="to" value="${esc(st.to)}"></div></div>
       ${tpl && tpl.key === 'bilan' ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-per="w">Semaine</button><button class="btn sm" data-per="m">Mois</button><button class="btn sm" data-per="pm">Mois précédent</button></div>` : ''}
+      <div class="fld"><label>Mise en page</label><select data-lay>${Object.entries(LAYOUTS).map(([k, l]) => `<option value="${k}" ${k === st.layout ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${st.layout ? `<small>Lignes d'en-tête reconnues (en début de texte, avant la première ligne vide) : N°, Expéditeur, Destinataire, Objet, Références, Annexe(s), Pièce(s) jointe(s), Signataire, Fonction, Date.</small>` : ''}</div>
       <button class="btn primary" data-gen>${ic('refresh', 'sm')} Générer / regénérer</button>
       <p class="muted small">Regénérer remplace le texte de droite.</p>
     </div></div>
-    <div class="card"><div class="card-h">${ic('file')} Prévisualisation modifiable <span class="r" style="display:flex;gap:6px"><button class="btn sm" data-copy>${ic('copy', 'sm')} Copier</button><button class="btn sm" data-txt>${ic('download', 'sm')} .txt</button>${st.tplKey === 'passation' ? `<button class="btn sm" data-consigne>${ic('flag', 'sm')} Enregistrer comme consigne</button>` : ''}<button class="btn sm primary" data-print>${ic('printer', 'sm')} Imprimer / PDF</button></span></div>
+    <div class="card"><div class="card-h">${ic('file')} Prévisualisation modifiable <span class="r" style="display:flex;gap:6px"><button class="btn sm" data-copy>${ic('copy', 'sm')} Copier</button><button class="btn sm" data-txt>${ic('download', 'sm')} .txt</button>${odtAvailable(st.layout) ? `<button class="btn sm" data-odt title="Document ODT (LibreOffice / Word) au format du modèle officiel">${ic('download', 'sm')} .odt (modèle officiel)</button>` : ''}${st.tplKey === 'passation' ? `<button class="btn sm" data-consigne>${ic('flag', 'sm')} Enregistrer comme consigne</button>` : ''}<button class="btn sm primary" data-print>${ic('printer', 'sm')} Imprimer / PDF</button></span></div>
       <div class="card-b"><textarea class="doc-area" data-area rows="28" placeholder="Choisissez un modèle puis « Générer ».">${esc(st.text)}</textarea>
       <p class="muted small">${(st.text.match(/\[À COMPLÉTER[^\]]*\]/g) || []).length} mention(s) « À COMPLÉTER » restante(s).</p></div></div>
   </div>`;
   const area = $('[data-area]', host); area.oninput = () => { st.text = area.value; };
-  host.onchange = e => { const k = e.target.dataset.s; if (!k) return; st[k] = e.target.value; if (k === 'tplKey') { st.col = ''; st.id = ''; st.from = ''; st.to = ''; } if (k === 'col') st.id = ''; if (k !== 'from' && k !== 'to') st.auto = true; renderDocGen(host); };
+  host.onchange = e => { if (e.target.dataset.lay !== undefined) { st.layout = e.target.value; renderDocGen(host); return; } const k = e.target.dataset.s; if (!k) return; st[k] = e.target.value; if (k === 'tplKey') { st.col = ''; st.id = ''; st.from = ''; st.to = ''; } if (k === 'col') st.id = ''; if (k !== 'from' && k !== 'to') st.auto = true; renderDocGen(host); };
   $$('[data-per]', host).forEach(b => b.onclick = () => { const t = today(); const p = b.dataset.per; if (p === 'w') { st.from = startOfWeek(t); st.to = addDays(st.from, 6); } else if (p === 'm') { st.from = startOfMonth(t); st.to = endOfMonth(t); } else { st.from = startOfMonth(addMonths(startOfMonth(t), -1)); st.to = endOfMonth(st.from); } st.auto = true; renderDocGen(host); });
   $('[data-gen]', host).onclick = async () => { if (st.text && !(await confirmDlg('Remplacer le texte actuel par une nouvelle génération ?', { ok: 'Regénérer' }))) return; st.auto = true; renderDocGen(host); };
   $('[data-copy]', host).onclick = () => copyText(area.value).then(ok => toast(ok ? 'Texte copié.' : 'Copie impossible : sélectionnez le texte manuellement.', ok ? 'ok' : 'warn'));
   $('[data-txt]', host).onclick = () => download(`PILOTCOM-${(tpl ? tpl.key : 'document')}-${stampName()}.txt`, area.value.replace(/\n/g, '\r\n'));
-  $('[data-print]', host).onclick = () => printHTML(tpl ? tpl.name : (st.title || 'Document'), `<pre>${esc(area.value)}</pre>`, { draft: true });
+  $('[data-print]', host).onclick = () => printHTML(tpl ? tpl.name : (st.title || 'Document'), st.layout ? layoutHTML(st.layout, area.value) : `<pre>${esc(area.value)}</pre>`, { draft: true });
+  const od = $('[data-odt]', host); if (od) od.onclick = () => exportODT(st.layout, area.value);
   const cs = $('[data-consigne]', host); if (cs) cs.onclick = () => { DB.insert('consignes', { date: today(), type: 'Passation (absence)', objet: `Passation de consignes — absence du ${fmtD(st.from)} au ${fmtD(st.to)}`, contenu: area.value, emetteur: 'Adjointe au chef de section', priorite: 'Haute', validite: st.to, statut: 'Active' }); toast('Passation enregistrée dans les consignes actives.'); };
 }
 function renderDocTemplates(host) {
@@ -3718,12 +4149,13 @@ function editTemplate(i, done) {
   const m = modal({ title: i >= 0 ? 'Modifier le modèle' : 'Nouveau modèle', size: 'xl' });
   m.body.innerHTML = `<div class="form"><div class="fld"><label>Nom du modèle <b class="req">*</b></label><input type="text" data-n value="${esc(t.name)}" maxlength="120"></div>
     <div class="fld"><label>Source de données (facultatif)</label><select data-src><option value="">Aucune</option>${COLS().map(c => `<option value="${c}" ${t.sources[0] === c ? 'selected' : ''}>${esc(DEFS[c].plural)}</option>`).join('')}</select></div>
+    <div class="fld"><label>Mise en page par défaut</label><select data-lay>${Object.entries(LAYOUTS).map(([k, l]) => `<option value="${k}" ${k === (t.layout || '') ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
     <div class="fld full"><label>Texte du modèle</label><textarea class="doc-area" data-b rows="22">${esc(t.body)}</textarea><small>Variables : {{date}}, {{nom}}, {{fiche.objet}}, {{fiche.details}}, {{bloc.urgences}}… (liste complète dans l'onglet Modèles).</small></div></div>`;
   m.foot.innerHTML = `<span class="sp"></span><button class="btn" data-c>Annuler</button><button class="btn primary" data-ok>Enregistrer</button>`;
   m.foot.querySelector('[data-c]').onclick = () => m.close();
   m.foot.querySelector('[data-ok]').onclick = () => {
     const name = $('[data-n]', m.body).value.trim(); if (!name) { toast('Indiquez un nom.', 'err'); return; }
-    const src = $('[data-src]', m.body).value; const nt = Object.assign(t, { name, body: $('[data-b]', m.body).value.slice(0, 50000) });
+    const src = $('[data-src]', m.body).value; const nt = Object.assign(t, { name, body: $('[data-b]', m.body).value.slice(0, 50000), layout: $('[data-lay]', m.body).value });
     if (src) nt.sources = t.sources.includes(src) ? [src].concat(t.sources.filter(x => x !== src)) : [src]; else nt.sources = [];
     if (i < 0) T.push(nt); persistNow(); m.close(); toast('Modèle enregistré.'); done();
   };
@@ -3883,7 +4315,7 @@ const MAX_IMPORT = 50 * 1024 * 1024;
 function backupPayload(cols, { settings = true, extras = true } = {}) {
   const full = !cols;
   const o = { app: 'PILOTCOM', schema: S.schema, version: APP.version, exportedAt: nowStamp(), partial: !full, createdAt: S.createdAt, rev: S.rev, data: {} };
-  for (const col of cols || COLS()) if (DEFS[col]) o.data[col] = DB.all(col);
+  for (const col of cols || COLS().concat(LEGACY_COLS.filter(c => (S.data[c] || []).length))) if (DEFS[col] || LEGACY_COLS.includes(col)) o.data[col] = DB.all(col);
   if (settings) o.settings = S.settings;
   if (full && extras) { o.trash = S.trash; o.history = S.history; o.notif = S.notif; o.meta = S.meta; }
   return o;
@@ -3974,7 +4406,7 @@ async function importBackupDialog(file) {
     m.close(true); toast(mode === 'replace' ? 'Sauvegarde restaurée.' : `Fusion terminée : ${n.added} fiche(s) ajoutée(s), ${n.updated} mise(s) à jour.`, 'ok', 5000);
   };
 }
-function afterStateChange() { CACHE = { rev: -1 }; initSettingsDefaults(); applyPrefs(); touch(); persistNow(); render(); }
+function afterStateChange() { CACHE = { rev: -1 }; initSettingsDefaults(); if (typeof runMigrations === 'function') runMigrations(); applyPrefs(); touch(); persistNow(); render(); }
 function replaceState(st) { S = st; afterStateChange(); return {}; }
 function mergeState(st) {
   let added = 0, updated = 0;
@@ -4137,18 +4569,17 @@ function buildDemo() {
   // Courrier
   [['Arrivée', -12, 'Demande d’hébergement de stagiaires', 'Centre de formation (fictif)', '', 'Traité'], ['Arrivée', -4, 'Note relative aux contrôles périodiques', 'État-major', '', 'À traiter'], ['Départ', -15, 'Demande de devis — réfection de la cour', '', 'Prestataire fictif', 'En attente de réponse'], ['Départ', -2, 'Compte rendu d’activité mensuel', '', 'État-major', 'Traité'], ['Arrivée', -1, 'Invitation cérémonie', 'Groupement départemental', '', 'Enregistré']]
     .forEach(([sens, j, objet, expediteur, destinataire, statut], i) => ins('courriers', { sens, date: d(j), objet, expediteur, destinataire, statut, service: sv[i % sv.length], reponseAttendue: statut === 'En attente de réponse', dateLimite: i === 1 ? d(3) : '', dateTraitement: statut === 'Traité' ? d(j + 2) : '' }));
-  ins('messages', { dateReception: d(-6), service: 'État-major', refMessage: 'MSG-FICTIF-0412', objet: 'Recensement des besoins en véhicules', actionRequise: 'Transmettre l’état du pool', statut: 'Transmis pour attribution', transmisA: R[3], dateTransmission: d(-5), echeance: d(2) });
-  ins('messages', { dateReception: d(-1), service: 'Bureau ressources humaines', refMessage: 'MSG-FICTIF-0419', objet: 'Mise à jour des fiches de poste', statut: 'À traiter', echeance: d(10) });
   // Espaces verts
-  const ag = [1, 2, 3].map(n => ins('gv_agents', { matricule: 'EV-00' + n, libelle: 'Agent espaces verts n° ' + n, fonction: n === 1 ? "Chef d'équipe" : 'Agent', quotite: '100 %', actif: true, prochainEntretien: d(20 + n * 15) }));
+  // Un seul jardinier (identité fictive) ; d'autres agents peuvent être ajoutés dans l'onglet « Agents ».
+  const ag = [ins('gv_agents', { grade: 'Adjoint technique', nom: 'EXEMPLE', prenom: 'Camille (fictif)', fonction: 'Agent des espaces verts', quotite: '100 %', heuresJour: 7, heureDebut: '08:00', competences: 'Tonte, taille, petit entretien mécanique', habilitations: 'Autorisation de conduite tondeuse autoportée (fictive)', actif: true, prochainEntretien: d(45) })];
   const eq = ins('gv_equipements', { reference: 'EQ-TD-01', designation: 'Tondeuse autoportée', type: 'Tondeuse', etat: 'Bon', affecteA: ag[0].id, prochaineVerif: d(30) });
-  ins('gv_entretiens', { agent: ag[1].id, type: 'Entretien annuel', datePrevue: d(9), heure: '10:00', statut: 'Programmé' });
-  ins('gv_absences', { agent: ag[2].id, type: 'Congé annuel', debut: d(2), fin: d(6) });
-  [[-3, 0, 'Tonte', "Cour d'honneur", 'Réalisée'], [-1, 1, 'Taille de haies', 'Haies périphériques', 'Réalisée'], [1, 0, 'Désherbage', 'Parking principal', 'Planifiée'], [2, 1, 'Tonte', 'Parc nord', 'Planifiée'], [3, 2, 'Ramassage des feuilles', 'Abords bâtiment A', 'Planifiée']]
-    .forEach(([j, a, nature, zone, statut]) => ins('gv_interventions', { date: d(j), heure: '08:00', agent: ag[a].id, nature, zone, duree: 3, statut, equipement: nature === 'Tonte' ? eq.id : '' }));
+  ins('gv_entretiens', { agent: ag[0].id, type: 'Entretien annuel', datePrevue: d(9), heure: '10:00', statut: 'Programmé' });
+  ins('gv_absences', { agent: ag[0].id, type: 'Congé annuel', debut: d(15), fin: d(19) });
+  [[-3, 'Ramassage des feuilles', 'Abords bâtiment A', 'Réalisée', 'ev-feuilles'], [-1, 'Élagage', 'Parc nord', 'Réalisée', 'ev-elagage'], [-1, 'Tour de surveillance des infrastructures', 'Ensemble du site', 'Réalisée', 'surv-tour'], [2, 'Entretien du matériel', 'Atelier / local matériel', 'Planifiée', 'mat-hiver']]
+    .forEach(([j, nature, zone, statut, guide]) => ins('gv_interventions', { date: d(j), heure: '08:00', agent: ag[0].id, nature, zone, duree: guide === 'surv-tour' ? 0.5 : 3, statut, guide }));
   ins('gv_anomalies', { date: d(-2), zone: 'Parc nord', gravite: 'Élevée', statut: 'Ouverte', description: 'Branche menaçant de tomber au-dessus du cheminement piéton.', echeance: d(3) });
   ins('gv_fournitures', { designation: 'Sacs de végétaux', quantite: 50, unite: 'unité(s)', urgence: 'Normale', dateBesoin: d(10), statut: 'À commander' });
-  ins('gv_modeles', { titre: 'Tonte hebdomadaire cour d’honneur', nature: 'Tonte', zone: "Cour d'honneur", agent: ag[0].id, recurrence: 'hebdomadaire', debut: d(7), heure: '08:00', duree: 2, actif: true });
+  ins('gv_modeles', { titre: 'Contrôle hebdomadaire du stock de sel et du matériel de déneigement', nature: 'Déneigement / salage', zone: 'Poste de garde / accès', agent: ag[0].id, recurrence: 'hebdomadaire', debut: d(7), fin: d(90), heure: '13:30', duree: 0.5, actif: true });
   // Hébergements
   const lg = [['LOG-A-01', 'T2', 'Bâtiment A', 'GAV'], ['LOG-A-02', 'T3', 'Bâtiment A', 'GAV'], ['LOG-C-11', 'Studio', 'Bâtiment C', 'CSTAGN'], ['LOG-C-12', 'Studio', 'Bâtiment C', 'Stagiaire'], ['LOG-C-13', 'Chambre', 'Bâtiment C', 'Stagiaire']]
     .map(([reference, type, batiment, categorie]) => ins('heb_logements', { reference, type, batiment, categorie, capacite: 1, etat: 'Disponible' }));
@@ -4344,13 +4775,14 @@ function saveSettings(msg = 'Paramètres enregistrés.') { CACHE = { rev: -1 }; 
 /* ---------- Profil, alertes, numérotation ---------- */
 const ALERT_FIELDS = [
   { k: 'soon', l: 'Échéance « proche » (jours avant)', t: 'number', min: 1, max: 60 }, { k: 'courrierRelance', l: 'Relance courrier sans réponse (jours)', t: 'number', min: 1, max: 120 },
-  { k: 'messageRelance', l: 'Relance message organique (jours)', t: 'number', min: 1, max: 120 }, { k: 'colisAttente', l: 'Colis non remis (jours)', t: 'number', min: 1, max: 30 },
+  { k: 'demandeRelance', l: 'Relance demande de service sans réponse (jours)', t: 'number', min: 1, max: 120 }, { k: 'colisAttente', l: 'Colis non remis (jours)', t: 'number', min: 1, max: 30 },
   { k: 'restitution', l: 'Restitution à anticiper (jours avant)', t: 'number', min: 1, max: 60 }, { k: 'kmMarge', l: 'Marge kilométrique avant entretien (km)', t: 'number', min: 0, max: 10000 },
   { k: 'backupDays', l: 'Rappel de sauvegarde après (jours)', t: 'number', min: 1, max: 90 },
 ];
 function renderProfileTab(host) {
   const P = S.settings.profile, A = S.settings.alerts;
-  const pf = [{ k: 'nom', l: 'Nom affiché / fonction courte' }, { k: 'fonction', l: 'Fonction (documents)' }, { k: 'unite', l: 'Unité / service' }, { k: 'signataire', l: 'Bloc signataire par défaut' }];
+  const pf = [{ k: 'grade', l: 'Grade' }, { k: 'nom', l: 'Nom affiché (Prénom NOM ou fonction courte)' }, { k: 'fonction', l: 'Fonction (documents)' }, { k: 'unite', l: 'Unité / service' }, { k: 'signataire', l: 'Bloc signataire par défaut' }, { k: 'ville', l: 'Ville (« Ville, le … »)' },
+    { k: 'adresse', l: 'Adresse (pied de page ODT)' }, { k: 'tel', l: 'Téléphone de service' }, { k: 'fax', l: 'Fax' }, { k: 'mail', l: 'Adresse de messagerie de service' }];
   host.innerHTML = `<div class="grid g2"><div class="card"><div class="card-h">${ic('users')} Profil utilisateur</div><div class="card-b"><div class="form" data-pf>${pf.map(f => fieldHTML(f, P[f.k] || '')).join('')}</div>
       <p class="muted small">Ces informations alimentent les modèles de documents. Elles restent sur ce poste.</p></div></div>
     <div class="card"><div class="card-h">${ic('mail')} Numérotation du courrier</div><div class="card-b"><div class="form"><div class="fld full"><label>Format</label><input type="text" data-cf value="${esc(S.settings.courrierFormat)}" maxlength="60"><small>Variables : {SENS} (A/D), {AAAA}, {AA}, {MM}, {N:4} (numéro sur 4 chiffres). Avec {MM}, la séquence repart chaque mois.</small></div>
@@ -4499,7 +4931,6 @@ function renderSecurityTab(host) {
     <p class="muted small">Seule une empreinte salée (SHA-256) du mot de passe est conservée. Le logiciel se verrouille aussi à chaque ouverture lorsqu'un mot de passe est défini.</p></div></div>
     <div class="card"><div class="card-h">${ic('shield')} Confidentialité</div><div class="card-b"><ul class="small" style="line-height:1.7;margin:0;padding-left:18px">
       <li>Aucune connexion réseau : la politique de sécurité du fichier interdit tout envoi (aucune API, aucun CDN, aucune télémétrie).</li>
-      <li>Aucune connexion aux messageries institutionnelles : les messages sont saisis manuellement.</li>
       <li>Les registres badges et télécommandes refusent automatiquement les codes d'accès, codes PIN et secrets.</li>
       <li>Les hébergés et bénéficiaires sont désignés par des identifiants internes ou pseudonymisés.</li>
       <li>Les documents générés sont des projets à relire et à faire valider ; ils ne sont jamais présentés comme validés ou signés.</li>
@@ -4537,13 +4968,17 @@ registerPage({
 
 /* ---------- Aide intégrée ---------- */
 const HELP = [
-  ['Prise en main', 'home', `<p>PILOT'COM centralise le suivi de la section commandement : tâches, agenda, courrier, messages organiques, espaces verts, hébergements, badges, pool automobile, matériels, vaguemestre, inspections, permanences, RAA, coordination, rédaction et statistiques.</p>
+  ['Prise en main', 'home', `<p>PILOT'COM centralise le suivi de la section commandement : tâches, agenda, courrier, espaces verts, hébergements, badges, pool automobile, matériels, vaguemestre, inspections, permanences, RAA, coordination, rédaction et statistiques.</p>
     <ol><li><b>Tableau de bord</b> : vue de la journée, retards, échéances, validations. Personnalisable (bouton « Personnaliser »).</li><li><b>Création rapide</b> : bouton <b>+</b> en haut (ou <kbd>Alt</kbd>+<kbd>N</kbd> pour une tâche).</li>
     <li><b>Recherche globale</b> : <kbd>Ctrl</kbd>+<kbd>K</kbd>, puis tapez un mot, une référence, une immatriculation…</li><li><b>Fiches</b> : cliquez une ligne pour l'ouvrir ; <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> enregistre, <kbd>Échap</kbd> ferme.</li><li><b>Actions</b> : bouton ⋯ en bout de ligne (dupliquer, reporter, déléguer, clôturer, archiver, créer une tâche liée, générer un document…).</li></ol>`],
   ['Code couleur', 'flag', `<p>Le même code couleur s'applique partout :</p><p><span class="badge k-red">Rouge</span> urgent ou en retard · <span class="badge k-orange">Orange</span> échéance proche · <span class="badge k-blue">Bleu</span> en cours · <span class="badge k-violet">Violet</span> attente de validation · <span class="badge k-yellow">Jaune</span> attente d'une réponse · <span class="badge k-green">Vert</span> terminé ou validé · <span class="badge k-grey">Gris</span> archivé.</p><p>Les statuts sont modifiables (Paramètres › Statuts) : leur <i>nature</i> fixe la couleur et le comportement.</p>`],
   ['Interconnexion des modules', 'refresh', `<ul><li>Toutes les échéances (tâches, courriers, réservations, entretiens, permanences, restitutions…) alimentent automatiquement l'<b>agenda</b> et les <b>alertes</b>.</li><li>Certaines fiches créent et tiennent à jour une <b>tâche liée</b> (entretien de véhicule, anomalie grave, décision, actions d'un compte rendu…) ; la tâche se clôt quand la fiche source est soldée.</li><li>Une anomalie saisie lors d'une intervention crée une fiche d'anomalie ; un mouvement de matériel met à jour le stock ; une restitution de véhicule met à jour son kilométrage.</li><li>Les <b>conflits</b> (double réservation, double attribution, agent absent, permanence en double) sont bloqués ou signalés.</li></ul>`],
   ['Notifications et assistant', 'bell', `<p>Le centre de notifications (cloche) regroupe retards, échéances proches, relances, restitutions, conflits, validations, stocks bas, dossiers incomplets, incohérences et rappel de sauvegarde. Chaque alerte peut être marquée lue, reportée ou transformée en tâche.</p><p><b>Limite :</b> les alertes ne sont calculées que lorsque PILOT'COM est ouvert. Aucune notification n'est émise quand le logiciel est fermé.</p><p>L'<b>assistant</b> est un moteur de règles local (sans IA distante) : il propose des priorités et des synthèses ; ses propositions restent des aides à la décision.</p>`],
-  ['Rédaction', 'file', `<p>Le module Rédaction produit des <b>projets</b> de documents à partir de modèles personnalisables et des données des fiches. Les zones non renseignées apparaissent sous la forme <code>[À COMPLÉTER : …]</code>.</p><p>Un document généré n'est <b>jamais</b> validé ni signé automatiquement : l'impression porte la mention « PROJET », jusqu'à relecture et validation hiérarchique.</p>`],
+  ['Rédaction', 'file', `<p>Le module Rédaction produit des <b>projets</b> de documents à partir de modèles personnalisables et des données des fiches. Les zones non renseignées apparaissent sous la forme <code>[À COMPLÉTER : …]</code>.</p><p>Un document généré n'est <b>jamais</b> validé ni signé automatiquement : l'impression porte la mention « PROJET », jusqu'à relecture et validation hiérarchique.</p>
+    <p><b>Modèles officiels (compte rendu, note de service).</b> Choisissez la « Mise en page » puis « .odt (modèle officiel) » : le document est produit au format ODT (LibreOffice, Word) dans la trame fournie (en-tête, unité, logo, pied de page). Les lignes placées en tête du texte, avant la première ligne vide, remplissent les rubriques du modèle : <code>N° :</code>, <code>Expéditeur :</code>, <code>Destinataire :</code>, <code>Objet :</code>, <code>Références :</code>, <code>Annexe(s) :</code>, <code>Pièce(s) jointe(s) :</code>, <code>Signataire :</code>, <code>Fonction :</code>. Plusieurs valeurs se séparent par « / ». Grade, ville, adresse, téléphone et messagerie de service se règlent dans Paramètres › Profil. Le fichier est nommé « PROJET_… » : il reste à relire, compléter et faire valider avant signature.</p>`],
+  ['Espaces verts', 'leaf', `<p><b>Agents</b> : une fiche par personne (grade, nom, prénom, quotité, horaires, compétences et habilitations). Le matricule interne est attribué automatiquement s'il est laissé vide. Ajoutez autant d'agents que nécessaire.</p>
+    <p><b>Plan de travail du jour</b> : « Proposer le plan » répartit une ou plusieurs tâches par agent et par jour ouvré selon le mois et la saison, les missions de la fiche de poste (espaces verts, surveillance des infrastructures, véhicules, manutention, logements, matériel, devis), les cérémonies et visites, les entrées et sorties de logements, les restitutions de véhicules, les absences et les jours fériés. La charge respecte la capacité de chaque agent (heures × quotité). Rien n'est créé avant « Valider et créer » ; les fiches de travail s'impriment.</p>
+    <p><b>Guide saisonnier</b> : travaux conseillés mois par mois, fréquences, consignes de sécurité, spécificités d'une caserne et cadre réglementaire. Les références réglementaires sont à vérifier avant diffusion.</p>`],
   ['Sauvegardes et restauration', 'save', `<ul><li>Chaque modification est enregistrée automatiquement dans le <b>stockage local</b> du navigateur (indicateur en bas du menu).</li><li><b>Sauvegarde complète</b> : bouton disquette (1 clic) → fichier JSON. Export <b>chiffré</b> possible (AES-GCM 256, mot de passe non récupérable).</li><li><b>Sauvegarde automatique dans un fichier</b> (Chrome, Edge) : Données & sauvegardes › choisir un fichier.</li><li><b>Restauration</b> : Données & sauvegardes › Importer (remplacer ou fusionner, avec aperçu).</li><li><b>CSV</b> : chaque tableau s'exporte vers Excel et accepte l'import avec correspondance des colonnes, aperçu et détection des doublons.</li><li><b>Corbeille</b> et <b>historique</b> : toute suppression est récupérable ; toute modification est tracée.</li></ul><p class="muted small">Vider les données de navigation efface la base locale : exportez régulièrement.</p>`],
   ['Confidentialité et limites', 'shield', `<ul><li>Fichier unique, hors ligne : aucune donnée n'est transmise sur Internet, aucune télémétrie.</li><li>Aucune connexion aux messageries institutionnelles.</li><li>Ne saisissez jamais de code d'accès, de code PIN ni de secret d'authentification.</li><li>Pas de planning opérationnel sensible dans le module permanences.</li><li>Le RAA de PILOT'COM complète le registre officiel ; il ne le remplace pas.</li><li>Le verrouillage d'écran masque l'affichage ; il ne chiffre pas les données stockées.</li><li>Les données de démonstration sont entièrement fictives.</li></ul>`],
   ['Raccourcis clavier', 'grid', `<table class="t static"><tbody><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Recherche globale</td></tr><tr><td><kbd>Alt</kbd>+<kbd>N</kbd></td><td>Nouvelle tâche</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Entrée</kbd></td><td>Enregistrer la fiche ouverte</td></tr><tr><td><kbd>Échap</kbd></td><td>Fermer la fenêtre</td></tr></tbody></table>`],
@@ -4563,6 +4998,7 @@ registerPage({
    ========================================================================== */
 function boot() {
   loadState();
+  if (typeof runMigrations === 'function') runMigrations();
   buildShell();
   initKeys();
   if (typeof initTooltips === 'function') initTooltips();

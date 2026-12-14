@@ -86,7 +86,7 @@ DEFS.demandes = {
   ranges: [['date', 'dateReponse', 'La réponse ne peut précéder la demande']],
   beforeSave(r) { if (statusKind('demandes', r.statut) === 'done' && !r.dateReponse) r.dateReponse = today(); },
   dates: r => r.echeance ? [{ date: r.echeance, label: 'Demande ' + (r.service || '') + ' : ' + r.objet, alert: true }] : [],
-  alerts(r) { const d = +S.settings.alerts.messageRelance || 5; const since = (r.updatedAt || r.date || '').slice(0, 10); if (recKind('demandes', r) === 'waiting' && dDiff(today(), since) >= d) return [{ type: 'noreply', sev: 'yellow', title: 'Demande sans réponse : ' + r.objet, date: since, detail: 'En attente depuis le ' + fmtD(since) }]; return []; },
+  alerts(r) { const d = +S.settings.alerts.demandeRelance || 5; const since = (r.updatedAt || r.date || '').slice(0, 10); if (recKind('demandes', r) === 'waiting' && dDiff(today(), since) >= d) return [{ type: 'noreply', sev: 'yellow', title: 'Demande sans réponse : ' + r.objet, date: since, detail: 'En attente depuis le ' + fmtD(since) }]; return []; },
   actions: [{ label: 'Créer une tâche', icon: 'checksq', primary: true, show: r => !isDone('demandes', r), run: r => taskFromRecord('demandes', r, { titre: 'Demande ' + r.service + ' : ' + r.objet, echeance: r.echeance || addDays(today(), 5), responsable: r.responsable }) }],
 };
 

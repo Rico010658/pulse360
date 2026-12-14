@@ -17,4 +17,10 @@ async function open(file, { fresh = true, ctx, welcome = false } = {}) {
 let fails = 0, passes = 0;
 function check(cond, label) { if (cond) { passes++; console.log('  ✔ ' + label); } else { fails++; console.log('  ✘ ' + label); } }
 function summary() { console.log(`\nRésultat : ${passes} réussis, ${fails} échecs`); process.exitCode = fails ? 1 : 0; }
-module.exports = { open, check, summary };
+/** Recharge la page après avoir laissé au navigateur le temps de valider l'écriture du stockage local, puis attend la fin du démarrage. */
+async function reloadApp(page) {
+  await page.waitForTimeout(500);
+  await page.reload();
+  await page.waitForFunction(() => typeof S !== 'undefined' && S && document.querySelector('#nav [data-p]'));
+}
+module.exports = { open, check, summary, reloadApp };

@@ -119,8 +119,9 @@ const DEFAULT_LISTS = {
   services: ['Section commandement', 'État-major', 'Bureau ressources humaines', 'Bureau logistique', 'Bureau finances', 'Bureau communication', "Centre d'opérations", 'Service des systèmes d\'information', 'Groupement départemental', 'Unité extérieure'],
   responsables: ['Chef de section', 'Adjointe au chef de section', 'Secrétariat SC', 'Gestionnaire logistique', 'Référent espaces verts'],
   typesEvenements: ['Réunion', 'Rendez-vous', 'Échéance administrative', 'Événement', 'Rappel', 'Formation'],
-  gvNatures: ['Tonte', 'Taille de haies', 'Désherbage', 'Arrosage', 'Élagage', 'Ramassage des feuilles', 'Plantation', 'Entretien du matériel', 'Nettoyage des abords'],
-  zonesGV: ["Cour d'honneur", 'Parc nord', 'Abords bâtiment A', 'Parking principal', 'Espace logements', 'Haies périphériques'],
+  gvNatures: ['Tonte', 'Taille de haies', 'Débroussaillage', 'Désherbage', 'Arrosage', 'Élagage', 'Ramassage des feuilles', 'Plantation', 'Paillage', 'Scarification / aération', 'Traitement des déchets verts', 'Mise en valeur (cérémonie)', 'Déneigement / salage', 'Nettoyage des abords', 'Tour de surveillance des infrastructures', 'Entretien 1er niveau véhicules', 'Nettoyage de véhicule', 'Manutention', 'Vérification de logement', 'Entretien du matériel', 'Établissement de devis'],
+  zonesGV: ["Cour d'honneur", 'Parc nord', 'Abords bâtiment A', 'Parking principal', 'Espace logements', 'Haies périphériques', 'Clôture périphérique', 'Poste de garde / accès', 'Parc automobile SC', 'Logements stagiaires / GAV', 'Atelier / local matériel', 'Ensemble du site'],
+  gradesGV: ['Adjoint technique', 'Adjoint technique principal de 2e classe', 'Adjoint technique principal de 1re classe', 'Agent contractuel', 'Ouvrier de l’État'],
   typesAbsence: ['Congé annuel', 'Formation', 'Récupération', 'Absence autorisée', 'Autre'],
   typesActes: ['Arrêté', 'Décision', 'Délégation de signature', 'Note de service', 'Instruction', 'Ordre de mission', 'Autre'],
   creneaux: ['Journée', 'Matin', 'Après-midi'],
@@ -135,7 +136,7 @@ const DEFAULT_LISTS = {
 };
 const LIST_LABELS = {
   categories: 'Catégories de tâches', priorites: 'Priorités', services: 'Services', responsables: 'Responsables / intervenants',
-  typesEvenements: "Types d'événements", gvNatures: "Natures d'interventions (espaces verts)", zonesGV: 'Zones (espaces verts)',
+  typesEvenements: "Types d'événements", gvNatures: "Natures d'interventions (espaces verts)", zonesGV: 'Zones (espaces verts)', gradesGV: 'Grades / corps (espaces verts)',
   typesAbsence: "Types d'absence", typesActes: "Natures d'actes (RAA)", creneaux: 'Créneaux de permanence', postesPermanence: 'Postes de permanence',
   catMateriel: 'Catégories de matériel', catControle: 'Catégories de contrôle', typesVehicule: 'Types de véhicule',
   typesLogement: 'Types de logement', categoriesHeb: "Catégories d'hébergés", typesPli: 'Types de plis (vaguemestre)', typesReunion: 'Types de réunion',
@@ -149,11 +150,11 @@ let BOOT = { firstRun: false, storageOK: true, storageErr: null, corrupt: false 
 
 function defaultSettings() {
   return {
-    profile: { nom: 'Adjointe au chef de section', fonction: 'Adjointe au chef de la section commandement', unite: 'Région de gendarmerie (données fictives)', signataire: 'Le chef de la section commandement' },
+    profile: { nom: 'Adjointe au chef de section', fonction: 'Adjointe au chef de la section commandement', unite: 'Région de gendarmerie (données fictives)', signataire: 'Le chef de la section commandement', grade: '', ville: 'Orléans', adresse: '', tel: '', fax: '', mail: '' },
     theme: 'light', compact: false, sideCollapsed: false,
     lists: clone(DEFAULT_LISTS), statuses: {}, hiddenPages: [],
     dash: null,
-    alerts: { soon: 7, courrierRelance: 10, colisAttente: 2, restitution: 7, backupDays: 7, kmMarge: 1000, messageRelance: 5 },
+    alerts: { soon: 7, courrierRelance: 10, colisAttente: 2, restitution: 7, backupDays: 7, kmMarge: 1000, demandeRelance: 5 },
     courrierFormat: '{SENS}-{AAAA}-{N:4}',
     taskTemplates: null, checklists: null, customFields: {}, docTemplates: null,
     lock: null, lockMinutes: 0,
@@ -197,6 +198,8 @@ function mergeSettings(base, inc) {
   }
   return base;
 }
+/** Collections de modules retirés : conservées telles quelles (sauvegardes) mais plus affichées. */
+const LEGACY_COLS = ['messages'];
 function sanitizeState(raw) {
   if (!raw || typeof raw !== 'object' || raw.app !== 'PILOTCOM' || !raw.data || typeof raw.data !== 'object') throw new Error("Le fichier n'est pas une sauvegarde PILOT'COM valide.");
   const st = defaultState();
@@ -205,7 +208,7 @@ function sanitizeState(raw) {
   st.rev = Number(clean.rev) || 0;
   st.settings = mergeSettings(defaultSettings(), clean.settings || {});
   for (const col of Object.keys(clean.data || {})) {
-    if (!DEFS[col] || !Array.isArray(clean.data[col])) continue;
+    if (!Array.isArray(clean.data[col]) || (!DEFS[col] && !LEGACY_COLS.includes(col))) continue;
     const seen = new Set();
     st.data[col] = clean.data[col].map(sanitizeRecord).filter(r => r && !seen.has(r.id) && seen.add(r.id));
   }
