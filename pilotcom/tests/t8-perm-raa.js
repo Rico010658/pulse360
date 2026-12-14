@@ -1,0 +1,71 @@
+const { open, check, summary } = require('./harness');
+(async () => {
+  const f = process.argv[2];
+  const { browser, page, errors } = await open(f);
+  const base = page.url().split('#')[0];
+  console.log('Étape 8a — permanences');
+  await page.evaluate(() => { ['P-01', 'P-02', 'P-03'].forEach((id, i) => DB.insert('perm_personnel', { identifiant: id, libelle: 'Personnel ' + (i + 1), actif: true })); });
+  const [p1, p2, p3] = await page.evaluate(() => DB.all('perm_personnel').map(p => p.id));
+  const m1 = await page.evaluate(() => startOfMonth(addMonths(startOfMonth(today()), 1)));
+  await page.evaluate(([p1, m1]) => DB.insert('perm_indispos', { personnel: p1, debut: m1, fin: addDays(m1, 9), motif: 'Formation' }), [p1, m1]);
+  await page.goto(base + '#/permanences/repartition'); await page.waitForFunction(p => UI.page === p, 'permanences'); await page.waitForSelector('[data-gen]');
+  check((await page.textContent('#content')).includes('validées par le responsable'), 'rappel : validation humaine obligatoire');
+  await page.click('[data-gen]'); await page.click('.ov [data-ok]'); await page.waitForSelector('.ov:last-child [data-ok]:has-text("Enregistrer")');
+  check((await page.textContent('.ov:last-child')).includes('Prévisualisation'), 'prévisualisation de la proposition');
+  await page.click('.ov:last-child [data-ok]'); await page.waitForTimeout(300);
+  const P = await page.evaluate(() => DB.all('permanences'));
+  const wd = await page.evaluate(([m1]) => rangeDays(m1, endOfMonth(m1)).filter(d => !isWeekend(d)).length, [m1]);
+  check(P.length === wd, `un créneau par jour ouvré (${P.length}/${wd})`);
+  check(P.every(p => p.statut === 'Proposition'), 'désignations au statut « Proposition »');
+  check(!P.some(p => p.agent === p1 && p.date <= m1.slice(0,8) + '10'), 'indisponibilités respectées');
+  const counts = await page.evaluate(() => { const c = {}; DB.all('permanences').forEach(p => c[p.agent] = (c[p.agent] || 0) + 1); return Object.values(c); });
+  check(Math.max(...counts) - Math.min(...counts) <= Math.ceil(wd / 3), 'répartition équilibrée ' + JSON.stringify(counts));
+  check(await page.evaluate(() => allConflicts().filter(c => c.col === 'permanences').length) === 0, 'aucun chevauchement généré');
+  // tableau de service
+  check(await page.textContent('#topTitle') === 'Permanences' && await page.locator('#permtab').count() === 1, 'tableau de service du mois proposé');
+  check(await page.locator('#permtab .chip.k-validation').count() === wd, 'propositions en violet');
+  // conflits de saisie
+  const d0 = P[0].date;
+  const errs = await page.evaluate(([d0, p2]) => validateRecord('permanences', { date: d0, creneau: 'Matin', poste: "Bureau d'accueil", agent: p2, statut: 'Proposition' }, true).errors, [d0, p2]);
+  check(errs.some(e => e.includes('Chevauchement')), 'chevauchement Journée / Matin détecté');
+  const e2 = await page.evaluate(([m1, p1]) => validateRecord('permanences', { date: addDays(m1, 2), creneau: 'Journée', poste: 'Autre poste', agent: p1, statut: 'Proposition' }, true).errors, [m1, p1]);
+  check(e2.some(e => e.includes('indisponible')), 'désignation d’un personnel indisponible refusée');
+  // remplacement + revalidation
+  await page.click('#permtab .chip >> nth=0'); await page.waitForSelector('.ov');
+  await page.click('.ov [data-more]'); await page.click('.menu button:has-text("Valider")');
+  await page.click('.ov [data-ok]'); await page.waitForTimeout(150);
+  const first = await page.evaluate(d => DB.all('permanences').find(p => p.date === d), d0);
+  check(first.statut === 'Validée' && first.validePar === 'Chef de section', 'validation individuelle par le responsable');
+  const other = [p1, p2, p3].find(x => x !== first.agent && x !== p1);
+  await page.evaluate(id => { replacePerm(DB.get('permanences', id)); }, first.id);
+  await page.selectOption('.ov [data-k=agent]', other); await page.click('.ov [data-ok]'); await page.waitForTimeout(150);
+  const rep = await page.evaluate(id => DB.get('permanences', id), first.id);
+  check(rep.agent === other && rep.titulaireInitial === first.agent && rep.statut === 'Modifiée — à revalider', 'remplacement tracé et soumis à revalidation');
+  await page.click('[data-valall]'); await page.click('.ov [data-ok]'); await page.waitForTimeout(300);
+  check(await page.evaluate(() => DB.all('permanences').every(p => p.statut === 'Validée')), 'validation groupée');
+  // répartition counts table
+  await page.click('.tab[data-t=repartition]'); await page.fill('[data-k=from]', m1); await page.waitForTimeout(150);
+  check(await page.locator('table.t tbody tr').count() === 3, 'calcul du nombre de permanences par personnel');
+  // échéances sécurité
+  await page.click('.tab[data-t=securite]'); await page.waitForSelector('[data-r=new]');
+  check((await page.textContent('#content')).includes('ne doit pas être saisi'), 'avertissement planning opérationnel sensible');
+  await page.click('[data-r=new]'); await page.fill('.ov [data-k=objet]', 'Transmission tableau janvier'); await page.fill('.ov [data-k=echeance]', await page.evaluate(() => addDays(today(), 6)));
+  await page.click('.ov [data-save]'); await page.waitForFunction(() => !document.querySelector('.ov [data-save]') || document.querySelectorAll('.ov').length > 1 || document.querySelector('.ov .err, .ov .notice.err'), null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
+  check(await page.evaluate(() => DB.all('tasks').some(t => t.linkCol === 'perm_echeances')), 'échéance sécurité → tâche + agenda');
+  console.log('Étape 8b — RAA');
+  await page.goto(base + '#/raa/registre'); await page.waitForFunction(p => UI.page === p, 'raa'); await page.waitForSelector('[data-r=new]');
+  check((await page.textContent('#content')).includes('ne remplace pas le registre institutionnel'), 'mention : registre complémentaire');
+  await page.evaluate(() => { const t = today(); DB.insert('raa', { reference: 'RAA-2026-001', dateActe: addDays(t, -40), nature: 'Arrêté', service: 'État-major', objet: 'Délégation de signature', statut: 'Diffusé', dateDiffusion: addDays(t, -38) }); DB.insert('raa', { reference: 'RAA-2026-002', dateActe: addDays(t, -5), nature: 'Décision', service: 'Section commandement', objet: 'Organisation des permanences', statut: 'Signé — à diffuser' }); DB.insert('raa', { reference: 'RAA-2026-003', dateActe: t, nature: 'Note de service', service: 'Section commandement', objet: 'Horaires accueil', statut: 'Enregistré' }); });
+  await page.click('.tab[data-t=adiffuser]'); await page.click('.tab[data-t=registre]'); await page.waitForTimeout(100);
+  await page.selectOption('[data-rf=service]', 'Section commandement');
+  await page.fill('[data-r=from]', await page.evaluate(() => addDays(today(), -10))); await page.waitForTimeout(150);
+  await page.fill('[data-r=q]', 'horaires'); await page.waitForTimeout(300);
+  check(await page.locator('table.t tbody tr').count() === 1, 'recherche multicritère (service + période + texte)');
+  check(await page.evaluate(() => validateRecord('raa', { reference: 'RAA-2026-001', dateActe: today(), nature: 'Arrêté', service: 'État-major', objet: 'x', statut: 'Enregistré' }, true).errors.length) === 1, 'référence d’acte unique');
+  await page.evaluate(() => { const r = DB.all('raa')[2]; DB.patch('raa', r.id, { dateDiffusion: today() }); });
+  check(await page.evaluate(() => DB.all('raa')[2].statut) === 'Diffusé', 'date de diffusion → statut diffusé');
+  await page.click('.tab[data-t=historique]'); await page.waitForTimeout(80);
+  check((await page.textContent('#content')).includes('Date de diffusion'), 'historique des modifications du RAA');
+  check(errors.length === 0, 'aucune erreur JavaScript' + (errors.length ? ' : ' + errors.join(' | ') : ''));
+  await browser.close(); summary();
+})();
