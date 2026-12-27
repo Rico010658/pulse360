@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import catalogue from '../src/generated/catalogue.json';
 import reserve from '../src/generated/reserve.json';
@@ -141,5 +142,12 @@ describe('suggestions', () => {
     expect(suggererIngredients('crème')[0].id).toMatch(/^creme-(liquide|fraiche|epaisse)|^creme$/);
     expect(suggererIngredients('poulet').slice(0, 2).map((i) => i.id)).toContain('blanc-poulet');
     expect(suggererIngredients('riz')[0].id).toMatch(/^riz/);
+  });
+});
+
+describe('photos', () => {
+  it('ont toutes un fichier, une licence libre et une source', () => {
+    const photos = JSON.parse(readFileSync('data/photos.json', 'utf8')) as Record<string, { url: string; licence: string; source: string }>;
+    for (const p of Object.values(photos)) { expect(existsSync('public' + p.url)).toBe(true); expect(p.licence).toMatch(/^(CC0 1\.0|Domaine public)$/); expect(p.source).toMatch(/^https:/); }
   });
 });
