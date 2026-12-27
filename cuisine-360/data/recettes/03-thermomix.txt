@@ -1,0 +1,723 @@
+# Soupe de légumes d'hiver | sou,leg,enf | 15 | 1
+3 carotte, 2 poireau, 2 pdt, 1 navet, 1 oignon, 700ml bouillon-legumes, 20g beurre
+- Couper tous les légumes en morceaux. Les mixer grossièrement. | tm 5s v5
+- Ajouter le beurre et faire suer. | tm 4m 100 v1
+- Verser le bouillon, saler et cuire. | tm 22m 100 v1
+- Mixer progressivement jusqu'à la texture souhaitée. | tm 1m v8
+! Monte la vitesse par paliers et garde le gobelet en place pour éviter les projections.
+~ Un reste de fromage frais la rend plus onctueuse.
+
+# Velouté de courge butternut | sou,leg,enf | 10 | 1
+800g courge, 1 oignon, 1 pdt, 600ml bouillon-legumes, 80ml creme, 1pi muscade
+- Couper la courge et la pomme de terre en cubes, hacher l'oignon. | tm 5s v5
+- Ajouter le bouillon et la muscade, saler et cuire. | tm 22m 100 v1
+- Ajouter la crème et mixer. | tm 1m v8
+! Garde quelques graines de courge pour les griller à l'Air Fryer.
+~ Lait de coco et curry à la place de la crème.
+
+# Velouté de potimarron aux noisettes | sou,leg | 10 | 1
+800g potimarron, 1 oignon, 650ml bouillon-volaille, 80ml creme, 40g noisettes
+- Concasser les noisettes et les réserver. | tm 3s v6
+- Hacher l'oignon et le potimarron en morceaux, non épluché. | tm 6s v5
+- Verser le bouillon, saler et cuire. | tm 22m 100 v1
+- Ajouter la crème et mixer. Servir avec les noisettes. | tm 1m v8
+! Le potimarron se garde avec sa peau, bien lavée.
+~ Châtaignes à la place des noisettes.
+
+# Velouté de carottes au gingembre | sou,leg | 10 | 1
+700g carotte, 1 oignon, 15g gingembre, 700ml bouillon-legumes, 1 orange, 1cs huile-olive
+- Hacher l'oignon, le gingembre et les carottes. | tm 7s v5
+- Faire suer avec l'huile. | tm 4m 100 v1
+- Verser le bouillon, saler et cuire. | tm 20m 100 v1
+- Ajouter le jus de l'orange et mixer. | tm 1m v8
+! Des carottes nouvelles se cuisinent sans épluchage.
+~ Cumin et coriandre.
+
+# Soupe poireaux pommes de terre | sou,leg,enf | 10 | 1
+4 poireau, 3 pdt, 800ml bouillon-volaille, 80ml creme, 20g beurre
+- Émincer les poireaux. | tm 5s v4
+- Ajouter le beurre et faire suer. | tm 5m 100 v1
+- Ajouter les pommes de terre en dés et le bouillon, saler, cuire. | tm 20m 100 v1
+- Ajouter la crème et mixer. | tm 40s v7
+! Ne mixe pas trop longtemps, la pomme de terre devient collante.
+~ Servie froide avec de la ciboulette.
+
+# Velouté de brocoli au fromage frais | sou,leg,enf | 10 | 1
+2 brocoli, 1 oignon, 600ml bouillon-legumes, 120g fromage-frais
+- Hacher l'oignon et le brocoli en bouquets. | tm 6s v5
+- Verser le bouillon, saler et cuire. | tm 15m 100 v1
+- Ajouter le fromage frais et mixer. | tm 1m v8
+! Une cuisson courte garde une belle couleur verte.
+~ Bleu d'Auvergne pour les adultes.
+
+# Velouté de champignons | sou,leg | 10 | 1
+600g champignon, 1 echalote, 500ml bouillon-volaille, 150ml creme, 20g beurre, 1cs maizena
+- Hacher l'échalote et les champignons. | tm 5s v5
+- Ajouter le beurre et faire suer sans le gobelet. | tm 6m 100 v1
+- Verser le bouillon et la fécule, saler et cuire. | tm 12m 100 v2
+- Ajouter la crème et mixer. | tm 1m v8
+! Brosse les champignons plutôt que de les laisser tremper.
+~ Quelques gouttes de jus de citron au service.
+
+# Soupe de tomates rôties au basilic | sou,leg | 10 | 1
+1200g tomate, 1 oignon, 2 ail, 2cs huile-olive, 300ml bouillon-legumes, 15g basilic
+- Couper les tomates et l'oignon en quartiers, mélanger avec l'huile et l'ail. Rôtir dans les deux tiroirs. | nj 1+2 roast 180 20 match
+- Mettre dans le bol avec le bouillon, saler et cuire. | tm 8m 100 v1
+- Ajouter le basilic et mixer. | tm 1m v8
+! Le rôtissage concentre le goût, même avec des tomates un peu fades.
+~ Mozzarella en dés dans l'assiette.
+
+# Velouté de courgettes à la menthe | sou,leg | 10 | 1
+5 courgette, 1 oignon, 400ml bouillon-legumes, 100g fromage-frais, 10g menthe
+- Hacher l'oignon et les courgettes. | tm 5s v5
+- Verser le bouillon, saler et cuire. | tm 15m 100 v1
+- Ajouter le fromage frais et la menthe, mixer. | tm 1m v8
+! Délicieux glacé en été.
+~ Basilic et parmesan.
+
+# Soupe de lentilles corail et carottes | sou,leg | 10 | 1
+200g lentilles-corail, 3 carotte, 1 oignon, 1cc cumin, 900ml bouillon-legumes, 1cs huile-olive, 0.5 citron
+- Hacher l'oignon et les carottes. | tm 5s v5
+- Faire revenir avec l'huile et le cumin. | tm 3m 100 v1
+- Ajouter les lentilles rincées et le bouillon, cuire. | tm 18m 100 v1
+- Saler, ajouter le jus de citron et mixer. | tm 40s v7
+! Le citron réveille la soupe : ne l'oublie pas.
+~ Lait de coco et curry.
+
+# Velouté de pois cassés aux lardons | sou | 10 | 1
+250g pois-casses, 1 carotte, 1 oignon, 1000ml bouillon-legumes, 100g lardons
+- Hacher l'oignon et la carotte. | tm 5s v5
+- Ajouter les pois cassés rincés et le bouillon, cuire. | tm 45m 100 v1
+- Griller les lardons pendant ce temps. | nj 1 airfry 190 8 r4
+- Mixer la soupe, goûter avant de saler, servir avec les lardons. | tm 1m v8
+! La soupe épaissit en refroidissant : allonge-la avec un peu d'eau.
+~ Croûtons de pain rassis à l'ail.
+
+# Velouté de chou-fleur au comté | sou,leg | 10 | 1
+1 chou-fleur, 1 oignon, 500ml lait, 300ml eau, 80g comte, 1pi muscade
+- Hacher l'oignon et le chou-fleur en bouquets, en deux fois si besoin. | tm 6s v5
+- Ajouter le lait, l'eau et la muscade, saler et cuire. | tm 20m 95 v1
+- Ajouter le comté et mixer. | tm 1m v8
+! À 95 °C, le lait ne déborde pas.
+~ Curry doux et lait de coco.
+
+# Soupe de petits pois à la menthe | sou,leg,enf | 5 | 1
+600g petits-pois, 1 oignon, 600ml bouillon-legumes, 60ml creme, 8g menthe
+- Hacher l'oignon. | tm 5s v5
+- Ajouter les petits pois et le bouillon, saler et cuire. | tm 14m 100 v1
+- Ajouter la crème et la menthe, mixer. | tm 1m30 v8
+! Mixe une minute de plus pour une texture très lisse.
+~ Copeaux de jambon cru.
+
+# Gaspacho andalou | sou,ent | 15 | 1
+1000g tomate, 1 concombre, 1 poivron-rouge, 1 ail, 3cs huile-olive, 1cs vinaigre, 60g pain
+- Couper les tomates, le concombre et le poivron en morceaux.
+- Mettre tous les ingrédients dans le bol, assaisonner et mixer. | tm 1m30 v9
+- Réserver au réfrigérateur. | t 2h
+! Lave soigneusement les légumes : la soupe n'est pas cuite.
+~ Pastèque à la place d'un tiers des tomates.
+
+# Crème de panais à la poire | sou,leg | 10 | 2
+4 panais, 1 poire, 1 oignon, 650ml bouillon-volaille, 80ml creme
+- Hacher l'oignon, les panais et la poire. | tm 6s v5
+- Verser le bouillon, saler et cuire. | tm 20m 100 v1
+- Ajouter la crème et mixer. | tm 1m v8
+! La poire adoucit le panais et plaît aux enfants.
+~ Copeaux de bleu au moment de servir.
+
+# Soupe à l'oignon gratinée | sou,ent | 15 | 2
+6 oignon, 30g beurre, 1cs farine, 100ml vin-blanc, 800ml bouillon-boeuf, 150g pain, 100g comte
+- Émincer les oignons. | tm 4s v4.5
+- Ajouter le beurre et faire fondre les oignons. | tm 15m 110 v1 inv
+- Ajouter la farine, le vin et le bouillon, saler et cuire. | tm 20m 100 v1 inv
+- Répartir dans quatre bols résistants au four, couvrir de pain et de comté. Gratiner deux bols par tiroir. | nj 1+2 airfry 190 6 match
+@ Quatre bols allant au four, à la taille des tiroirs
+! Sors les bols avec des gants épais.
+~ Cidre à la place du vin.
+
+# Béchamel | sau | 2 | 1
+500ml lait, 50g beurre, 50g farine, 1pi muscade
+- Mettre tous les ingrédients dans le bol, saler. | tm 8m 90 v4
+- Mixer si besoin pour lisser. | tm 5s v6
+! Filme au contact pour éviter la formation d'une peau.
+~ 80 g de comté pour une sauce Mornay.
+
+# Sauce tomate au basilic | sau,enf | 5 | 1
+800g tomates-pelees, 1 oignon, 1 ail, 2cs huile-olive, 1cc sucre, 10g basilic
+- Hacher l'oignon et l'ail. | tm 5s v5
+- Ajouter l'huile et faire revenir. | tm 4m 110 v1
+- Ajouter les tomates et le sucre, saler et cuire avec le panier posé sur le couvercle. | tm 20m 100 v1
+- Ajouter le basilic et mixer. | tm 15s v6
+> 3 jours au réfrigérateur ou 3 mois au congélateur.
+! Le panier à la place du gobelet laisse s'évaporer l'eau sans projections.
+~ Une carotte mixée avec l'oignon adoucit la sauce.
+
+# Sauce bolognaise | sau,via,enf | 10 | 1
+500g steak-hache, 1 oignon, 1 carotte, 1 celeri-branche, 1 ail, 500g coulis, 1cs concentre, 100ml vin-rouge, 2cs huile-olive
+- Hacher l'oignon, la carotte, le céleri et l'ail. | tm 6s v5
+- Faire revenir avec l'huile. | tm 5m 110 v1
+- Ajouter la viande émiettée. | tm 6m 110 v1 inv
+- Ajouter le vin, le coulis et le concentré, assaisonner et cuire. | tm 25m 100 v1 inv
+> 3 jours au réfrigérateur ou 2 mois au congélateur.
+! Le sens inverse garde les morceaux de viande.
+~ Lentilles corail à la place de la viande : 20 minutes.
+
+# Pesto au basilic | sau | 5 | 1
+60g basilic, 60g parmesan, 40g pignons, 1 ail, 120ml huile-olive
+- Mixer le parmesan en morceaux et l'ail. | tm 10s v10
+- Ajouter le basilic et les pignons, mixer. | tm 8s v7
+- Racler les bords, ajouter l'huile et mélanger. | tm 15s v3
+> 5 jours au réfrigérateur, recouvert d'huile, ou 2 mois au congélateur.
+! Goûte avant de saler : le parmesan suffit souvent.
+~ Roquette et noix.
+
+# Pesto rouge aux tomates séchées | sau | 5 | 1
+150g tomates-sechees, 50g parmesan, 40g amandes, 1 ail, 10g basilic, 60ml huile-olive
+- Mixer le parmesan, les amandes et l'ail. | tm 10s v9
+- Ajouter les tomates séchées, le basilic et l'huile, mixer. | tm 15s v7
+! Utilise l'huile du bocal de tomates pour plus de goût.
+~ Ricotta pour une version à tartiner.
+
+# Mayonnaise | sau | 3 | 1 | p8 portions
+1 oeuf, 1cs moutarde, 1cs vinaigre, 220ml huile
+- Mettre l'œuf, la moutarde et le vinaigre dans le bol, saler. | tm 10s v3
+- Verser l'huile en filet sur le couvercle, gobelet en place. | tm 2m v4
+> À consommer le jour même, gardée au réfrigérateur : elle contient de l'œuf cru.
+! Tous les ingrédients doivent être à la même température. Déconseillée aux jeunes enfants et aux femmes enceintes.
+~ Ail et safran pour un aïoli rapide.
+
+# Sauce hollandaise | sau | 5 | 2
+3 oeuf, 130g beurre, 0.5 citron, 30ml eau
+- Mettre les jaunes des œufs, le jus de citron, l'eau et le beurre en dés dans le bol. | tm 6m 75 v3
+- Saler et émulsionner. | tm 10s v5
+> À servir aussitôt, ne se conserve pas.
+! Garde les blancs pour une meringue ou une omelette.
+~ Estragon et échalote pour une béarnaise.
+
+# Sauce au poivre | sau | 5 | 1
+1 echalote, 20g beurre, 150ml bouillon-boeuf, 200ml creme, 1cs maizena, 2cc poivre
+- Hacher l'échalote. | tm 4s v5
+- Ajouter le beurre et faire suer. | tm 3m 110 v1
+- Ajouter le bouillon, la crème, la fécule et le poivre concassé, cuire. | tm 7m 90 v2
+! Concasse le poivre juste avant de l'utiliser.
+~ Un trait de cognac, flambé hors du bol.
+
+# Sauce aux champignons | sau | 5 | 1
+300g champignon, 1 echalote, 20g beurre, 200ml creme, 1cs maizena, 1cc moutarde
+- Émincer les champignons et l'échalote. | tm 4s v4
+- Ajouter le beurre et cuire sans gobelet. | tm 7m 110 v1 inv
+- Ajouter la crème, la fécule et la moutarde, assaisonner. | tm 5m 90 v1 inv
+! Accompagne une volaille ou un filet mignon.
+~ Une cuillère de porto pour les adultes.
+
+# Sauce au bleu | sau | 2 | 1
+150g bleu, 200ml creme, 1cc maizena
+- Mettre le bleu en morceaux, la crème et la fécule dans le bol. | tm 6m 80 v3
+- Poivrer et lisser. | tm 5s v6
+! Ne sale pas, le fromage suffit.
+~ Roquefort et noix concassées.
+
+# Sauce yaourt et concombre façon tzatziki | sau,ape | 10 | 1
+2 yaourt, 1 concombre, 1 ail, 10g menthe, 1cs huile-olive
+- Râper le concombre et l'ail. Presser dans un torchon. | tm 4s v4.5
+- Ajouter les yaourts, la menthe et l'huile, assaisonner. | tm 10s v2 inv
+! Utilise un yaourt maison bien égoutté.
+~ Aneth à la place de la menthe.
+
+# Ketchup maison | sau,enf | 5 | 1 | p10 portions
+800g tomates-pelees, 1 oignon, 60g cassonade, 60ml vinaigre, 1cc paprika, 1pi quatre-epices
+- Hacher l'oignon. | tm 5s v5
+- Ajouter les tomates, la cassonade, le vinaigre, le paprika et les quatre-épices. {quatre-epices} Saler et réduire, panier sur le couvercle. | tm 35m 110 v2
+- Mixer très finement. | tm 1m v9
+> 10 jours au réfrigérateur en bocal propre et fermé.
+! Il épaissit en refroidissant.
+~ Paprika fumé pour une version barbecue.
+
+# Guacamole | ape,sau | 5 | 1
+3 avocat, 1 citron-vert, 1 oignon-rouge, 1 tomate, 10g coriandre
+- Hacher l'oignon rouge et la coriandre. {oignon-rouge} | tm 4s v5
+- Ajouter la chair des avocats et le jus de citron vert, saler. | tm 8s v4
+- Incorporer la tomate en dés à la spatule.
+> À consommer dans la journée, filmé au contact.
+! Choisis des avocats souples sous le pouce.
+~ Petits pois pour la moitié des avocats.
+
+# Houmous | ape,ent | 5 | 1 | p6 portions
+400g pois-chiches, 1 citron, 2cs sesame, 1 ail, 3cs huile-olive, 60ml eau, 1cc cumin
+- Mixer le sésame en poudre. | tm 20s v10
+- Ajouter l'ail et les pois chiches. | tm 10s v7
+- Ajouter le jus de citron, l'huile, l'eau et le cumin, saler et lisser. | tm 1m v6
+! Racle les parois une ou deux fois pour une texture très fine.
+~ Betterave cuite pour un houmous rose.
+
+# Tapenade noire | ape | 5 | 1 | p6 portions
+250g olives-noires, 2cs capres, 1 ail, 50ml huile-olive, 0.5 citron
+- Mettre les olives, les câpres et l'ail dans le bol. | tm 8s v5
+- Ajouter l'huile et le jus de citron. | tm 10s v4
+> 5 jours au réfrigérateur en bocal fermé.
+! Inutile de saler.
+~ Olives vertes et amandes.
+
+# Rillettes de thon au fromage frais | ape,ent,enf | 5 | 1
+200g thon-boite, 150g fromage-frais, 0.5 citron, 10g ciboulette, 1cc moutarde
+- Couper la ciboulette. | tm 3s v6
+- Ajouter le thon égoutté, le fromage frais, la moutarde et le jus de citron, assaisonner. | tm 15s v3
+! Sers sur du pain grillé ou dans des tomates cerises.
+~ Sardines ou saumon fumé.
+
+# Tartinade de saumon fumé à l'aneth | ape,ent | 5 | 1
+150g saumon-fume, 200g fromage-frais, 0.5 citron, 5g aneth
+- Mettre le saumon, le fromage frais, le jus de citron et l'aneth dans le bol. Poivrer. | tm 10s v5
+- Racler et mélanger à nouveau. | tm 5s v4
+! Déconseillé aux femmes enceintes à cause du poisson fumé.
+~ Truite fumée et ciboulette.
+
+# Gougères au comté | ape,ent | 15 | 2 | p6 portions
+150ml eau, 70g beurre, 100g farine, 3 oeuf, 100g comte
+- Râper le comté et le réserver. | tm 8s v6
+- Mettre l'eau, le beurre et une pincée de sel dans le bol. | tm 5m 100 v1
+- Ajouter la farine d'un coup. | tm 20s v4
+- Laisser tiédir 10 minutes bol ouvert, puis ajouter les œufs un par un, lame en marche. | tm 40s v5
+- Incorporer le comté, former des noix sur du papier cuisson et cuire. | nj 1+2 bake 180 20 match
+! N'ouvre pas le tiroir avant la fin : les choux retomberaient.
+~ Emmental et cumin.
+
+# Carottes râpées à l'orange | ent,leg,enf | 5 | 1
+6 carotte, 1 orange, 2cs huile-olive, 1cs vinaigre, 40g raisins
+- Mettre les carottes en tronçons, le jus d'orange, l'huile et le vinaigre dans le bol, saler. Râper. | tm 5s v5
+- Ajouter les raisins et réserver au frais.
+! Surveille la texture : deux secondes de trop et c'est une purée.
+~ Coriandre et cumin.
+
+# Coleslaw léger | ent,leg | 10 | 1
+1 chou-rouge, 2 carotte, 1 yaourt, 1cs moutarde, 1cs vinaigre, 1cc miel
+- Mettre la moitié du chou en morceaux dans le bol, râper, réserver, puis recommencer avec le reste et les carottes. | tm 5s v4.5
+- Mélanger le yaourt, la moutarde, le vinaigre et le miel, assaisonner et enrober les légumes.
+! Meilleur après une heure au réfrigérateur.
+~ Pomme verte et noix.
+
+# Taboulé de chou-fleur | ent,leg | 15 | 1
+1 chou-fleur, 200g tomate-cerise, 1 concombre, 20g persil, 10g menthe, 1 citron, 3cs huile-olive
+- Hacher le persil et la menthe, réserver. | tm 4s v6
+- Réduire le chou-fleur en semoule, en deux fois. | tm 5s v5
+- Mélanger avec les tomates cerises et le concombre en dés, les herbes, le jus de citron et l'huile. Assaisonner.
+! Se mange cru : lave bien le chou-fleur.
+~ Feta et grenade.
+
+# Pain de campagne | pai | 20 | 2 | p8 tranches | repos 90
+500g farine-t65, 320ml eau, 15g levure-fraiche, 10g sel
+- Tiédir l'eau avec la levure. | tm 2m 37 v2
+- Ajouter la farine et le sel, pétrir. | tm 5m petrin
+- Laisser lever sous un torchon humide jusqu'à ce que la pâte double. | t 1h
+- Former deux petites boules, les poser sur du papier cuisson et laisser lever à nouveau. | t 30m
+- Inciser, humidifier la surface et cuire une boule par tiroir. | nj 1+2 bake 200 25 match
+! Le pain est cuit quand il sonne creux sous les doigts.
+~ Graines de tournesol dans la pâte.
+
+# Petits pains au lait | pai,enf | 25 | 2 | p8 pains | repos 100
+500g farine, 230ml lait, 60g sucre, 70g beurre, 1 oeuf, 15g levure-fraiche, 6g sel
+- Tiédir le lait, la levure et le sucre. | tm 2m 37 v2
+- Ajouter la farine, le sel, le beurre mou et l'œuf, en gardant un peu de jaune pour la dorure. Pétrir. | tm 6m petrin
+- Laisser lever. | t 1h
+- Former huit pains, les disposer dans les deux tiroirs sur du papier cuisson et laisser lever. | t 40m
+- Dorer et cuire. | nj 1+2 bake 165 16 match
+! Congèle-les dès qu'ils sont froids et réchauffe-les 3 minutes à 150 °C.
+~ Pépites de chocolat.
+
+# Brioche du dimanche | pai,gat,enf | 25 | 3 | p10 tranches | repos 150
+500g farine, 4 oeuf, 80ml lait, 80g sucre, 180g beurre, 20g levure-fraiche, 8g sel
+- Tiédir le lait avec la levure et une cuillère de sucre. | tm 2m 37 v2
+- Ajouter la farine, le sel, le reste de sucre et trois œufs battus, pétrir. | tm 5m petrin
+- Ajouter le beurre en morceaux par l'orifice, lame en marche. | tm 5m petrin
+- Laisser lever à couvert. | t 90m
+- Dégazer, former deux petites tresses, les mettre dans deux moules et laisser lever. | t 60m
+- Dorer avec l'œuf restant et cuire. | nj 1+2 bake 160 25 match
+@ Deux petits moules à cake adaptés aux tiroirs
+! Une nuit au réfrigérateur pour la première pousse développe les arômes.
+~ Pralines roses.
+
+# Pain de mie moelleux | pai,enf | 15 | 2 | p12 tranches | repos 100
+450g farine, 260ml lait, 40g beurre, 20g sucre, 15g levure-fraiche, 8g sel
+- Tiédir le lait, le sucre et la levure. | tm 2m 37 v2
+- Ajouter la farine, le beurre et le sel, pétrir. | tm 5m petrin
+- Laisser lever. | t 60m
+- Façonner deux boudins, les placer dans deux petits moules beurrés et laisser lever. | t 40m
+- Cuire. | nj 1+2 bake 170 26 match
+@ Deux petits moules à cake adaptés aux tiroirs
+! Attends le refroidissement complet avant de trancher.
+~ Un tiers de farine complète.
+
+# Focaccia au romarin | pai,ape | 15 | 1 | p8 parts | repos 90
+450g farine, 300ml eau, 5cs huile-olive, 10g levure-fraiche, 8g sel, 10g romarin
+- Tiédir l'eau avec la levure. | tm 2m 37 v2
+- Ajouter la farine, le sel et une partie de l'huile, pétrir. | tm 4m petrin
+- Laisser lever. | t 60m
+- Étaler dans deux plats huilés, creuser avec les doigts, parsemer de romarin et arroser du reste d'huile. | t 30m
+- Cuire. | nj 1+2 bake 190 18 match
+@ Deux petits plats adaptés aux tiroirs
+! La pâte est collante, c'est normal : huile-toi les doigts.
+~ Olives et tomates cerises.
+
+# Pâte à pizza | pai,enf | 5 | 1 | repos 60
+400g farine-00, 240ml eau, 2cs huile-olive, 10g levure-fraiche, 8g sel
+- Tiédir l'eau et la levure. | tm 2m 37 v2
+- Ajouter la farine, l'huile et le sel, pétrir. | tm 3m petrin
+- Laisser lever, puis étaler en quatre petites pizzas et garnir. | t 60m
+- Cuire en plusieurs fournées sur papier cuisson. | nj 1+2 bake 200 10 match
+> Pâte crue : 24 heures au réfrigérateur ou 1 mois au congélateur.
+! Précuis la pâte 4 minutes avant de garnir pour un fond croustillant.
+~ Un tiers de semoule fine.
+
+# Buns pour burgers | pai,enf | 20 | 2 | p8 buns | repos 100
+450g farine, 200ml lait, 1 oeuf, 40g beurre, 25g sucre, 15g levure-fraiche, 8g sel, 1cs sesame
+- Tiédir le lait, le sucre et la levure. | tm 2m 37 v2
+- Ajouter la farine, l'œuf, le beurre et le sel, pétrir. | tm 5m petrin
+- Laisser lever. | t 60m
+- Former huit boules aplaties, laisser lever. | t 40m
+- Humidifier, parsemer de sésame et cuire quatre buns par tiroir. | nj 1+2 bake 170 14 match
+! Aplatis les boules, elles gonflent surtout en hauteur.
+~ Graines de pavot.
+
+# Pain complet aux graines | pai | 10 | 1 | p8 tranches | repos 90
+300g farine-complete, 200g farine-t65, 330ml eau, 80g graines, 15g levure-fraiche, 9g sel, 1cs miel
+- Tiédir l'eau, la levure et le miel. | tm 2m 37 v2
+- Ajouter les deux farines, le sel et les graines, pétrir. {farine-complete}{farine-t65} | tm 5m petrin
+- Laisser lever. | t 60m
+- Façonner deux pains et laisser lever. | t 30m
+- Cuire. | nj 1+2 bake 190 28 match
+! La farine complète boit davantage : la pâte doit rester souple.
+~ Noix et raisins secs.
+
+# Pains naan au fromage | pai,ape,enf | 20 | 2 | p6 naans | repos 60
+350g farine, 1 yaourt, 100ml eau, 8g levure-seche, 1cs huile, 6g sel, 150g fromage-frais, 20g beurre
+- Mettre l'eau et la levure dans le bol. | tm 1m 37 v2
+- Ajouter la farine, le yaourt, l'huile et le sel, pétrir. | tm 4m petrin
+- Laisser lever. | t 60m
+- Diviser en six, garnir de fromage frais, refermer et étaler doucement.
+- Cuire, puis badigeonner de beurre fondu. | nj 1+2 airfry 200 8 r4 match
+! Soude bien les bords pour que le fromage ne coule pas.
+~ Ail et coriandre dans le beurre.
+
+# Cake aux olives et jambon | gat,ape | 10 | 1 | p8 tranches
+180g farine, 3 oeuf, 100ml lait, 80ml huile-olive, 11g levure-chimique, 3 jambon, 100g olives-vertes, 100g fromage-rape
+- Mettre les œufs, le lait, l'huile, la farine et la levure dans le bol. | tm 30s v4
+- Ajouter le jambon en dés, les olives et l'emmental, poivrer. | tm 15s v2 inv
+- Répartir dans deux petits moules à cake et cuire. | nj 1+2 bake 160 32 match
+> 2 jours au réfrigérateur.
+@ Deux petits moules à cake adaptés aux tiroirs
+! Vérifie la cuisson avec la pointe d'un couteau.
+~ Chèvre et tomates séchées.
+
+# Gâteau au yaourt | gat,enf | 5 | 1 | p8 parts
+1 yaourt, 3 oeuf, 200g sucre, 250g farine, 100ml huile, 11g levure-chimique, 1 sucre-vanille
+- Mettre les œufs, le sucre, le sucre vanillé et le yaourt dans le bol. | tm 1m v4
+- Ajouter la farine, la levure et l'huile. | tm 30s v4
+- Verser dans deux moules beurrés de 16 cm et cuire. | nj 1+2 bake 160 32 match
+@ Deux moules de 16 cm
+! Couvre d'aluminium si le dessus colore trop vite.
+~ Pommes en dés ou zeste de citron.
+
+# Moelleux au chocolat | gat,des,enf | 10 | 1 | p8 parts
+200g chocolat, 150g beurre, 4 oeuf, 130g sucre, 60g farine
+- Hacher le chocolat. | tm 8s v7
+- Ajouter le beurre et faire fondre. | tm 4m 50 v2
+- Ajouter le sucre, les œufs et la farine. | tm 30s v4
+- Verser dans deux moules beurrés de 16 cm et cuire. | nj 1+2 bake 160 17 match
+@ Deux moules de 16 cm
+! Sors-le quand le centre tremble encore légèrement.
+~ Poudre d'amandes à la place de la farine.
+
+# Brownie aux noix | gat,enf | 10 | 1 | p9 carrés
+180g chocolat, 130g beurre, 3 oeuf, 150g cassonade, 80g farine, 80g noix
+- Concasser les noix et les réserver. | tm 3s v5
+- Faire fondre le chocolat et le beurre. | tm 5m 50 v2
+- Ajouter la cassonade, les œufs et la farine. | tm 25s v4
+- Incorporer les noix, verser dans deux petits plats carrés et cuire. | nj 1+2 bake 160 18 match
+@ Deux petits plats carrés adaptés aux tiroirs
+! Il se coupe plus proprement froid.
+~ Noisettes et chocolat au lait.
+
+# Cookies aux pépites de chocolat | gat,enf | 10 | 1 | p12 cookies | repos 30
+220g farine, 120g beurre, 110g cassonade, 1 oeuf, 150g pepites, 5g levure-chimique
+- Mélanger le beurre mou, la cassonade et l'œuf. | tm 30s v4
+- Ajouter la farine, la levure et une pincée de sel. | tm 20s v4
+- Ajouter les pépites. Former des boules et réfrigérer. | t 30m
+- Cuire sur papier cuisson, six par tiroir au maximum. | nj 1+2 bake 165 10 match
+! Ils sont mous à la sortie et durcissent en refroidissant.
+~ Beurre de cacahuète et chocolat au lait.
+
+# Madeleines au citron | gat,enf | 15 | 2 | p16 madeleines | repos 60
+150g farine, 120g beurre, 120g sucre, 3 oeuf, 5g levure-chimique, 1 citron
+- Faire fondre le beurre. | tm 3m 50 v1
+- Ajouter le sucre, les œufs et le zeste du citron. | tm 1m v4
+- Ajouter la farine et la levure. | tm 20s v4
+- Réfrigérer la pâte. | t 60m
+- Garnir des empreintes en silicone et cuire. | nj 1+2 bake 180 9 match
+@ Empreintes à madeleines en silicone adaptées aux tiroirs
+! Le choc entre pâte froide et chaleur forme la bosse.
+~ Miel et fleur d'oranger.
+
+# Muffins aux myrtilles | gat,enf | 10 | 1 | p8 muffins
+220g farine, 100g sucre, 2 oeuf, 120ml lait, 80ml huile, 11g levure-chimique, 150g myrtille
+- Mettre les œufs, le sucre, le lait et l'huile dans le bol. | tm 20s v4
+- Ajouter la farine et la levure, mélanger brièvement. | tm 10s v4
+- Incorporer les myrtilles à la spatule, remplir les moules aux deux tiers et cuire. | nj 1+2 bake 165 17 match
+@ Moules à muffins individuels en silicone
+! Une pâte peu mélangée donne des muffins plus légers.
+~ Framboises et chocolat blanc.
+
+# Cake au citron | gat | 10 | 1 | p8 tranches
+200g farine, 160g sucre, 3 oeuf, 120g beurre, 11g levure-chimique, 2 citron, 80g sucre-glace
+- Faire fondre le beurre. | tm 3m 50 v1
+- Ajouter le sucre, les œufs, le zeste et le jus d'un citron. | tm 40s v4
+- Ajouter la farine et la levure. | tm 20s v4
+- Répartir dans deux petits moules à cake et cuire. | nj 1+2 bake 160 30 match
+- Mélanger le sucre glace avec un peu de jus de citron et napper le cake froid.
+@ Deux petits moules à cake adaptés aux tiroirs
+! Prélève le zeste avant de presser les fruits.
+~ Graines de pavot.
+
+# Gâteau aux pommes | gat,des,enf | 15 | 1 | p8 parts
+4 pomme, 150g farine, 120g sucre, 3 oeuf, 80g beurre, 60ml lait, 8g levure-chimique, 1cc cannelle
+- Faire fondre le beurre. | tm 3m 50 v1
+- Ajouter le sucre, les œufs, le lait, la farine, la levure et la cannelle. | tm 30s v4
+- Incorporer les pommes en fines lamelles à la spatule, verser dans deux moules de 16 cm.
+- Cuire. | nj 1+2 bake 160 32 match
+@ Deux moules de 16 cm
+! Beaucoup de fruits, peu de pâte : c'est ce qui le rend fondant.
+~ Poires et amandes.
+
+# Cheesecake aux spéculoos | gat,des | 20 | 2 | p8 parts | repos 240
+180g speculoos, 70g beurre, 500g fromage-frais, 100g creme-epaisse, 110g sucre, 3 oeuf, 1cc vanille
+- Mixer les spéculoos avec le beurre fondu, tasser dans deux moules de 16 cm. | tm 10s v7
+- Mélanger le fromage frais, la crème, le sucre, les œufs et la vanille. | tm 30s v4
+- Verser sur les fonds et cuire doucement. | nj 1+2 bake 140 35 match
+- Laisser refroidir dans le tiroir entrouvert, puis réfrigérer. | t 4h
+> 3 jours au réfrigérateur.
+@ Deux moules à charnière de 16 cm
+! Le centre doit encore trembler en fin de cuisson.
+~ Coulis de fruits rouges.
+
+# Pain d'épices | gat | 10 | 1 | p10 tranches
+250g farine, 200g miel, 150ml lait, 1 oeuf, 60g beurre, 11g levure-chimique, 2cc pain-epices
+- Tiédir le lait, le miel et le beurre. | tm 4m 60 v2
+- Ajouter l'œuf, la farine, la levure et les épices. | tm 30s v4
+- Répartir dans deux petits moules à cake et cuire. | nj 1+2 bake 150 38 match
+@ Deux petits moules à cake adaptés aux tiroirs
+! Emballe-le et attends le lendemain : il devient plus moelleux.
+~ Écorces d'orange confites.
+
+# Carrot cake | gat | 15 | 1 | p8 parts
+4 carotte, 200g farine, 150g cassonade, 3 oeuf, 120ml huile, 60g noix, 11g levure-chimique, 1cc cannelle, 150g fromage-frais, 40g sucre-glace
+- Râper les carottes et les noix. | tm 6s v5
+- Ajouter la cassonade, les œufs, l'huile, la farine, la levure et la cannelle. | tm 30s v4
+- Répartir dans deux moules de 16 cm et cuire. | nj 1+2 bake 160 35 match
+- Mélanger le fromage frais et le sucre glace, napper le gâteau refroidi. | tm 20s v3
+> 3 jours au réfrigérateur.
+@ Deux moules de 16 cm
+! Laisse refroidir totalement avant le glaçage.
+~ Zeste d'orange.
+
+# Financiers aux framboises | gat | 10 | 2 | p12 financiers
+100g amande-poudre, 60g farine, 130g sucre-glace, 100g beurre, 4 oeuf, 100g framboise
+- Faire fondre le beurre jusqu'à une couleur dorée. | tm 6m 110 v1
+- Ajouter les blancs des œufs, la poudre d'amandes, la farine et le sucre glace. | tm 30s v4
+- Garnir des empreintes, poser les framboises et cuire. | nj 1+2 bake 175 13 match
+@ Empreintes à financiers en silicone adaptées aux tiroirs
+! Garde les jaunes pour une crème anglaise.
+~ Pistaches et cerises.
+
+# Crêpes de la Chandeleur | des,enf | 5 | 1 | p12 crêpes | repos 30
+250g farine, 4 oeuf, 500ml lait, 40g sucre, 40g beurre, 1 sucre-vanille
+- Mettre tous les ingrédients dans le bol, avec une pincée de sel. | tm 30s v5
+- Laisser reposer. | t 30m
+- Cuire les crêpes dans une poêle chaude légèrement huilée, une minute par face. | feu 24
+> Crêpes cuites : 2 jours au réfrigérateur, filmées.
+! Une pâte reposée ne se déchire pas.
+~ Farine de sarrasin, sans sucre, pour des galettes.
+
+# Gaufres légères | des,enf | 10 | 1 | p8 gaufres | repos 20
+250g farine, 3 oeuf, 400ml lait, 80g beurre, 40g sucre, 11g levure-chimique
+- Faire fondre le beurre avec le lait. | tm 3m 50 v2
+- Ajouter les œufs, le sucre, la farine et la levure. | tm 30s v5
+- Laisser reposer, puis cuire au gaufrier bien chaud. | feu 20
+@ Gaufrier
+! Congèle-les cuites et réchauffe-les 3 minutes à 180 °C à l'Air Fryer.
+~ Compote de pommes à la place du sucre.
+
+# Crème pâtissière | des,sau | 5 | 1 | p6 portions
+500ml lait, 3 oeuf, 100g sucre, 45g maizena, 1cc vanille
+- Mettre tous les ingrédients dans le bol. | tm 9m 90 v4
+- Lisser, puis filmer au contact et refroidir rapidement. | tm 5s v6
+> 24 heures au réfrigérateur.
+! Refroidis-la vite dans un plat large : c'est une préparation fragile.
+~ Chocolat noir fondu en fin de cuisson.
+
+# Crème anglaise | des,sau | 5 | 1 | p6 portions
+500ml lait, 4 oeuf, 80g sucre, 1cc vanille
+- Mettre le lait, les jaunes des œufs, le sucre et la vanille dans le bol. | tm 9m 80 v3
+- Verser aussitôt dans un récipient froid et réfrigérer. | t 2h
+> 24 heures au réfrigérateur.
+! Au-dessus de 85 °C, l'œuf coagule et la crème fait des grumeaux.
+~ Fève tonka à la place de la vanille.
+
+# Crème dessert au chocolat | des,enf | 5 | 1
+500ml lait, 100g chocolat, 40g sucre, 35g maizena
+- Hacher le chocolat. | tm 8s v7
+- Ajouter le lait, le sucre et la fécule, cuire. | tm 9m 90 v3
+- Lisser, répartir en pots et réfrigérer. | tm 10s v6
+! Elle épaissit nettement au froid.
+~ Caramel au beurre salé à la place du chocolat.
+
+# Mousse au chocolat | des | 15 | 2 | repos 180
+200g chocolat, 5 oeuf, 20g sucre, 30g beurre
+- Faire fondre le chocolat et le beurre, verser dans un saladier. | tm 4m 50 v2
+- Laver et sécher parfaitement le bol. Monter les blancs avec le fouet. | tm 4m v3.5 fouet
+- Mélanger les jaunes et le sucre au chocolat tiède, incorporer les blancs délicatement. Les œufs doivent être extra-frais.
+- Réfrigérer. | t 3h
+> À consommer le jour même : elle contient des œufs crus.
+! Déconseillée aux jeunes enfants et aux femmes enceintes.
+~ Jus d'orange dans le chocolat.
+
+# Panna cotta aux fruits rouges | des | 10 | 1 | repos 240
+500ml creme, 60g sucre, 3 gelatine, 1cc vanille, 200g fruits-rouges
+- Tremper la gélatine dans l'eau froide. Chauffer la crème, [[50 g]] de sucre et la vanille. {sucre:50} | tm 6m 80 v2
+- Ajouter la gélatine essorée. | tm 20s v3
+- Verser en verrines et réfrigérer. | t 4h
+- Mixer les fruits rouges avec le reste de sucre et napper. {sucre:10} | tm 20s v8
+! Fais bouillir une minute les fruits rouges surgelés avant de les servir à de jeunes enfants.
+~ Agar-agar à la place de la gélatine : fais alors bouillir 2 minutes.
+
+# Semoule au lait à la fleur d'oranger | des,enf | 5 | 1
+80g semoule-ble, 800ml lait, 70g sucre, 1cs fleur-oranger
+- Mettre le lait et le sucre dans le bol, chauffer. | tm 8m 90 v2
+- Ajouter la semoule par l'orifice et cuire. | tm 10m 90 v2 inv
+- Ajouter la fleur d'oranger, répartir et laisser refroidir.
+! Remue une fois en refroidissant pour éviter la peau.
+~ Raisins secs et zeste de citron.
+
+# Lemon curd | des,sau | 10 | 1 | p8 portions
+4 citron, 3 oeuf, 150g sucre, 80g beurre, 1cs maizena
+- Mettre le jus et le zeste des citrons, les œufs, le sucre, le beurre et la fécule dans le bol. | tm 9m 90 v3
+- Mixer pour lisser et mettre en pot. | tm 10s v7
+> 5 jours au réfrigérateur en bocal propre.
+! Parfait au fond des pots de yaourt.
+~ Citron vert et gingembre.
+
+# Compote pommes poires | des,enf | 10 | 1
+4 pomme, 3 poire, 50ml eau, 1cc cannelle
+- Mettre les pommes et les poires en quartiers dans le bol avec l'eau et la cannelle. | tm 12m 100 v1
+- Mixer selon la texture voulue. | tm 15s v5
+! Laisse la peau si les fruits sont bio, puis mixe plus longtemps.
+~ Abricots en été.
+
+# Confiture de fraises | des,sau | 10 | 1 | p12 portions
+700g fraise, 450g sucre, 1 citron
+- Mettre les fraises équeutées, le sucre et le jus de citron dans le bol. | tm 5s v4
+- Cuire, panier posé sur le couvercle à la place du gobelet. | tm 30m 105 v2
+- Vérifier la prise sur une assiette froide, puis mettre en pots ébouillantés.
+> 3 semaines au réfrigérateur après ouverture.
+! Ne dépasse pas ces quantités : la confiture mousse beaucoup.
+~ Rhubarbe pour la moitié des fruits.
+
+# Glace minute à la banane | gla,enf | 5 | 1
+5 banane, 1cs miel, 60ml lait
+- Couper les bananes en rondelles et les congeler une nuit à plat.
+- Mixer les bananes congelées avec le miel et le lait, en s'aidant de la spatule. | tm 40s v9
+- Lisser. | tm 20s v4
+! Choisis des bananes bien mûres, elles sucrent la glace.
+~ Beurre de cacahuète ou cacao.
+
+# Sorbet express aux framboises | gla,enf | 5 | 1
+500g framboise-surg, 80g sucre, 1 oeuf, 0.5 citron
+- Pulvériser le sucre en sucre glace. | tm 10s v10
+- Ajouter les framboises encore surgelées et le jus de citron. | tm 40s v9
+- Ajouter le blanc de l'œuf extra-frais et émulsionner avec le fouet. | tm 1m v4 fouet
+> À déguster aussitôt : il contient du blanc d'œuf cru.
+! Pour les jeunes enfants, remplace le blanc d'œuf par un yaourt.
+~ Fruits rouges mélangés.
+
+# Sorbet mangue citron vert | gla,enf | 5 | 1
+500g mangue-surg, 1 citron-vert, 60g sucre, 60ml eau
+- Pulvériser le sucre. | tm 10s v10
+- Ajouter la mangue surgelée, le jus de citron vert et l'eau. | tm 50s v9
+- Lisser à la spatule. | tm 20s v4
+! Attends 5 minutes si les morceaux sont trop durs.
+~ Fruit de la passion.
+
+# Glace au yaourt et fruits rouges | gla,enf | 5 | 1
+400g fruits-rouges, 2 yaourt, 70g sucre
+- Pulvériser le sucre. | tm 10s v10
+- Ajouter les fruits rouges surgelés et les yaourts. | tm 45s v8
+- Lisser et servir. | tm 15s v4
+! Idéal avec tes yaourts maison bien froids.
+~ Mangue et coco.
+
+# Glace vanille à turbiner sans sorbetière | gla | 15 | 2 | p6 portions | repos 480
+400ml creme, 200ml lait, 4 oeuf, 110g sucre, 2cc vanille
+- Cuire le lait, la moitié de la crème, les jaunes des œufs, le sucre et la vanille. | tm 8m 80 v3
+- Ajouter le reste de crème, refroidir rapidement, puis congeler dans des bacs à glaçons. | t 8h
+- Mixer les glaçons en deux fois juste avant de servir. | tm 25s v9
+! Mixer au dernier moment remplace la sorbetière.
+~ Caramel au beurre salé.
+
+# Sorbet pêche verveine | gla | 10 | 1 | repos 480
+6 peche, 80g sucre, 1 citron, 5g menthe
+- Couper les pêches en morceaux et les congeler à plat. | t 8h
+- Pulvériser le sucre avec la menthe. | tm 10s v10
+- Ajouter les pêches congelées et le jus de citron. | tm 50s v9
+! La verveine fraîche remplace la menthe si tu en as au jardin.
+~ Abricots.
+
+# Glace chocolat onctueuse | gla,enf | 10 | 1 | p6 portions | repos 480
+300ml creme, 300ml lait, 150g chocolat, 80g sucre, 20g cacao
+- Chauffer le lait, la crème, le sucre et le cacao. | tm 7m 90 v3
+- Ajouter le chocolat en morceaux et mélanger. | tm 40s v4
+- Refroidir, congeler dans des bacs à glaçons. | t 8h
+- Mixer avant de servir. | tm 30s v9
+! Laisse les glaçons 5 minutes au réfrigérateur avant de mixer.
+~ Éclats de noisettes.
+
+# Granité au citron | gla | 5 | 1 | repos 240
+3 citron, 120g sucre, 500ml eau
+- Chauffer l'eau et le sucre avec le zeste des citrons. | tm 5m 80 v2
+- Ajouter le jus de citron, refroidir et congeler en glaçons. | t 4h
+- Concasser. | tm 10s v6
+! Un délice pour finir un repas d'été.
+~ Pastèque ou café.
+
+# Poisson vapeur au Varoma et ses légumes | poi,pla,leg | 15 | 1
+600g cabillaud, 4 carotte, 2 courgette, 3 pdt, 700ml bouillon-legumes, 1 citron, 2cs huile-olive, 5g aneth
+- Verser le bouillon dans le bol. Mettre les pommes de terre en petits dés dans le panier cuisson, les carottes et les courgettes en rondelles fines dans le Varoma.
+- Cuire les légumes à la vapeur. | tm 18m varoma v1 panier
+- Poser le cabillaud assaisonné sur le plateau vapeur et poursuivre. | tm 12m varoma v1 panier
+- Servir avec l'huile, le jus de citron et l'aneth.
+! Les fentes du Varoma doivent rester dégagées pour que la vapeur circule.
+~ Saumon et brocoli.
+
+# Poulet vapeur et sauce curry légère | via,pla | 15 | 1
+600g blanc-poulet, 1 brocoli, 3 carotte, 800ml bouillon-volaille, 100ml creme-legere, 1cs curry, 2cs maizena
+- Verser le bouillon dans le bol. Disposer le poulet en fines lanières dans le Varoma, les carottes en rondelles et le brocoli dans le plateau.
+- Cuire à la vapeur. | tm 30m varoma v1
+- Vérifier que le poulet est cuit à cœur. Garder [[300 ml]] de bouillon dans le bol, ajouter la crème, le curry et la fécule. | tm 4m 90 v4
+- Napper et servir.
+! Des lanières fines et espacées cuisent de façon régulière.
+~ Dinde et haricots verts.
+
+# Polenta crémeuse au parmesan | fec,enf | 5 | 1
+200g polenta, 800ml lait, 200ml eau, 60g parmesan, 30g beurre
+- Chauffer le lait et l'eau, saler. | tm 9m 90 v1
+- Verser la polenta par l'orifice, lame en marche. | tm 7m 90 v3
+- Ajouter le beurre et le parmesan. | tm 20s v3
+! Le reste durcit au frais : coupe-le en frites pour l'Air Fryer.
+~ Gorgonzola et noix.
+
+# Quenelles de semoule maison | fec,pla | 20 | 2
+300ml lait, 100g semoule-ble, 60g beurre, 2 oeuf, 60g fromage-rape, 400g coulis, 1pi muscade
+- Chauffer le lait et le beurre avec la muscade, saler. | tm 5m 90 v1
+- Ajouter la semoule et cuire. | tm 4m 90 v3
+- Laisser tiédir, ajouter les œufs et l'emmental. | tm 30s v4
+- Former des quenelles, les poser dans deux petits plats avec le coulis et cuire. | nj 1+2 bake 175 20 match
+@ Deux petits plats adaptés aux tiroirs
+! Refroidis la pâte une heure pour la façonner plus facilement.
+~ Sauce béchamel aux champignons.

@@ -1,0 +1,234 @@
+# Poulet aux quarante gousses d'ail | via,pla | 10 | 1 | reserve
+900g haut-cuisse, 15 ail, 200ml vin-blanc, 100ml bouillon-volaille, 5g thym, 2cs huile-olive
+- Faire dorer le poulet dans l'huile. | ck dorer 8
+- Ajouter l'ail en chemise, le thym, le vin et le bouillon. Assaisonner et fermer. | ck pression 14
+- Écraser quelques gousses dans la sauce et laisser réduire. | ck dorer 4
+! L'ail cuit longtemps devient doux : ne l'épluche pas.
+~ Romarin et citron.
+
+# Bœuf aux olives et à l'orange | via,pla | 20 | 1 | reserve
+800g boeuf-braiser, 100g olives-noires, 1 orange, 2 oignon, 300ml vin-rouge, 100ml bouillon-boeuf, 1 laurier, 2cs huile-olive
+- Faire dorer le bœuf en cubes dans l'huile. | ck dorer 8
+- Ajouter les oignons émincés. | ck dorer 3
+- Ajouter le vin, le bouillon, le laurier et le zeste d'orange. Poivrer et fermer. | ck pression 35
+- Ajouter les olives et laisser réduire. | ck mijoter 6
+! Les olives salent : goûte avant d'assaisonner.
+~ Joues de porc.
+
+# Soupe façon ramen au poulet | sou,pla | 15 | 1 | reserve
+300g blanc-poulet, 1200ml bouillon-volaille, 3cs sauce-soja, 15g gingembre, 200g champignon, 2 carotte, 4 oeuf, 150g pates
+- Mettre le poulet, le bouillon, la sauce soja et le gingembre dans la cuve, fermer. | ck pression 9
+- Effilocher la viande. Ajouter les champignons émincés, les carottes en julienne et les pâtes. | ck mijoter 9
+- Cuire les œufs à part dans l'eau bouillante, les écaler et servir dessus. | feu 10
+! Dix minutes donnent un œuf dur, adapté aux enfants.
+~ Tofu et bouillon de légumes.
+
+# Pommes de terre sarladaises légères | leg,fec | 10 | 1 | reserve
+900g pdt, 3 ail, 15g persil, 2cs huile
+- Couper les pommes de terre en rondelles fines, les sécher et les huiler.
+- Cuire dans les deux tiroirs. | nj 1+2 airfry 190 22 r11 match
+- Ajouter l'ail et le persil hachés, saler, prolonger. | nj 1+2 airfry 190 3 match
+! L'ail ajouté à la fin ne brûle pas.
+~ Une cuillère de graisse de canard.
+
+# Tomates provençales | leg | 10 | 1 | reserve
+6 tomate, 40g chapelure, 2 ail, 15g persil, 2cs huile-olive
+- Mixer l'ail et le persil avec la chapelure. | tm 5s v7
+- Couper les tomates en deux, saler, garnir et arroser d'huile.
+- Cuire. | nj 1+2 airfry 175 14 match
+! Choisis des tomates fermes et bien mûres.
+~ Parmesan dans la garniture.
+
+# Fenouil rôti à l'orange | leg | 5 | 1 | reserve
+3 fenouil, 1 orange, 2cs huile-olive, 1cs miel
+- Trancher le fenouil, l'enrober d'huile et saler.
+- Cuire. | nj 1+2 airfry 180 17 r9 match
+- Ajouter le miel et le jus de l'orange, mélanger et servir.
+! Garde les pluches pour la décoration.
+~ Parmesan et citron.
+
+# Asperges vertes au parmesan | leg,ent | 5 | 1 | reserve
+600g asperges, 1cs huile-olive, 40g parmesan, 0.5 citron
+- Casser le pied des asperges, les enrober d'huile et les assaisonner.
+- Cuire. | nj 1+2 airfry 190 9 r5 match
+- Parsemer de parmesan et de zeste de citron.
+! Les plus fines cuisent en 6 minutes.
+~ Œuf mollet et jambon cru.
+
+# Endives braisées au miel | leg | 5 | 1 | reserve
+6 endive, 20g beurre, 1cs miel, 200ml bouillon-legumes
+- Faire dorer les endives coupées en deux dans le beurre. | ck dorer 6
+- Ajouter le miel et le bouillon, assaisonner et fermer. | ck pression 6
+- Laisser réduire. | ck dorer 4
+! Retire le cône amer à la base.
+~ Orange et gingembre.
+
+# Velouté d'asperges | sou,leg | 10 | 1 | reserve
+700g asperges, 1 oignon, 1 pdt, 650ml bouillon-volaille, 80ml creme
+- Hacher l'oignon et la pomme de terre. | tm 5s v5
+- Ajouter les asperges en tronçons et le bouillon, saler et cuire. | tm 18m 100 v1
+- Ajouter la crème et mixer. | tm 1m30 v8
+! Garde quelques pointes entières pour décorer.
+~ Œuf poché.
+
+# Velouté d'endives et pommes | sou | 10 | 1 | reserve
+4 endive, 1 pomme, 1 pdt, 1 oignon, 650ml bouillon-volaille, 80ml creme, 20g beurre
+- Hacher l'oignon et les endives. | tm 5s v5
+- Ajouter le beurre et faire suer. | tm 5m 100 v1
+- Ajouter la pomme, la pomme de terre et le bouillon, cuire. {pomme}{pdt} | tm 18m 100 v1
+- Ajouter la crème, assaisonner et mixer. | tm 1m v8
+! La pomme adoucit l'amertume des endives.
+~ Bleu émietté.
+
+# Sauce aigre-douce à l'ananas | sau | 5 | 1 | reserve
+200g ananas-surg, 1 oignon, 1 poivron-rouge, 60ml vinaigre, 60g cassonade, 3cs ketchup, 2cs sauce-soja, 1cs maizena
+- Hacher l'oignon et le poivron. | tm 4s v5
+- Ajouter l'ananas, le vinaigre, la cassonade, le ketchup, la sauce soja et la fécule. Cuire. | tm 10m 100 v2 inv
+! Parfaite avec des nuggets maison.
+~ Mangue et piment.
+
+# Beurre d'herbes à l'ail | sau | 5 | 1 | p8 portions | reserve
+150g beurre, 15g persil, 2 ail, 0.5 citron
+- Hacher le persil et l'ail. | tm 5s v7
+- Ajouter le beurre mou et le jus de citron, saler. | tm 20s v4
+- Rouler dans un film et réfrigérer. | t 60m
+> 5 jours au réfrigérateur ou 2 mois au congélateur.
+! Coupe des rondelles à poser sur une viande grillée.
+~ Aneth et citron pour le poisson.
+
+# Far aux pruneaux | gat,des | 10 | 1 | p8 parts | reserve
+200g pruneaux, 200g farine, 120g sucre, 4 oeuf, 700ml lait, 30g beurre
+- Mélanger les œufs, le sucre, la farine et le lait. | tm 30s v4
+- Répartir les pruneaux dans deux petits plats beurrés et verser la pâte.
+- Cuire. | nj 1+2 bake 165 38 match
+@ Deux petits plats adaptés aux tiroirs
+! Vérifie que les pruneaux sont bien dénoyautés.
+~ Raisins secs et rhum.
+
+# Galette des rois à la frangipane | gat,des | 20 | 2 | p6 parts | reserve
+2 pate-feuilletee, 120g amande-poudre, 80g sucre, 60g beurre, 2 oeuf
+- Mélanger la poudre d'amandes, le sucre, le beurre mou et un œuf. {oeuf:1} | tm 25s v4
+- Découper quatre disques de 16 cm dans la pâte, garnir deux disques et recouvrir avec les autres.
+- Souder, dorer à l'œuf, rayer et réfrigérer. {oeuf:1} | t 20m
+- Cuire une galette par tiroir. | nj 1+2 bake 175 24 match
+! Préviens tout le monde avant de glisser une fève.
+~ Chocolat et poire.
+
+# Bûche roulée au chocolat | gat,des | 30 | 3 | p8 parts | reserve | repos 120
+4 oeuf, 110g sucre, 90g farine, 200g chocolat, 200ml creme, 20g cacao
+- Chauffer la crème, ajouter le chocolat et mélanger, puis réfrigérer. | tm 5m 60 v2
+- Laver le bol. Fouetter les œufs et le sucre. | tm 6m 37 v4 fouet
+- Incorporer la farine à la spatule, étaler finement sur du papier cuisson.
+- Cuire en deux plaques fines. | nj 1+2 bake 175 8 match
+- Rouler dans un torchon humide, refroidir, garnir de ganache, rouler et poudrer de cacao. | t 2h
+! Roule le biscuit encore chaud pour éviter les fissures.
+~ Crème de marrons.
+
+# Truffes au chocolat | des | 20 | 1 | p8 portions | repos 120 | reserve
+250g chocolat, 120ml creme, 30g beurre, 40g cacao
+- Hacher le chocolat. | tm 8s v7
+- Ajouter la crème et le beurre, fondre. | tm 4m 50 v2
+- Réfrigérer la ganache. | t 2h
+- Former des billes et les rouler dans le cacao.
+> 5 jours au réfrigérateur en boîte fermée.
+! Travaille avec les mains froides.
+~ Zeste d'orange.
+
+# Yaourts poire et vanille | yao,enf | 15 | 1 | p12 pots | reserve
+1500ml lait, 2 ferments, 4 poire, 60g sucre, 2cc vanille
+- Cuire les poires en dés avec le sucre et la vanille jusqu'à évaporation. | tm 14m 100 v1 inv
+- Refroidir et répartir au fond des pots. | t 30m
+- Mélanger le lait et les ferments, verser 125 ml par pot et lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Égoutte bien les fruits avant de les mettre en pots.
+~ Gingembre confit.
+
+# Penne aux asperges et citron | pat,pla,leg | 15 | 1 | reserve
+400g farine, 2 oeuf, 50ml eau, 400g asperges, 150g ricotta, 1 citron, 2cs huile-olive, 40g parmesan
+- Rôtir les asperges en tronçons avec l'huile. | nj 1 airfry 190 9 r5
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp penne
+- Cuire les pâtes, garder un peu d'eau. | feu 4
+- Mélanger avec la ricotta, le zeste de citron, les asperges et le parmesan. Assaisonner.
+! Une recette de printemps, prête en une demi-heure.
+~ Petits pois et menthe.
+
+# Fettuccine au ragoût de bœuf | pat,pla,via | 25 | 2
+400g farine, 2 oeuf, 50ml eau, 500g boeuf-braiser, 1 oignon, 1 carotte, 400g coulis, 150ml vin-rouge, 2cs huile-olive, 40g parmesan
+- Faire dorer le bœuf en petits cubes avec l'oignon et la carotte émincés dans l'huile. | ck dorer 9
+- Ajouter le vin et le coulis, assaisonner et fermer. | ck pression 35
+- Mettre la farine dans la cuve de la machine à pâtes, lancer le programme et verser les œufs battus avec l'eau. | pp fettuccine
+- Cuire les pâtes. | feu 3
+- Effilocher la viande dans la sauce, mélanger et parsemer de parmesan.
+! La sauce est encore meilleure préparée la veille.
+~ Joues de porc.
+
+# Spaghetti aux moules | pat,pla,poi | 25 | 2 | reserve
+400g semoule-ble, 150ml eau, 1500g moules, 200ml vin-blanc, 2 ail, 3cs huile-olive, 15g persil
+- Verser la semoule dans la cuve, lancer le programme et ajouter l'eau. | pp spaghetti
+- Nettoyer les moules, jeter celles qui restent ouvertes. Les cuire avec le vin et l'ail. | ck pression 3
+- Décortiquer les coquillages, jeter ceux restés fermés, filtrer le jus.
+- Cuire les pâtes et les mélanger avec l'huile, le persil et un peu de jus. Poivrer. | feu 4
+! Ne sale pas l'eau trop fort : le jus est déjà iodé.
+~ Tomates cerises.
+
+# Lasagnes au saumon et poireaux | pat,pla,poi | 35 | 2 | p6 personnes
+450g farine, 3 oeuf, 25ml eau, 500g colin, 3 saumon, 3 poireau, 500ml lait, 50g beurre, 45g maizena, 80g fromage-rape
+- Émincer les poireaux et les cuire dans la moitié du beurre. | tm 9m 100 v1 inv
+- Réserver, puis cuire le lait, la fécule et le reste de beurre, saler. | tm 8m 90 v4
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp lasagne
+- Alterner sauce, pâte, poireaux, colin décongelé et saumon en petits dés dans deux plats. Terminer par l'emmental.
+- Cuire. | nj 1+2 bake 170 27 match
+@ Deux petits plats adaptés aux tiroirs
+! Retire soigneusement les arêtes.
+~ Épinards à la place des poireaux.
+
+# Fettuccine au chèvre et aux tomates séchées | pat,pla | 15 | 1
+400g farine, 2 oeuf, 50ml eau, 150g chevre, 80g tomates-sechees, 100ml creme, 10g basilic
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp fettuccine
+- Fondre le chèvre dans la crème. | tm 4m 80 v2
+- Cuire les pâtes. | feu 3
+- Mélanger avec la sauce, les tomates séchées en lanières et le basilic. Assaisonner.
+! Allonge la sauce avec un peu d'eau de cuisson.
+~ Courgettes grillées.
+
+# Pâtes à la dinde et au curry | pat,pla,enf | 15 | 1
+400g farine, 2 oeuf, 50ml eau, 400g escalope-dinde, 1 oignon, 200ml creme-legere, 2cc curry, 1cs huile
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp penne
+- Faire dorer la dinde en lanières et l'oignon émincé dans l'huile avec le curry. | ck dorer 8
+- Ajouter la crème, assaisonner. | ck mijoter 4
+- Cuire les pâtes et les mélanger à la sauce. | feu 4
+! Dose le curry selon l'âge des enfants.
+~ Pomme en petits dés.
+
+# Rouleaux de lasagne à la ricotta | pat,pla,leg | 30 | 2
+300g farine, 2 oeuf, 15ml eau, 300g ricotta, 2 courgette, 50g parmesan, 400g coulis, 10g basilic
+- Râper les courgettes, les saler et les presser dans un torchon. | tm 4s v4.5
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp lasagne
+- Mélanger la ricotta, les courgettes, le basilic et la moitié du parmesan. Garnir les feuilles et rouler.
+- Disposer dans deux petits plats, couvrir de coulis et du reste de parmesan, puis cuire. | nj 1+2 bake 170 22 match
+@ Deux petits plats adaptés aux tiroirs
+! La pâte fraîche fine cuit directement dans la sauce.
+~ Jambon et fromage frais.
+
+# Riz au lait à la cannelle au Thermomix | des,enf | 5 | 1
+160g riz-rond, 1000ml lait, 80g sucre, 1cc cannelle
+- Mettre le riz rincé, le lait et la cannelle dans le bol. | tm 40m 90 v1 inv
+- Ajouter le sucre et mélanger. | tm 2m 90 v1 inv
+- Verser en ramequins, laisser tiédir puis réfrigérer.
+! À 90 °C, le lait ne déborde pas.
+~ Vanille et raisins secs.
+
+# Œufs brouillés crémeux | ent,enf | 5 | 1 | reserve
+8 oeuf, 30g beurre, 60ml creme, 5g ciboulette
+- Mettre les œufs, le beurre et la crème dans le bol, assaisonner. Cuire en surveillant. | tm 7m 80 v2 inv
+- Ajouter la ciboulette et servir aussitôt.
+! Prolonge d'une minute pour des œufs bien pris, conseillés aux jeunes enfants.
+~ Saumon fumé.
+
+# Porc effiloché façon barbecue | via,pla | 15 | 1
+1000g echine, 200ml bouillon-boeuf, 6cs ketchup, 2cs cassonade, 2cs vinaigre, 2cc paprika-fume, 1 oignon, 1cs huile
+- Couper le porc en gros morceaux, le frotter de paprika fumé et de sel. Faire dorer dans l'huile avec l'oignon émincé. | ck dorer 9
+- Ajouter le bouillon, le ketchup, la cassonade et le vinaigre. Fermer. | ck pression 45
+- Effilocher la viande et laisser réduire la sauce. | ck dorer 8
+! Sers dans des buns maison avec du coleslaw.
+~ Bœuf à braiser.

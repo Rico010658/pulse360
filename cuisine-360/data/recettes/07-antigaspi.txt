@@ -1,0 +1,246 @@
+# Hachis de poulet rôti du lendemain | anti,pla,enf | 15 | 1
+400g poulet-cuit, 700g puree-reste, 1 oignon, 1 carotte, 1cs huile-olive, 50g fromage-rape
+- Hacher l'oignon et la carotte. | tm 5s v5
+- Ajouter l'huile et cuire. | tm 5m 100 v1
+- Ajouter le poulet effiloché, assaisonner et mélanger. | tm 15s v3 inv
+- Mettre dans deux petits plats, couvrir de purée et d'emmental. Réchauffer à cœur. | nj 1+2 airfry 180 14 match
+@ Deux petits plats adaptés aux tiroirs
+! Le centre doit être bien fumant.
+~ Reste de rôti de porc ou de bœuf.
+
+# Riz sauté au poulet et aux légumes | anti,pla,enf | 10 | 1
+500g riz-cuit, 250g poulet-cuit, 200g legumes-cuits, 2 oeuf, 2cs sauce-soja, 1cs huile
+- Cuire les œufs battus dans la moitié de l'huile, puis les couper. | ck dorer 3
+- Faire revenir le poulet en dés et les légumes dans le reste d'huile. | ck dorer 4
+- Ajouter le riz et la sauce soja, bien réchauffer en remuant. | ck dorer 5
+! Le riz cuit se garde au froid rapidement après cuisson et 3 jours au plus.
+~ Crevettes ou jambon.
+
+# Croquettes de riz au fromage | anti,ape,enf | 20 | 1
+400g riz-cuit, 100g mozzarella, 40g parmesan, 2 oeuf, 80g chapelure, 2cs huile
+- Mélanger le riz, le parmesan et un œuf, assaisonner. {oeuf:1}
+- Former des boules autour d'un dé de mozzarella. Les passer dans l'œuf restant battu puis la chapelure. Huiler. {oeuf:1}
+- Cuire. | nj 1+2 airfry 200 12 r6 match
+! Un risotto de la veille donne les meilleures croquettes.
+~ Dés de jambon.
+
+# Gratin de pâtes de la veille | anti,pla,enf | 10 | 1
+700g pates-cuites, 200g legumes-cuits, 2 jambon, 200ml creme, 1 oeuf, 80g fromage-rape
+- Mélanger les pâtes, les légumes, le jambon en dés, la crème et l'œuf battu. Assaisonner.
+- Répartir dans deux petits plats et couvrir d'emmental.
+- Cuire. | nj 1+2 bake 180 16 match
+@ Deux petits plats adaptés aux tiroirs
+! Des pâtes al dente la veille donnent un meilleur gratin.
+~ Thon et tomate.
+
+# Frittata aux pommes de terre cuites | anti,pla,leg | 10 | 1
+400g pdt-cuites, 6 oeuf, 1 oignon, 60g fromage-rape, 1cs huile-olive, 60ml lait
+- Mélanger l'oignon émincé et l'huile dans deux petits plats, précuire. | nj 1+2 airfry 180 5 match
+- Battre les œufs avec le lait et l'emmental, assaisonner. Ajouter les pommes de terre en rondelles.
+- Verser et cuire jusqu'à ce que l'œuf soit pris. | nj 1+2 bake 165 16 match
+@ Deux petits plats adaptés aux tiroirs
+! Froide, elle se glisse bien dans un pique-nique.
+~ Restes de légumes grillés.
+
+# Pommes de terre sautées aux lardons | anti,fec | 5 | 1
+800g pdt-cuites, 120g lardons, 1 oignon, 1cs huile
+- Mélanger les pommes de terre en cubes, les lardons, l'oignon émincé et l'huile. Poivrer.
+- Cuire. | nj 1+2 airfry 200 15 r8 match
+! Des pommes de terre froides croustillent mieux.
+~ Un œuf mollet par personne.
+
+# Galettes de purée | anti,enf,leg | 10 | 1
+600g puree-reste, 1 oeuf, 60g farine, 60g fromage-rape, 1cs huile, 5g ciboulette
+- Mélanger la purée, l'œuf, la farine, l'emmental et la ciboulette. Assaisonner.
+- Former huit galettes, les huiler et les poser sur du papier cuisson.
+- Cuire. | nj 1+2 airfry 195 14 r7 match
+! Ajoute un peu de farine si la purée est très souple.
+~ Saumon fumé et crème.
+
+# Quesadillas aux restes de poulet | anti,pla,enf | 10 | 1
+8 tortilla, 300g poulet-cuit, 120g fromage-rape, 100g mais, 1 poivron-rouge, 1cc paprika
+- Mélanger le poulet effiloché, le maïs, le poivron en petits dés et le paprika.
+- Garnir quatre tortillas, ajouter l'emmental et refermer avec les quatre autres.
+- Cuire en plusieurs fournées. | nj 1+2 airfry 185 8 r4 match
+! Coince la tortilla avec un pique pour qu'elle ne se soulève pas.
+~ Haricots rouges et cumin.
+
+# Salade de poulet, sauce yaourt | anti,ent | 10 | 1
+300g poulet-cuit, 1 salade, 1 pomme, 1 yaourt, 1cs moutarde, 0.5 citron, 30g noix
+- Mixer le yaourt, la moutarde et le jus de citron, assaisonner. | tm 10s v3
+- Mélanger le poulet, la salade et la pomme en dés. Ajouter la sauce et les noix.
+! Garde le poulet au frais jusqu'au dernier moment.
+~ Curry dans la sauce.
+
+# Parmentier de viande cuite | anti,pla,enf | 15 | 1
+400g viande-cuite, 1 oignon, 1 ail, 200g coulis, 700g puree-reste, 30g chapelure
+- Hacher l'oignon et l'ail. | tm 5s v5
+- Ajouter le coulis et cuire, saler. | tm 8m 100 v1
+- Ajouter la viande et hacher brièvement. | tm 6s v5
+- Mettre en plats, couvrir de purée et de chapelure, réchauffer à cœur. | nj 1+2 airfry 180 14 match
+@ Deux petits plats adaptés aux tiroirs
+! Idéal avec un reste de pot-au-feu ou de bourguignon.
+~ Purée de courge.
+
+# Boulettes de viande cuite et pain rassis | anti,via | 15 | 1
+350g viande-cuite, 80g pain-rassis, 80ml lait, 1 oeuf, 1 oignon, 10g persil, 1cs huile
+- Faire tremper le pain dans le lait. | t 5m
+- Hacher la viande, l'oignon et le persil. | tm 8s v6
+- Ajouter le pain essoré et l'œuf, assaisonner. | tm 10s v4
+- Former des boulettes, les huiler et cuire. | nj 1+2 airfry 190 11 r6 match
+! La viande a déjà cuit une fois : ne garde pas les restes de ces boulettes.
+~ Poisson cuit et citron.
+
+# Soupe de légumes cuits | anti,sou,leg | 5 | 1
+700g legumes-cuits, 600ml bouillon-legumes, 80g fromage-frais
+- Mettre les légumes et le bouillon dans le bol, porter à frémissement. | tm 9m 100 v1
+- Ajouter le fromage frais et mixer. | tm 1m v8
+! Goûte avant de saler : les légumes le sont souvent déjà.
+~ Un reste de purée pour épaissir.
+
+# Soupe-repas aux restes de pot-au-feu | anti,sou,pla | 10 | 1
+300g viande-cuite, 300g legumes-cuits, 1000ml bouillon-boeuf, 80g pates
+- Mettre le bouillon et les pâtes dans la cuve, fermer. | ck pression 4
+- Ajouter la viande en petits dés et les légumes, porter à frémissement. | ck mijoter 5
+! Utilise le bouillon du pot-au-feu, dégraissé après une nuit au frais.
+~ Vermicelles et coriandre.
+
+# Curry de légumes cuits et pois chiches | anti,pla,leg | 10 | 1
+500g legumes-cuits, 200g pois-chiches, 1 oignon, 300ml lait-coco, 1cs curry, 1cs huile
+- Faire revenir l'oignon émincé dans l'huile avec le curry. | ck dorer 4
+- Ajouter le lait de coco, les pois chiches et les légumes. Assaisonner et réchauffer à cœur. | ck mijoter 8
+! Les légumes sont déjà cuits : mélange avec douceur.
+~ Reste de poulet.
+
+# Pain perdu à l'Air Fryer | anti,des,enf | 5 | 1
+250g pain-rassis, 2 oeuf, 200ml lait, 40g sucre, 1 sucre-vanille, 20g beurre
+- Battre les œufs, le lait, le sucre et le sucre vanillé.
+- Y faire tremper le pain en tranches jusqu'à ce qu'il soit imbibé.
+- Poser sur du papier cuisson, ajouter le beurre et cuire. | nj 1+2 airfry 180 9 r5 match
+! Brioche rassise : réduis le trempage de moitié.
+~ Version salée au fromage, sans sucre.
+
+# Pudding de pain aux pommes | anti,des,gat | 15 | 1 | p6 parts
+300g pain-rassis, 500ml lait, 3 oeuf, 90g sucre, 2 pomme-mure, 50g raisins, 1cc cannelle
+- Chauffer le lait et le sucre. | tm 5m 70 v2
+- Ajouter le pain en morceaux et laisser gonfler. | t 10m
+- Ajouter les œufs et la cannelle, mélanger. | tm 20s v4
+- Incorporer les pommes en dés et les raisins, verser dans deux moules et cuire. | nj 1+2 bake 165 30 match
+@ Deux moules de 16 cm
+! Excellent froid, nappé d'un peu de caramel.
+~ Bananes très mûres et chocolat.
+
+# Croûtons et chapelure de pain rassis | anti,ape | 5 | 1
+300g pain-rassis, 2cs huile-olive, 1cc herbes-provence
+- Couper la moitié du pain en dés, mélanger avec l'huile et les herbes, puis dorer. {pain-rassis} | nj 1 airfry 180 6 r3
+- Sécher l'autre moitié en tranches. | nj 2 bake 140 12 r6
+- Mixer le pain séché et refroidi en chapelure. | tm 15s v8
+> 3 semaines en bocal hermétique, si tout est parfaitement sec.
+! Jette tout pain présentant la moindre moisissure.
+~ Ail et parmesan sur les croûtons.
+
+# Banana bread | anti,gat,enf | 10 | 1 | p8 tranches
+3 banane-mure, 200g farine, 100g cassonade, 2 oeuf, 80g beurre, 11g levure-chimique, 50g noix
+- Mixer les bananes, la cassonade, les œufs et le beurre mou. | tm 25s v5
+- Ajouter la farine et la levure. | tm 20s v4
+- Incorporer les noix, répartir dans deux petits moules à cake et cuire. | nj 1+2 bake 160 32 match
+@ Deux petits moules à cake adaptés aux tiroirs
+! Plus la banane est noire, moins il faut de sucre.
+~ Pépites de chocolat.
+
+# Glace de bananes trop mûres au cacao | anti,gla,enf | 5 | 1 | repos 480
+4 banane-mure, 15g cacao, 60ml lait
+- Couper les bananes en rondelles et les congeler. | t 8h
+- Mixer avec le cacao et le lait. | tm 40s v9
+! Garde toujours un sachet de rondelles au congélateur.
+~ Beurre de cacahuète.
+
+# Compote de fruits trop mûrs | anti,des,enf | 10 | 1
+800g fruits-murs, 40g sucre, 0.5 citron
+- Retirer les parties abîmées des fruits et les couper en morceaux.
+- Cuire avec le sucre et le jus de citron. | tm 13m 100 v1
+- Mixer. | tm 15s v5
+! Un fruit moisi se jette entier, même si l'autre moitié paraît saine.
+~ Une pointe de cannelle.
+
+# Clafoutis aux fruits trop mûrs | anti,des,gat | 10 | 1 | p6 parts
+500g fruits-murs, 3 oeuf, 80g sucre, 90g farine, 250ml lait
+- Mélanger les œufs, le sucre, la farine et le lait. | tm 25s v4
+- Couper les fruits, les répartir dans deux petits plats et verser la pâte.
+- Cuire. | nj 1+2 bake 165 28 match
+@ Deux petits plats adaptés aux tiroirs
+! Égoutte les fruits très juteux.
+~ Poudre d'amandes pour un tiers de la farine.
+
+# Crumble de pommes flétries | anti,des,enf | 10 | 1
+5 pomme-mure, 100g farine, 70g beurre, 70g cassonade, 40g flocons-avoine
+- Mélanger la farine, le beurre froid, la cassonade et les flocons d'avoine. | tm 8s v4
+- Couper les pommes en dés dans deux petits plats, couvrir de pâte à crumble.
+- Cuire. | nj 1+2 bake 170 23 match
+@ Deux petits plats adaptés aux tiroirs
+! Les pommes flétries sont plus sucrées : n'ajoute rien aux fruits.
+~ Spéculoos émiettés.
+
+# Croquettes de poisson et pommes de terre | anti,poi,enf | 15 | 1
+300g poisson-cuit, 400g pdt-cuites, 1 oeuf, 60g chapelure, 10g persil, 1cs huile, 0.5 citron
+- Émietter le poisson en retirant toutes les arêtes.
+- Mélanger avec les pommes de terre, l'œuf, le persil et le zeste de citron, assaisonner. | tm 8s v4 inv
+- Former des croquettes, les passer dans la chapelure, huiler et cuire. | nj 1+2 airfry 195 12 r6 match
+! Le poisson cuit ne se garde qu'un jour au réfrigérateur.
+~ Thon en boîte.
+
+# Salade de lentilles et légumes rôtis | anti,ent,leg | 10 | 1
+400g lentilles-cuites, 300g legumes-cuits, 100g feta, 2cs huile-olive, 1cs balsamique, 1cc moutarde
+- Réchauffer et griller les légumes. | nj 1 airfry 190 6 r3
+- Émulsionner l'huile, le vinaigre balsamique et la moutarde, assaisonner. | tm 8s v4
+- Mélanger avec les lentilles et la feta.
+! Servie tiède, elle a plus de goût.
+~ Œufs mollets.
+
+# Taboulé de semoule aux restes de légumes | anti,ent,leg | 10 | 1
+450g semoule-cuite, 250g legumes-cuits, 1 citron, 3cs huile-olive, 15g menthe, 40g raisins
+- Hacher la menthe. | tm 3s v6
+- Mélanger la semoule, les légumes en petits dés, les raisins, la menthe, le jus de citron et l'huile. Assaisonner.
+- Réserver au réfrigérateur. | t 30m
+! Égraine la semoule froide à la fourchette.
+~ Pois chiches et feta.
+
+# Pesto de fanes ou de salade fatiguée | anti,sau | 5 | 1
+1 salade, 50g parmesan, 40g noix, 1 ail, 100ml huile-olive, 0.5 citron
+- Mixer le parmesan, les noix et l'ail. | tm 10s v9
+- Ajouter la salade bien lavée et essorée, l'huile et le jus de citron. | tm 20s v7
+! Fonctionne avec des fanes de radis ou de carottes très fraîches.
+~ Amandes et ricotta.
+
+# Cake salé vide-frigo | anti,pla,ape | 10 | 1 | p8 tranches
+180g farine, 3 oeuf, 100ml lait, 80ml huile, 11g levure-chimique, 200g legumes-cuits, 100g fromage-rape
+- Mélanger les œufs, le lait, l'huile, la farine et la levure. | tm 30s v4
+- Ajouter les légumes en dés et l'emmental, assaisonner. | tm 15s v2 inv
+- Répartir dans deux petits moules à cake et cuire. | nj 1+2 bake 160 33 match
+@ Deux petits moules à cake adaptés aux tiroirs
+! Éponge les légumes humides avant de les ajouter.
+~ Reste de jambon, de poulet ou de fromage.
+
+# Lasagnes express aux restes de poulet | anti,pla | 20 | 1
+180g lasagnes, 350g poulet-cuit, 400g coulis, 250g ricotta, 80g fromage-rape
+- Mélanger le poulet effiloché et le coulis, assaisonner.
+- Alterner coulis, feuilles de lasagne et ricotta dans deux petits plats. Terminer par l'emmental.
+- Couvrir d'aluminium et cuire. | nj 1+2 bake 170 28 match
+@ Deux petits plats adaptés aux tiroirs
+! La sauce doit bien couvrir les feuilles sèches.
+~ Reste de bolognaise.
+
+# Minestrone de fin de semaine | anti,sou,pla | 15 | 1
+2 carotte, 1 courgette, 1 oignon, 200g haricots-blancs, 400g tomates-pelees, 80g pates, 800ml bouillon-legumes, 2cs huile-olive, 40g parmesan
+- Couper la carotte, la courgette et l'oignon en petits dés et les faire revenir dans l'huile. | ck dorer 5
+- Ajouter les tomates, les haricots blancs, les pâtes et le bouillon. Saler et fermer. | ck pression 5
+- Servir avec le parmesan.
+! Tous les légumes du bac conviennent, coupés à la même taille.
+~ Une cuillère de pesto dans l'assiette.
+
+# Smoothie du matin aux fruits mûrs | anti,des,enf | 5 | 1 | reserve
+300g fruits-murs, 1 banane-mure, 1 yaourt, 250ml lait
+- Mettre les fruits, la banane, le yaourt et le lait dans le bol. | tm 1m v9
+! À boire aussitôt.
+- Verser dans quatre verres et servir.
+~ Flocons d'avoine pour un petit-déjeuner plus consistant.

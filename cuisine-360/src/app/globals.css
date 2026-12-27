@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where([data-theme=sombre], [data-theme=sombre] *));
+:root {
+  color-scheme: light;
+  --fond: #f5f7f2; --carte: #ffffff; --creux: #e9ede5; --texte: #17211b; --doux: #55635a; --trait: #d9dfd5;
+  --vert: #1b6b45; --sur-vert: #ffffff; --vert-doux: #dcefe3; --safran: #8a5a00; --safran-doux: #fdeec9; --rouge: #a8291e; --rouge-doux: #fbe1dd; --etoile: #e09a12;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=clair]) {
+  color-scheme: dark;
+  --fond: #0f1512; --carte: #1a221d; --creux: #28332c; --texte: #edf3ee; --doux: #a5b3a9; --trait: #324038;
+  --vert: #7fd3a4; --sur-vert: #08251a; --vert-doux: #1d3b2c; --safran: #f6c765; --safran-doux: #3a2d10; --rouge: #ffa79b; --rouge-doux: #451e19; --etoile: #f2b53c;
+} }
+:root[data-theme=sombre] {
+  color-scheme: dark;
+  --fond: #0f1512; --carte: #1a221d; --creux: #28332c; --texte: #edf3ee; --doux: #a5b3a9; --trait: #324038;
+  --vert: #7fd3a4; --sur-vert: #08251a; --vert-doux: #1d3b2c; --safran: #f6c765; --safran-doux: #3a2d10; --rouge: #ffa79b; --rouge-doux: #451e19; --etoile: #f2b53c;
+}
+@theme inline {
+  --color-fond: var(--fond); --color-carte: var(--carte); --color-creux: var(--creux); --color-texte: var(--texte); --color-doux: var(--doux); --color-trait: var(--trait);
+  --color-vert: var(--vert); --color-survert: var(--sur-vert); --color-vertdoux: var(--vert-doux); --color-safran: var(--safran); --color-safrandoux: var(--safran-doux); --color-rouge: var(--rouge); --color-rougedoux: var(--rouge-doux); --color-etoile: var(--etoile);
+  --font-titre: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+}
+@layer base {
+  html { font-size: 17px; -webkit-text-size-adjust: 100%; background: var(--fond); }
+  body { background: var(--fond); color: var(--texte); font-family: -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; line-height: 1.45; overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 { font-family: var(--font-titre); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+  button, a, label, summary { touch-action: manipulation; }
+  button { cursor: pointer; } button:disabled { opacity: .45; cursor: default; }
+  input, textarea, select { font-size: 1rem; }
+  :focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(6 14 10 / .5); }
+}
+@layer components {
+  .champ { @apply w-full min-h-12 rounded-2xl border border-trait bg-carte px-4 text-texte placeholder:text-doux; }
+  textarea.champ { @apply py-3; }
+  .carte { @apply rounded-3xl bg-carte p-4; }
+  .defile { @apply flex gap-3 overflow-x-auto px-4 pb-1; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: 1rem; }
+  .defile::-webkit-scrollbar { display: none; }
+  .defile > * { scroll-snap-align: start; flex-shrink: 0; }
+}
+dialog.feuille[open] { animation: monte .22s ease-out; }
+@keyframes monte { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, dialog.feuille[open] { animation: none !important; transition: none !important; } }

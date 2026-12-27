@@ -1,0 +1,218 @@
+# Yaourts nature express | yao,enf | 5 | 1 | p12 pots
+1500ml lait, 2 ferments
+- Sortir le lait UHT entier à l'avance : il doit être à température ambiante, au-dessus de 16 °C.
+- Délayer les ferments dans un peu de lait, puis ajouter le reste en fouettant doucement. Répartir 125 ml par pot.
+- Remplir le réservoir d'eau jusqu'au repère MAX, poser les pots sans couvercle et lancer le programme 1. | yt 4 express
+- Mettre les couvercles et réfrigérer avant de déguster. | t 4h
+! Pour 12 pots, installe la rehausse du plateau avant de poser les pots.
+~ Un yaourt nature du commerce remplace les ferments : fouette-le avec un peu de lait.
+
+# Yaourts nature traditionnels | yao | 5 | 1 | p12 pots
+1500ml lait, 1 yaourt
+- Lisser le yaourt à la fourchette avec un peu de lait entier à température ambiante.
+- Ajouter le reste du lait en fouettant doucement. Répartir 125 ml par pot.
+- Poser les pots sans couvercle, sans eau dans le réservoir, et lancer le programme 2. | yt 8
+- Fermer les pots et réfrigérer. | t 4h
+! Ne déplace pas l'appareil pendant la fermentation.
+~ 10 à 12 heures pour un yaourt plus acide et plus ferme.
+
+# Yaourts fermes au lait en poudre | yao | 5 | 1 | p12 pots
+1500ml lait, 60g lait-poudre, 2 ferments
+- Mélanger le lait en poudre et les ferments. {lait-poudre}
+- Ajouter le lait à température ambiante petit à petit, fouetter et répartir 125 ml par pot.
+- Lancer le programme 2, réservoir vide. | yt 8
+- Fermer et réfrigérer. | t 4h
+! La poudre de lait raffermit sans ajouter d'acidité.
+~ Lait demi-écrémé avec 80 g de poudre.
+
+# Yaourts à la vanille | yao,enf | 5 | 1 | p12 pots
+1500ml lait, 2 ferments, 90g sucre, 3cc vanille
+- Mélanger le sucre, la vanille et les ferments avec un verre de lait.
+- Ajouter le reste du lait à température ambiante et répartir 125 ml par pot.
+- Lancer le programme 1, réservoir rempli au repère MAX. | yt 4 express
+- Fermer et réfrigérer. | t 4h
+! Les graines d'une gousse tombent au fond : remue avant de verser chaque pot.
+~ Sucre de canne complet.
+
+# Yaourts à la confiture au fond | yao,enf | 5 | 1 | p12 pots
+1500ml lait, 2 ferments, 240g confiture
+- Déposer environ une cuillère à soupe de confiture au fond de chaque pot.
+- Délayer les ferments dans le lait à température ambiante et verser délicatement, 125 ml par pot.
+- Lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Verse le lait contre la paroi pour garder deux couches nettes.
+~ Confiture de fraises maison.
+
+# Yaourts au citron | yao | 10 | 1 | p12 pots
+1500ml lait, 2 ferments, 100g sucre, 2 citron
+- Prélever le zeste des citrons et le chauffer avec le lait et le sucre. | tm 6m 80 v2
+- Laisser refroidir sous 40 °C et filtrer. | t 60m
+- Ajouter les ferments, répartir 125 ml par pot et lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! N'ajoute jamais le jus : l'acidité fait trancher le lait.
+~ Zeste de citron vert.
+
+# Yaourts au chocolat | yao,enf | 10 | 1 | p12 pots
+1500ml lait, 2 ferments, 150g chocolat, 60g sucre
+- Chauffer un tiers du lait avec le chocolat et le sucre jusqu'à ce que tout soit fondu. | tm 5m 60 v3
+- Ajouter le reste du lait froid pour redescendre sous 40 °C, puis les ferments.
+- Répartir 125 ml par pot et lancer le programme 2. | yt 10
+- Fermer et réfrigérer. | t 4h
+! Le chocolat ralentit la prise, d'où une fermentation plus longue.
+~ Chocolat au lait, sans sucre ajouté.
+
+# Yaourts au café | yao | 5 | 1 | p12 pots
+1500ml lait, 2 ferments, 90g sucre, 4cc cafe
+- Dissoudre le café et le sucre dans un verre de lait tiède.
+- Ajouter le reste du lait à température ambiante et les ferments. Répartir 125 ml par pot.
+- Lancer le programme 1, réservoir rempli au repère MAX. | yt 4 express
+- Fermer et réfrigérer. | t 4h
+! Prends un café décaféiné si les enfants en mangent.
+~ Une pointe de cacao.
+
+# Yaourts au caramel beurre salé | yao,enf | 5 | 1 | p12 pots
+1500ml lait, 2 ferments, 180g caramel
+- Mettre une cuillère à café bien pleine de caramel dans chaque pot.
+- Délayer les ferments dans le lait à température ambiante, verser doucement 125 ml par pot.
+- Lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Un caramel épais reste au fond et forme une surprise.
+~ Dissous le caramel dans le lait tiède pour un goût uniforme.
+
+# Yaourts à la noix de coco | yao | 5 | 1 | p12 pots
+1200ml lait, 300ml lait-coco, 2 ferments, 80g sucre, 40g coco-rape
+- Mélanger le lait de coco, le sucre et les ferments. {lait-coco}
+- Ajouter le lait entier et la coco râpée. Répartir 125 ml par pot.
+- Lancer le programme 2. | yt 10
+- Fermer et réfrigérer. | t 4h
+! Secoue la boîte de lait de coco avant de l'ouvrir.
+~ Dés d'ananas cuits au fond du pot.
+
+# Yaourts au miel et à la fleur d'oranger | yao | 5 | 1 | p12 pots
+1500ml lait, 2 ferments, 90g miel, 1cs fleur-oranger
+- Délayer le miel dans un peu de lait tiède avec la fleur d'oranger.
+- Ajouter le reste du lait à température ambiante et les ferments. Répartir 125 ml par pot.
+- Lancer le programme 1, réservoir rempli au repère MAX. | yt 4 express
+- Fermer et réfrigérer. | t 4h
+! Pas de miel avant l'âge d'un an.
+~ Amandes effilées grillées au service.
+
+# Yaourts à la crème de marrons | yao,enf | 5 | 1 | p12 pots
+1500ml lait, 2 ferments, 240g creme-marron
+- Répartir la crème de marrons au fond des pots. {creme-marron}
+- Mélanger le lait et les ferments, verser 125 ml par pot.
+- Lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! La crème de marrons suffit à sucrer.
+~ Éclats de spéculoos au service.
+
+# Yaourts au spéculoos | yao,enf | 5 | 1 | p12 pots
+1500ml lait, 2 ferments, 120g speculoos, 50g sucre
+- Réduire les spéculoos et le sucre en poudre fine. | tm 10s v9
+- Ajouter le lait à température ambiante et les ferments, mélanger. | tm 20s v3
+- Répartir 125 ml par pot et lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Une fine couche de biscuit se dépose au fond, c'est normal.
+~ Petits-beurre et vanille.
+
+# Yaourts aux abricots cuits | yao,enf | 15 | 1 | p12 pots
+1500ml lait, 2 ferments, 10 abricot, 70g sucre
+- Cuire les abricots dénoyautés avec le sucre pour faire partir leur eau. | tm 15m 100 v1
+- Laisser refroidir, répartir au fond des pots. | t 30m
+- Mélanger le lait et les ferments, verser 125 ml par pot et lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Cuis toujours les fruits : crus, ils rendent de l'eau et empêchent la prise.
+~ Pêches ou prunes.
+
+# Yaourts au lait de chèvre | yao | 5 | 1 | p12 pots
+1500ml lait-chevre, 2 ferments, 50g lait-poudre
+- Mélanger le lait en poudre et les ferments. {lait-poudre}
+- Ajouter le lait de chèvre à température ambiante, répartir 125 ml par pot. {lait-chevre}
+- Lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Le lait de chèvre donne une texture plus souple.
+~ Miel de châtaignier au service.
+
+# Yaourts au soja | yao | 5 | 1 | p12 pots
+1500ml boisson-soja, 2 ferments, 50g sucre
+- Mélanger le sucre et les ferments avec un verre de boisson au soja.
+- Ajouter le reste de la boisson au soja et répartir 125 ml par pot.
+- Lancer le programme 2. | yt 8
+- Fermer et réfrigérer. | t 4h
+! Choisis une boisson au soja nature, sans arômes ni calcium ajouté. Vérifie l'étiquette des ferments en cas d'allergie au lait.
+~ Vanille ou zeste d'orange.
+
+# Yaourts à boire à la framboise | yao,enf | 10 | 1 | p12 pots
+1500ml lait-demi, 2 ferments, 250g framboise-surg, 90g sucre
+- Mélanger le lait et les ferments, répartir 125 ml par pot et lancer le programme 2. {lait-demi} | yt 7
+- Réfrigérer les pots fermés. | t 4h
+- Cuire les framboises et le sucre, puis refroidir. | tm 6m 100 v2
+- Ajouter les yaourts froids et mixer. | tm 20s v4
+> 4 jours au réfrigérateur.
+! Verse dans de petites bouteilles pour le goûter.
+~ Banane et vanille.
+
+# Yaourts brassés aux fruits rouges | yao,enf | 15 | 1 | p12 pots
+1500ml lait, 2 ferments, 300g fruits-rouges, 100g sucre
+- Mélanger le lait et les ferments, répartir 125 ml par pot et lancer le programme 2. | yt 8
+- Réfrigérer. | t 4h
+- Cuire les fruits rouges avec le sucre, puis refroidir complètement. | tm 10m 100 v1
+- Brasser les yaourts à la spatule avec les fruits et remettre en pots.
+! Brasse délicatement pour garder de l'onctuosité.
+~ Compote de rhubarbe.
+
+# Fromage blanc en faisselles | yao | 10 | 2 | p6 faisselles
+1500ml lait, 1 ferments, 3 presure, 60g fromage-blanc
+- Mettre le lait à température ambiante. Délayer les ferments et le fromage blanc dans un peu de lait.
+- Ajouter le reste du lait et la présure, mélanger brièvement et répartir dans les pots avec égouttoir.
+- Lancer le programme 3. | yt 18 faisselles
+- Relever les égouttoirs, laisser s'écouler le petit-lait au réfrigérateur. | t 4h
+> 4 jours au réfrigérateur.
+! La durée et la dose de présure varient selon la marque : suis d'abord ta notice et le flacon.
+~ Herbes, ail et poivre pour une faisselle salée.
+
+# Yaourts pomme cannelle | yao,enf | 15 | 1 | p12 pots
+1500ml lait, 2 ferments, 3 pomme, 60g sucre, 2cc cannelle
+- Cuire les pommes en dés avec le sucre et la cannelle jusqu'à évaporation. | tm 14m 100 v1 inv
+- Refroidir et répartir au fond des pots. | t 30m
+- Mélanger le lait et les ferments, verser 125 ml par pot et lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Compote bien sèche, yaourt bien pris.
+~ Poires et gingembre.
+
+# Yaourts à la mangue | yao,enf | 10 | 1 | p12 pots
+1500ml lait, 2 ferments, 350g mangue-surg, 50g sucre
+- Cuire la mangue avec le sucre, puis mixer et refroidir. | tm 10m 100 v3
+- Répartir la purée refroidie au fond des pots.
+- Mélanger le lait et les ferments, verser doucement 125 ml par pot et lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Purée froide impérativement : la chaleur détruit les ferments.
+~ Une pointe de cardamome.
+
+# Yaourts grecs maison | yao | 10 | 1 | p6 pots | repos 360
+1500ml lait, 200ml creme, 2 ferments
+- Mélanger la crème, le lait à température ambiante et les ferments. Répartir dans douze pots.
+- Lancer le programme 2. | yt 9
+- Réfrigérer, puis égoutter les yaourts dans une étamine au réfrigérateur. | t 6h
+- Fouetter et remettre dans six pots.
+> 5 jours au réfrigérateur.
+! Garde le petit-lait pour remplacer l'eau d'une pâte à pain.
+~ Miel et noix.
+
+# Yaourts chocolat blanc et framboise | yao | 15 | 2 | p12 pots | reserve
+1500ml lait, 2 ferments, 130g chocolat-blanc, 200g framboise-surg, 30g sucre
+- Cuire les framboises avec le sucre, refroidir et répartir au fond des pots. | tm 8m 100 v2
+- Fondre le chocolat blanc dans un tiers du lait. | tm 4m 55 v2
+- Ajouter le reste du lait froid et les ferments, une fois sous 40 °C. Verser dans les pots et lancer le programme 2. | yt 10
+- Fermer et réfrigérer. | t 4h
+! Un thermomètre évite de tuer les ferments.
+~ Myrtilles cuites.
+
+# Yaourts au pain d'épices | yao,enf | 10 | 1 | p12 pots | reserve
+1500ml lait, 2 ferments, 90g miel, 2cc pain-epices
+- Infuser les épices et le miel dans la moitié du lait. | tm 5m 70 v2
+- Ajouter le reste du lait froid pour descendre sous 40 °C, puis les ferments.
+- Répartir 125 ml par pot et lancer le programme 2. | yt 9
+- Fermer et réfrigérer. | t 4h
+! Une recette de saison pour décembre.
+~ Zeste d'orange.
