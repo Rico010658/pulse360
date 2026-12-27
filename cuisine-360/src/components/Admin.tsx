@@ -2,7 +2,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Recette } from '../lib/types';
 import { ORIGINES } from '../lib/types';
-import { racine, slug } from '../lib/texte';
+import { maj, racine, slug } from '../lib/texte';
+import { formater, texteEtape } from '../lib/quantites';
+import { nomIng } from '../lib/ingredients';
+import { minutes, resumeReglage } from '../client/affichage';
 import { appel, chargerServeur, demarrer, useEtat, useRecettes } from '../client/store';
 import { reduireImage } from '../client/partage';
 import Editeur from './Editeur';
@@ -25,6 +28,14 @@ function PhotoAdmin({ r, faite }: { r: Recette; faite: (p?: Recette['photo']) =>
   return <div className="carte space-y-3"><h2 className="text-lg">Photo</h2><Visuel r={img ? { ...r, photo: { url: img } } : r} className="aspect-[2/1] rounded-2xl" />{r.photo?.auteur && <p className="text-sm text-doux">{r.photo.auteur}, {r.photo.licence}</p>}<input type="file" accept="image/*" aria-label="Choisir une photo" className="w-full" onChange={async (e) => { const f = e.target.files?.[0]; if (f) await essayer(async () => setI(await reduireImage(f, 1400))); }} />
     {img && <><Champ nom="Auteur"><input className="champ !bg-fond" value={a} onChange={(e) => setA(e.target.value)} /></Champ><Champ nom="Licence" aide="Ta propre photo, CC0, CC BY 4.0… N’envoie que des images dont l’usage est autorisé."><input className="champ !bg-fond" value={l} onChange={(e) => setL(e.target.value)} /></Champ><Champ nom="Page d’origine (facultatif)"><input type="url" className="champ !bg-fond" value={s} onChange={(e) => setS(e.target.value)} placeholder="https://…" /></Champ><Bouton className="w-full" disabled={!a.trim() || !l.trim() || att} onClick={async () => { setAt(true); await essayer(async () => { const { url } = await appel<{ url: string }>('/api/admin/photos', J('POST', { image: img.split(',')[1], auteur: a.trim(), licence: l.trim(), source: s.trim() })); faite({ url, auteur: a.trim(), licence: l.trim(), ...(s ? { source: s.trim() } : {}) }); setI(''); }, 'Photo envoyée : enregistre la recette pour l’appliquer'); setAt(false); }}>Envoyer la photo</Bouton></>}{r.photo && !img && <Bouton s="danger" className="w-full" onClick={() => faite(undefined)}>Retirer la photo</Bouton>}</div>;
 }
+/** Tout ce qu'il faut contrôler avant de publier : quantités, textes, réglages complets, conseils. */
+function Relecture({ r }: { r: Recette }) {
+  return <details className="mt-2"><summary className="min-h-10 cursor-pointer font-medium text-vert">Relire</summary>
+    <p className="text-sm text-doux">{r.portions} {r.unitePortions} · préparation {minutes(r.prep)} · cuisson {minutes(r.cuisson)}</p>
+    <h3 className="mt-3 font-semibold">Ingrédients</h3><ul>{r.ingredients.map((i) => <li key={i.id} className="flex justify-between gap-3 border-b border-trait py-1.5 last:border-0"><span>{maj(nomIng(i))}</span><strong className="shrink-0">{formater(i.q, i.u) || 'sans quantité'}</strong></li>)}</ul>
+    <h3 className="mt-3 font-semibold">Étapes</h3><ol className="list-decimal space-y-2 pl-5">{r.etapes.map((x, i) => <li key={i}>{texteEtape(x.texte, 1)}{x.reglages.map((g, k) => <span key={k} className="mt-1 block rounded-xl bg-vertdoux px-3 py-1.5 font-medium text-vert">{resumeReglage(g)}</span>)}</li>)}</ol>
+    {r.conseils.length > 0 && <><h3 className="mt-3 font-semibold">Conseils</h3><ul className="list-disc pl-5">{r.conseils.map((x, i) => <li key={i}>{x}</li>)}</ul></>}</details>;
+}
 function Recettes() {
   const base = useRecettes().filter((r) => r.origine !== 'perso'), e = useEtat(), [l, setL] = useState<Ligne[] | null>(null), [f, setF] = useState<'verif' | 'toutes' | 'retirees'>('verif'), [q, setQ] = useState(''), [ed, setEd] = useState<{ r?: Recette; k: number } | null>(null);
   const charger = useCallback(async () => { await essayer(async () => setL((await appel<{ lignes: Ligne[] }>('/api/admin/recettes')).lignes)); }, []);
@@ -37,7 +48,7 @@ function Recettes() {
     <div className="flex gap-2"><input type="search" className="champ" placeholder="Chercher un titre" aria-label="Chercher" value={q} onChange={(x) => setQ(x.target.value)} /><Bouton s="plein" ic="plus" onClick={() => setEd({ k: 0 })}>Créer</Bouton></div>
     {l === null ? <p className="text-doux">Chargement…</p> : !liste.length && <p className="py-8 text-center text-doux">{f === 'verif' ? 'Aucune recette en attente.' : 'Aucune recette.'}</p>}
     <ul className="space-y-2">{liste.slice(0, 80).map((r) => <li key={r.id} className="carte"><strong className="font-titre text-lg">{r.titre}</strong>{r.ingredients && <p className="text-sm text-doux">{ORIGINES[r.origine].nom} · {r.categories.map((c) => e.categories.find((x) => x.id === c)?.nom ?? c).join(', ')} · {r.photo ? 'avec photo' : 'sans photo'}{enBase.has(r.id) && f === 'toutes' && ' · modifiée ou ajoutée ici'}</p>}
-      {f === 'verif' && <details className="mt-2"><summary className="min-h-10 cursor-pointer font-medium text-vert">Relire</summary><p>{r.ingredients.map((i) => i.nom ?? i.id).join(', ')}</p><ol className="mt-2 list-decimal space-y-1 pl-5">{r.etapes.map((x, i) => <li key={i}>{x.texte}</li>)}</ol></details>}
+      {f === 'verif' && <Relecture r={r} />}
       <div className="mt-3 flex flex-wrap gap-2">{f === 'verif' && <Bouton s="plein" onClick={async () => { if (await essayer(() => appel('/api/admin/recettes', J('PATCH', { id: r.id })), 'Recette publiée')) await charger(); }}>Publier</Bouton>}{f === 'retirees' ? <Bouton onClick={async () => { if (await essayer(() => appel('/api/admin/recettes', J('PATCH', { id: r.id })), 'Recette rétablie')) await charger(); }}>Rétablir</Bouton> : <><Bouton onClick={() => setEd({ r, k: 0 })}>Modifier</Bouton><Bouton s="danger" onClick={async () => { if (confirm(`Retirer « ${r.titre} » du catalogue ?`) && (await essayer(() => appel('/api/admin/recettes?id=' + encodeURIComponent(r.id), J('DELETE')), 'Recette retirée'))) await charger(); }}>Retirer</Bouton></>}</div></li>)}</ul>{liste.length > 80 && <p className="text-center text-doux">80 premières affichées sur {liste.length} : utilise la recherche.</p>}</div>;
 }
 function Listes({ c, charger }: { c: Config; charger: () => Promise<void> }) {
