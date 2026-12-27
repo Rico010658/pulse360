@@ -1,0 +1,43 @@
+{
+  "name": "cuisine-360",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "donnees": "tsx scripts/construire.ts",
+    "predev": "npm run donnees",
+    "dev": "next dev",
+    "prebuild": "npm run donnees",
+    "build": "next build",
+    "start": "next start",
+    "pretest": "npm run donnees",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e.mjs",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "idb": "^8.0.4",
+    "next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

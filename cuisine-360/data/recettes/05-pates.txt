@@ -1,0 +1,241 @@
+# Spaghetti frais aux œufs | pat,fec | 10 | 1
+500g farine, 2 oeuf, 90ml eau
+- Mettre la farine dans la cuve et fermer le couvercle. Battre les œufs avec l'eau : le mélange doit faire [[190 ml]].
+- Lancer le programme et verser le liquide lentement par la fente pendant le mélange. | pp spaghetti
+- Couper les pâtes à la longueur voulue et les fariner légèrement.
+- Cuire dans une grande casserole d'eau bouillante salée. | feu 3
+! La pâte doit ressembler à une chapelure grossière. Trop humide, elle colle ; trop sèche, elle bloque la filière.
+~ Semoule fine pour la moitié de la farine.
+
+# Fettuccine à la semoule de blé dur | pat,fec | 10 | 1
+500g semoule-ble, 190ml eau
+- Verser la semoule dans la cuve et fermer le couvercle.
+- Lancer le programme et ajouter l'eau lentement par la fente. | pp fettuccine
+- Couper tous les 25 cm et suspendre les pâtes quelques minutes.
+- Cuire à l'eau bouillante salée. | feu 4
+! Sans œuf : une base économique qui tient bien à la cuisson.
+~ Une cuillère d'huile d'olive comptée dans le liquide.
+
+# Penne fraîches semi-complètes | pat,fec | 10 | 1
+250g farine-complete, 250g farine, 1 oeuf, 145ml eau
+- Mélanger les deux farines dans la cuve. {farine-complete}{farine} Battre l'œuf avec l'eau.
+- Lancer le programme et verser le liquide lentement. | pp penne
+- Couper les penne tous les 4 cm.
+- Cuire à l'eau bouillante salée. | feu 5
+! La farine complète absorbe davantage : attends avant de juger la pâte trop sèche.
+~ Farine d'épeautre.
+
+# Feuilles de lasagne fraîches | pat,fec | 10 | 1
+500g farine, 3 oeuf, 40ml eau
+- Mettre la farine dans la cuve. Battre les œufs avec l'eau.
+- Lancer le programme et verser le liquide lentement. | pp lasagne
+- Couper les feuilles à la dimension du plat et les fariner.
+- Les précuire à l'eau bouillante salée, puis les égoutter sur un torchon. | feu 1
+! Utilisées fraîches dans une sauce bien liquide, elles peuvent se passer de précuisson.
+~ Épinards mixés dans le liquide.
+
+# Fettuccine vertes aux épinards | pat,fec,enf | 15 | 2
+500g farine, 1 oeuf, 60g epinards, 75ml eau
+- Mixer très finement les épinards, l'œuf et l'eau. | tm 40s v9
+- Mettre la farine dans la cuve, lancer le programme et verser le liquide vert lentement. | pp fettuccine
+- Couper et fariner les pâtes.
+- Cuire à l'eau bouillante salée. | feu 3
+! Aucun morceau de feuille ne doit subsister : il boucherait la filière.
+~ Basilic et persil pour des pâtes aux herbes.
+
+# Penne roses à la betterave | pat,fec,enf | 15 | 2
+500g farine, 1 oeuf, 80g betterave, 60ml eau
+- Mixer la betterave, l'œuf et l'eau jusqu'à une texture parfaitement lisse. | tm 1m v9
+- Mettre la farine dans la cuve, lancer le programme et verser le liquide lentement. | pp penne
+- Couper les pâtes tous les 4 cm.
+- Cuire à l'eau bouillante salée. | feu 4
+! Une cuillère de vinaigre dans l'eau aide à fixer la couleur.
+~ Concentré de tomate pour des pâtes orangées.
+
+# Spaghetti à la tomate dans la pâte | pat,fec,enf | 10 | 1
+500g farine, 1 oeuf, 30g concentre, 110ml eau
+- Délayer le concentré dans l'eau et l'œuf battu.
+- Mettre la farine dans la cuve, lancer le programme et verser le liquide lentement. | pp spaghetti
+- Couper et fariner.
+- Cuire à l'eau bouillante salée. | feu 3
+! Délayer soigneusement évite les grumeaux colorés.
+~ Paprika fumé dans la farine.
+
+# Fettuccine au curcuma | pat,fec | 10 | 1
+500g farine, 2 oeuf, 90ml eau, 2cc curcuma
+- Mélanger la farine et le curcuma dans la cuve. Battre les œufs avec l'eau.
+- Lancer le programme et verser le liquide lentement. | pp fettuccine
+- Couper et fariner les pâtes.
+- Cuire à l'eau bouillante salée. | feu 3
+! Le curcuma tache : rince la machine sans attendre.
+~ Curry doux.
+
+# Penne à l'épeautre | pat,fec | 10 | 1
+500g farine-epeautre, 2 oeuf, 80ml eau
+- Mettre la farine d'épeautre dans la cuve. Battre les œufs avec l'eau.
+- Lancer le programme et verser le liquide lentement. | pp penne
+- Couper les penne et les laisser sécher 15 minutes. | t 15m
+- Cuire à l'eau bouillante salée. | feu 4
+! L'épeautre contient du gluten : il ne convient pas en cas de maladie cœliaque.
+~ Moitié farine T55 pour des pâtes plus souples.
+
+# Fettuccine au sarrasin | pat,fec | 10 | 2
+150g farine-sarrasin, 350g farine, 2 oeuf, 90ml eau
+- Mélanger les farines dans la cuve. {farine-sarrasin}{farine} Battre les œufs avec l'eau.
+- Lancer le programme et verser le liquide lentement. | pp fettuccine
+- Couper court, à 15 cm, car elles sont plus fragiles.
+- Cuire à l'eau bouillante salée. | feu 3
+! Garde au moins deux tiers de blé, sinon la pâte se casse.
+~ Sers avec du chou et du fromage à raclette.
+
+# Spaghetti bolognaise de A à Z | pat,pla,enf | 25 | 2
+400g farine, 2 oeuf, 50ml eau, 400g steak-hache, 1 oignon, 1 carotte, 500g coulis, 2cs huile-olive, 50g parmesan
+- Hacher l'oignon et la carotte. | tm 5s v5
+- Ajouter l'huile et le bœuf émietté, faire revenir. | tm 7m 110 v1 inv
+- Ajouter le coulis, assaisonner et laisser cuire. | tm 25m 100 v1 inv
+- Pendant ce temps, mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp spaghetti
+- Cuire les pâtes à l'eau bouillante salée, puis servir avec la sauce et le parmesan. | feu 3
+! La sauce attend sans problème au chaud pendant l'extrusion.
+~ Double la sauce et congèle la moitié.
+
+# Lasagnes bolognaise maison | pat,pla,enf | 40 | 3 | p6 personnes
+500g farine, 3 oeuf, 40ml eau, 500g steak-hache, 1 oignon, 500g coulis, 500ml lait, 50g beurre, 100g fromage-rape, 1cs huile-olive, 1pi muscade
+- Faire revenir le bœuf et l'oignon émincé dans l'huile, ajouter le coulis et assaisonner. | ck dorer 15
+- Prélever [[50 g]] de farine. La cuire en béchamel avec le lait, le beurre et la muscade. {farine:50} | tm 8m 90 v4
+- {farine:450} Mettre le reste de la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp lasagne
+- Monter dans deux plats : sauce, pâte, béchamel, en terminant par l'emmental.
+- Cuire jusqu'à ce que la pâte soit tendre. | nj 1+2 bake 170 25 match
+@ Deux petits plats adaptés aux tiroirs
+! Laisse reposer 10 minutes pour des parts nettes.
+~ Épinards et ricotta.
+
+# Fettuccine carbonara | pat,pla | 15 | 2
+400g farine, 6 oeuf, 50ml eau, 150g lardons, 80g parmesan
+- Battre [[2]] œufs avec l'eau. Mettre la farine dans la cuve, lancer le programme et verser le liquide. {oeuf:2} | pp fettuccine 150
+- Griller les lardons. | nj 1 airfry 190 8 r4
+- Mélanger les [[4]] œufs restants et le parmesan, bien poivrer. {oeuf:4}
+- Cuire les pâtes, les égoutter en gardant une louche d'eau. | feu 3
+- Mélanger hors du feu avec les lardons, la sauce et un peu d'eau de cuisson.
+> À consommer aussitôt.
+! L'œuf reste peu cuit : pour les jeunes enfants, utilise plutôt de la crème bien chaude.
+~ Pancetta et pecorino.
+
+# Penne au poulet et à la crème | pat,pla,enf | 20 | 1
+400g farine, 2 oeuf, 50ml eau, 400g blanc-poulet, 200g champignon, 200ml creme, 1 echalote, 20g beurre
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp penne
+- Faire dorer le poulet en lanières et l'échalote dans le beurre. | ck dorer 7
+- Ajouter les champignons émincés et la crème, assaisonner. | ck mijoter 6
+- Cuire les pâtes et les mélanger à la sauce. | feu 4
+! Le poulet doit être blanc à cœur avant d'ajouter la crème.
+~ Curry doux dans la sauce.
+
+# Spaghetti au pesto maison | pat,pla | 15 | 1
+400g semoule-ble, 150ml eau, 50g basilic, 50g parmesan, 30g pignons, 1 ail, 100ml huile-olive
+- Verser la semoule dans la cuve, lancer le programme et ajouter l'eau. | pp spaghetti
+- Mixer le parmesan, les pignons et l'ail. | tm 10s v9
+- Ajouter le basilic et l'huile. | tm 12s v7
+- Cuire les pâtes, garder un peu d'eau et mélanger avec le pesto. | feu 4
+! Ne chauffe jamais le pesto, il perdrait sa couleur.
+~ Haricots verts et pommes de terre, à la génoise.
+
+# Fettuccine au saumon et à l'aneth | pat,pla,poi | 15 | 1
+400g farine, 2 oeuf, 50ml eau, 3 saumon, 200ml creme, 0.5 citron, 5g aneth
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp fettuccine
+- Cuire le saumon assaisonné. | nj 1 airfry 185 10
+- Chauffer la crème, le zeste et un filet de jus de citron. | tm 4m 80 v1
+- Cuire les pâtes, puis mélanger avec la sauce, le saumon effeuillé et l'aneth. | feu 3
+! Effeuille le saumon à la main pour repérer les arêtes.
+~ Épinards frais tombés dans la crème.
+
+# Penne à l'arrabbiata douce | pat,pla | 15 | 1
+400g farine, 2 oeuf, 50ml eau, 600g tomates-pelees, 3 ail, 1cc piment, 3cs huile-olive, 10g persil
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp penne
+- Hacher l'ail et le persil. | tm 4s v6
+- Ajouter l'huile, les tomates et le piment, saler et cuire. | tm 16m 100 v1
+- Cuire les pâtes et les enrober de sauce. | feu 4
+! Sépare la part des enfants avant d'ajouter le piment.
+~ Olives et câpres.
+
+# Fettuccine aux champignons | pat,pla | 15 | 1
+400g farine, 2 oeuf, 50ml eau, 400g champignon, 1 echalote, 150ml creme, 30g beurre, 40g parmesan
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp fettuccine
+- Faire dorer les champignons et l'échalote dans le beurre. | ck dorer 8
+- Ajouter la crème, assaisonner. | ck mijoter 3
+- Cuire les pâtes, mélanger à la sauce et parsemer de parmesan. | feu 3
+! Saisis les champignons sans saler, ils rendront moins d'eau.
+~ Cèpes et persillade.
+
+# Spaghetti aux crevettes et à l'ail | pat,pla,poi | 15 | 1
+400g semoule-ble, 150ml eau, 400g crevettes, 4 ail, 4cs huile-olive, 1 citron, 10g persil
+- Verser la semoule dans la cuve, lancer le programme et ajouter l'eau. | pp spaghetti
+- Mélanger les crevettes décongelées avec la moitié de l'huile et l'ail haché, puis les cuire. | nj 1 airfry 200 7 r4
+- Cuire les pâtes. | feu 4
+- Mélanger avec le reste d'huile, le jus de citron et le persil. Assaisonner.
+! Garde une louche d'eau de cuisson pour lier l'huile.
+~ Tomates cerises rôties.
+
+# Penne aux légumes du soleil | pat,pla,leg | 20 | 1
+400g farine, 2 oeuf, 50ml eau, 1 aubergine, 1 courgette, 1 poivron-rouge, 250g tomate-cerise, 3cs huile-olive, 100g feta
+- Couper tous les légumes en dés, les mélanger avec l'huile et les rôtir. | nj 1+2 airfry 190 18 r9 match
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp penne
+- Cuire les pâtes. | feu 4
+- Mélanger avec les légumes et la feta émiettée. Assaisonner.
+! Les tomates éclatées servent de sauce.
+~ Mozzarella et basilic.
+
+# Lasagnes aux épinards et ricotta | pat,pla,leg | 35 | 2 | p6 personnes
+450g farine, 3 oeuf, 25ml eau, 600g epinards-surg, 400g ricotta, 60g parmesan, 400g coulis, 1pi muscade
+- Décongeler les épinards et bien les presser. Les mélanger avec la ricotta, la muscade et la moitié du parmesan. Assaisonner.
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp lasagne
+- Alterner coulis, pâte et farce dans deux petits plats. Terminer par le reste de parmesan.
+- Cuire. | nj 1+2 bake 170 25 match
+@ Deux petits plats adaptés aux tiroirs
+! Des épinards mal essorés détrempent les lasagnes.
+~ Blettes à la place des épinards.
+
+# Fettuccine au bleu et aux noix | pat,pla | 15 | 1
+400g farine, 2 oeuf, 50ml eau, 120g bleu, 150ml creme, 50g noix
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp fettuccine
+- Fondre le bleu dans la crème, poivrer. | tm 5m 80 v2
+- Cuire les pâtes, les napper et parsemer de noix concassées. | feu 3
+! Le bleu sale déjà la sauce.
+~ Poire fondante en dés.
+
+# Penne gratinées au jambon | pat,pla,enf | 20 | 1
+400g farine, 2 oeuf, 50ml eau, 4 jambon, 250ml creme, 120g fromage-rape
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp penne
+- Cuire les pâtes une minute de moins que d'habitude. | feu 3
+- Mélanger avec le jambon en dés, la crème et la moitié de l'emmental. Assaisonner.
+- Répartir dans deux petits plats, couvrir du reste de fromage et gratiner. | nj 1+2 airfry 180 9 match
+@ Deux petits plats adaptés aux tiroirs
+! Laisse les pâtes un peu fermes, elles finissent de cuire au gratin.
+~ Restes de poulet.
+
+# Spaghetti aux boulettes | pat,pla,enf | 30 | 2
+400g farine, 3 oeuf, 50ml eau, 400g steak-hache, 40g chapelure, 40g parmesan, 500g coulis, 1cc origan, 1cs huile-olive
+- Battre [[2]] œufs avec l'eau. Mettre la farine dans la cuve, lancer le programme et verser le liquide. {oeuf:2} | pp spaghetti 150
+- Mélanger le bœuf, l'œuf restant, la chapelure et le parmesan. {oeuf:1} Assaisonner, former des boulettes et les huiler.
+- Cuire les boulettes. | nj 1+2 airfry 190 11 r6 match
+- Chauffer le coulis avec l'origan. | tm 8m 100 v1
+- Cuire les pâtes et servir avec la sauce et les boulettes. | feu 3
+! Les boulettes doivent être cuites à cœur : ouvre la plus grosse.
+~ Dinde et courgette.
+
+# Nouilles sautées au poulet et légumes | pat,pla | 25 | 2
+400g farine, 2 oeuf, 50ml eau, 350g blanc-poulet, 2 carotte, 0.5 chou-chinois, 4cs sauce-soja, 1cs huile-sesame, 1cs huile, 10g gingembre
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp spaghetti
+- Cuire les nouilles, les rincer à l'eau froide et les égoutter. | feu 2
+- Faire dorer le poulet en lanières et le gingembre haché dans l'huile de tournesol. {huile} | ck dorer 7
+- Ajouter les carottes en julienne et le chou émincé. | ck dorer 5
+- Ajouter les nouilles, la sauce soja et l'huile de sésame, mélanger. {huile-sesame} | ck dorer 2
+! La sauce soja sale suffisamment.
+~ Crevettes ou tofu.
+
+# Fettuccine à la courge rôtie et à la sauge | pat,pla,leg | 20 | 1 | reserve
+400g farine, 2 oeuf, 50ml eau, 500g courge, 2cs huile-olive, 40g beurre, 5g thym, 50g parmesan
+- Rôtir la courge en dés avec l'huile. | nj 1 airfry 190 17 r9
+- Mettre la farine dans la cuve, lancer le programme et verser les œufs battus avec l'eau. | pp fettuccine
+- Cuire les pâtes. | feu 3
+- Mélanger avec le beurre fondu au thym, la courge et le parmesan. Assaisonner.
+! Remplace le thym par quatre feuilles de sauge si tu en as.
+~ Noisettes torréfiées.

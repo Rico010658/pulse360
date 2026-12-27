@@ -1,0 +1,274 @@
+# id|nom|rayon|prix au kg/L (ou à la pièce si poids pièce)|poids d'une pièce (g)|allergènes|mois|mots-clés|drapeaux|substituts
+# rayons : fl fruits et légumes, bo boucherie, po poissonnerie, fr produits frais, ep épicerie, su surgelés
+# drapeaux : L liquide (compte pour la pression), P épice ou placard de base, H herbe, C déjà cuit, G légume
+ail|gousse d'ail|fl|0.1|5||||P|
+oignon|oignon|fl|0.3|120||||G|echalote,poireau
+oignon-rouge|oignon rouge|fl|0.4|120||||G|oignon,echalote
+echalote|échalote|fl|0.2|30||||G|oignon
+carotte|carotte|fl|0.2|110||||G|panais,courge
+pdt|pomme de terre|fl|0.25|150|||pommes de terre,pomme de terre|G|patate-douce
+patate-douce|patate douce|fl|1|300|||patate|G|pdt,courge
+courgette|courgette|fl|0.6|220||5-9||G|aubergine
+aubergine|aubergine|fl|1|280||6-9||G|courgette
+poivron-rouge|poivron rouge|fl|1.1|180||6-9|poivron rouge,poivron|G|poivron-vert
+poivron-vert|poivron vert|fl|1|180||6-9|poivron vert,poivron|G|poivron-rouge
+tomate|tomate|fl|0.45|130||6-9||G|tomates-pelees
+tomate-cerise|tomate cerise|fl|7|||5-9|tomate|G|tomate
+concombre|concombre|fl|1.2|350||5-9||G|courgette
+champignon|champignon de Paris|fl|7||||champignon|G|
+epinards|épinards frais|fl|7|||3-6,9-11|épinard|G|epinards-surg,blettes
+blettes|blettes|fl|4|||6-11|blette|G|epinards
+brocoli|brocoli|fl|2|450||6-11||G|chou-fleur
+chou-fleur|chou-fleur|fl|3|900||9-4|chou|G|brocoli
+chou-vert|chou vert|fl|2.8|1000||10-3|chou|G|chou-chinois
+chou-rouge|chou rouge|fl|2.5|900||10-3|chou|G|chou-vert
+chou-chinois|chou chinois|fl|2.8|900||9-2|chou|G|chou-vert
+choux-bruxelles|choux de Bruxelles|fl|4|||10-2|chou|G|brocoli
+poireau|poireau|fl|0.7|180||9-4||G|oignon
+courge|courge butternut|fl|2.6|||9-2|courge,butternut|G|potimarron,patate-douce
+potimarron|potimarron|fl|3|||9-1||G|courge
+celeri-rave|céleri-rave|fl|2.5||céleri|10-3|céleri|G|panais
+celeri-branche|branche de céleri|fl|0.3|50|céleri||céleri|G|celeri-rave
+panais|panais|fl|0.6|150||10-3||G|carotte,celeri-rave
+navet|navet|fl|0.35|100||10-4||G|panais
+fenouil|bulbe de fenouil|fl|1.2|280||10-4|fenouil|G|celeri-branche
+haricots-verts|haricots verts|fl|7|||6-9|haricot|G|haricots-verts-surg
+petits-pois|petits pois|su|4.5||||pois|G|haricots-verts-surg
+haricots-verts-surg|haricots verts surgelés|su|4||||haricot|G|haricots-verts
+epinards-surg|épinards surgelés|su|3||||épinard|G|epinards
+frites-surg|frites surgelées|su|2.5||||frite|G|pdt
+fruits-rouges|fruits rouges surgelés|su|9||||fruit||framboise-surg
+framboise-surg|framboises surgelées|su|11||||framboise||fruits-rouges
+mangue-surg|mangue surgelée|su|8||||mangue||peche
+ananas-surg|ananas surgelé|su|8||||ananas||mangue-surg
+asperges|asperges vertes|fl|11|||4-6|asperge|G|haricots-verts
+betterave|betterave cuite|fl|4||||betterave|G,C|
+radis|radis|fl|6|||3-9||G|
+salade|salade verte|fl|1.3|250|||salade|G|epinards
+mais|maïs en conserve|ep|6||||maïs|G|petits-pois
+endive|endive|fl|0.6|150||10-4||G|poireau
+avocat|avocat|fl|1.2|170|||||
+citron|citron|fl|0.6|120|||||citron-vert
+citron-vert|citron vert|fl|0.6|80|||citron||citron
+orange|orange|fl|0.6|200||11-4|||
+pomme|pomme|fl|0.5|160||8-4|||poire
+poire|poire|fl|0.7|170||8-2|||pomme
+banane|banane|fl|0.3|120|||||
+fraise|fraises|fl|9|||4-7|fraise||framboise-surg,fruits-rouges
+framboise|framboises|fl|16|||6-9|framboise||framboise-surg
+myrtille|myrtilles|fl|14|||6-9|myrtille||fruits-rouges
+peche|pêche|fl|0.8|150||6-9|||abricot,mangue-surg
+abricot|abricot|fl|0.35|50||6-8|||peche
+prune|prune|fl|0.25|40||7-9|||abricot
+cerise|cerises|fl|9|||5-7|cerise||fruits-rouges
+melon|melon|fl|2.8|900||6-9|||
+rhubarbe|rhubarbe|fl|5|||4-7|||pomme
+ananas|ananas|fl|2.8|1100|||||ananas-surg
+gingembre|gingembre frais|fl|9||||gingembre|P|
+persil|persil|fl|25|||||H,P|coriandre,ciboulette
+basilic|basilic|fl|35|||5-10||H,P|persil
+coriandre|coriandre fraîche|fl|35||||coriandre|H,P|persil
+ciboulette|ciboulette|fl|35|||||H,P|persil
+menthe|menthe fraîche|fl|35||||menthe|H,P|basilic
+thym|thym|fl|20|||||H,P|herbes-provence
+romarin|romarin|fl|20|||||H,P|thym
+aneth|aneth|fl|35|||||H,P|ciboulette
+laurier|feuille de laurier|ep|0.05|1|||laurier|H,P|
+blanc-poulet|blanc de poulet|bo|13||||poulet||escalope-dinde,haut-cuisse
+haut-cuisse|hauts de cuisse de poulet|bo|9||||poulet||blanc-poulet,pilon
+pilon|pilons de poulet|bo|7||||pilon,poulet||haut-cuisse
+aile-poulet|ailes de poulet|bo|6.5||||aile,poulet||pilon
+poulet-entier|poulet entier (1,4 kg)|bo|9.5|1400|||poulet||
+escalope-dinde|escalope de dinde|bo|13||||dinde||blanc-poulet
+boeuf-braiser|bœuf à braiser (paleron, joue)|bo|15||||bœuf,boeuf||joue-porc
+steak-hache|viande de bœuf hachée|bo|13||||bœuf,viande||porc-hache
+bavette|bavette de bœuf|bo|22||||bœuf,bavette||blanc-poulet
+porc-hache|chair à saucisse|bo|9||||chair,viande||steak-hache
+filet-mignon|filet mignon de porc|bo|14||||filet mignon,porc||blanc-poulet
+echine|échine de porc|bo|9||||échine,porc||filet-mignon
+joue-porc|joues de porc|bo|12||||joue,porc||echine
+cotes-porc|côtes de porc|bo|9||||côte,porc||echine
+travers|travers de porc|bo|9||||travers,porc||echine
+saucisse|saucisse de Toulouse|bo|1.4|125|||saucisse||chipolata
+chipolata|chipolata|bo|0.7|60|||||saucisse
+veau|veau à blanquette|bo|18||||veau||blanc-poulet
+agneau|épaule d'agneau|bo|19||||agneau||boeuf-braiser
+canard|magret de canard|bo|8.5|350|||magret,canard||
+lardons|lardons fumés|fr|10||||lardon||jambon
+jambon|tranche de jambon blanc|fr|1|45|||jambon||lardons
+jambon-cru|tranche de jambon cru|fr|0.8|20|||jambon||jambon
+chorizo|chorizo|fr|14||||||lardons
+merguez|merguez|bo|0.9|60|||||chipolata
+saumon|pavé de saumon|po|3.6|130|poisson||saumon||cabillaud
+saumon-fume|saumon fumé|fr|32||poisson||saumon||
+cabillaud|dos de cabillaud|po|22||poisson||cabillaud||colin
+colin|filet de colin|su|11||poisson||colin||cabillaud
+thon-boite|thon en boîte|ep|12||poisson||thon|C|sardine
+sardine|sardines en boîte|ep|10||poisson||sardine|C|thon-boite
+crevettes|crevettes décortiquées|su|18||crustacés||crevette||
+moules|moules|po|4.5||mollusques|7-1|moule||
+calamar|anneaux de calamar|su|12||mollusques||calamar||crevettes
+truite|filet de truite|po|22||poisson||truite||saumon
+oeuf|œuf|fr|0.3|50|œufs||œuf,oeuf||
+lait|lait entier|fr|1.2||lait||lait|L|lait-demi,boisson-avoine
+lait-demi|lait demi-écrémé|fr|1.1||lait||lait|L|lait
+lait-chevre|lait de chèvre entier|fr|2.4||lait||lait|L|lait
+boisson-soja|boisson au soja nature|ep|1.8||soja||soja|L|
+boisson-avoine|boisson à l'avoine|ep|1.8||gluten||avoine|L|lait
+lait-coco|lait de coco|ep|5||||coco|L|creme
+lait-poudre|lait en poudre|ep|10||lait||poudre|P|
+creme|crème liquide entière|fr|5||lait||crème|L|creme-legere,lait-coco
+creme-legere|crème liquide légère|fr|4.5||lait||crème|L|creme
+creme-epaisse|crème fraîche épaisse|fr|6||lait||crème||fromage-frais,creme
+beurre|beurre doux|fr|10||lait||beurre||huile
+yaourt|yaourt nature|fr|0.3|125|lait||yaourt||fromage-blanc
+ferments|sachet de ferments à yaourt|ep|1.2|6|lait||ferment||yaourt
+fromage-blanc|fromage blanc|fr|3.5||lait||fromage||yaourt
+fromage-frais|fromage frais à tartiner|fr|9||lait||fromage frais||ricotta
+fromage-rape|emmental râpé|fr|9||lait||emmental,fromage||comte,parmesan
+comte|comté|fr|17||lait||comté,fromage||fromage-rape
+parmesan|parmesan|fr|20||lait||parmesan||comte
+mozzarella|mozzarella|fr|9||lait||mozzarella||fromage-rape
+feta|feta|fr|12||lait||feta||chevre
+chevre|bûche de chèvre|fr|14||lait||chèvre||feta
+ricotta|ricotta|fr|7||lait||ricotta||fromage-frais
+mascarpone|mascarpone|fr|9||lait||mascarpone||creme-epaisse
+bleu|bleu d'Auvergne|fr|14||lait||bleu||chevre
+raclette|fromage à raclette|fr|13||lait||raclette,fromage||fromage-rape
+halloumi|halloumi|fr|16||lait||halloumi||feta
+tofu|tofu ferme|fr|11||soja||tofu||blanc-poulet
+gnocchi|gnocchis à poêler|fr|6||gluten||gnocchi||
+pate-feuilletee|rouleau de pâte feuilletée|fr|1.8|230|gluten,lait||pâte||pate-brisee
+pate-brisee|rouleau de pâte brisée|fr|1.6|230|gluten,lait||pâte||pate-feuilletee
+pate-pizza|pâte à pizza|fr|1.8|260|gluten||pâte||
+pate-filo|feuille de brick|fr|0.2|17|gluten||brick||
+levure-fraiche|levure fraîche de boulanger|fr|12||||levure|P|levure-seche
+levure-seche|levure sèche de boulanger|ep|40||||levure|P|levure-fraiche
+levure-chimique|levure chimique|ep|9||||levure|P|
+bicarbonate|bicarbonate alimentaire|ep|6||||bicarbonate|P|
+farine|farine de blé T55|ep|1.2||gluten||farine|P|farine-t65
+farine-00|farine de blé type 00|ep|2.2||gluten||farine||farine
+farine-t65|farine de blé T65|ep|1.6||gluten||farine||farine
+farine-complete|farine complète T110|ep|2||gluten||farine complète,farine||farine-t65
+farine-epeautre|farine d'épeautre|ep|3.5||gluten||farine||farine
+farine-sarrasin|farine de sarrasin|ep|3.5||||farine de sarrasin,sarrasin||farine
+semoule-ble|semoule de blé dur fine|ep|2.2||gluten||semoule||farine
+semoule|semoule à couscous|ep|2||gluten||semoule||quinoa,boulgour
+maizena|fécule de maïs|ep|5||||fécule,maïzena|P|farine
+sucre|sucre en poudre|ep|1.6||||sucre|P|cassonade,miel
+cassonade|cassonade|ep|3||||cassonade|P|sucre
+sucre-glace|sucre glace|ep|3.5||||sucre glace|P|sucre
+sucre-vanille|sachet de sucre vanillé|ep|0.15|8|||vanillé,vanille|P|vanille
+vanille|extrait de vanille|ep|90||||vanille|P|sucre-vanille
+miel|miel|ep|10||||miel|P|sirop-erable,sucre
+sirop-erable|sirop d'érable|ep|18||||sirop,érable||miel
+chocolat|chocolat noir pâtissier|ep|11||||chocolat||chocolat-lait
+chocolat-lait|chocolat au lait|ep|11||lait||chocolat||chocolat
+chocolat-blanc|chocolat blanc|ep|12||lait||chocolat||chocolat-lait
+pepites|pépites de chocolat|ep|11||||pépite||chocolat
+cacao|cacao en poudre non sucré|ep|16||||cacao|P|chocolat
+cafe|café soluble|ep|50||||café|P|
+confiture|confiture|ep|5||||confiture||miel
+creme-marron|crème de marrons|ep|7||||marron||confiture
+caramel|caramel au beurre salé|ep|10||lait||caramel||miel
+speculoos|spéculoos|ep|6||gluten||spéculoos||biscuits
+biscuits|biscuits secs|ep|4.5||gluten,lait||biscuit||speculoos
+amande-poudre|poudre d'amandes|ep|15||fruits à coque||amande||noisette-poudre
+amandes|amandes effilées|ep|17||fruits à coque||amande||noisettes
+noisettes|noisettes|ep|16||fruits à coque||noisette||amandes,noix
+noisette-poudre|poudre de noisettes|ep|18||fruits à coque||noisette||amande-poudre
+noix|cerneaux de noix|ep|18||fruits à coque||noix||noisettes
+noix-cajou|noix de cajou|ep|18||fruits à coque||cajou||amandes
+pignons|pignons de pin|ep|45||||pignon||noix
+cacahuete|beurre de cacahuète|ep|9||arachides||cacahuète||
+coco-rape|noix de coco râpée|ep|9||||coco||amande-poudre
+raisins|raisins secs|ep|7||||raisin||abricots-secs
+abricots-secs|abricots secs|ep|12||||abricot||pruneaux
+pruneaux|pruneaux dénoyautés|ep|10||||pruneau||abricots-secs
+dattes|dattes dénoyautées|ep|11||||datte||pruneaux
+sesame|graines de sésame|ep|10||sésame||sésame|P|
+graines|graines de tournesol et courge|ep|10||||graine||noix
+flocons-avoine|flocons d'avoine|ep|2.5||gluten||avoine||
+chapelure|chapelure|ep|4||gluten||chapelure|P|pain-rassis
+riz|riz long|ep|2.5||||riz||riz-rond
+riz-arborio|riz arborio|ep|4||||riz||riz-rond
+riz-rond|riz rond|ep|2.8||||riz||riz-arborio
+pates|pâtes sèches|ep|2||gluten||pâtes,pâte||
+lasagnes|feuilles de lasagne|ep|4||gluten,œufs||lasagne||
+quinoa|quinoa|ep|7||||quinoa||boulgour,semoule
+boulgour|boulgour|ep|3||gluten||boulgour||quinoa
+polenta|polenta précuite|ep|3||||polenta||semoule
+lentilles-vertes|lentilles vertes|ep|4||||lentille||pois-casses
+lentilles-corail|lentilles corail|ep|4||||lentille||pois-casses
+pois-casses|pois cassés|ep|3||||pois||lentilles-corail
+pois-chiches|pois chiches en conserve (égouttés)|ep|4||||pois chiche||haricots-blancs
+pois-chiches-secs|pois chiches secs|ep|4||||pois chiche||pois-chiches
+haricots-rouges|haricots rouges en conserve (égouttés)|ep|4||||haricot||haricots-blancs
+haricots-blancs|haricots blancs en conserve (égouttés)|ep|4||||haricot||pois-chiches
+tomates-pelees|tomates concassées en boîte|ep|2.5||||tomate|L|coulis,tomate
+coulis|coulis de tomate|ep|2.5||||coulis,tomate|L|tomates-pelees
+concentre|concentré de tomate|ep|6||||concentré|P|coulis
+tomates-sechees|tomates séchées à l'huile|ep|18||||tomate||tomate-cerise
+olives-noires|olives noires dénoyautées|ep|10||||olive||olives-vertes
+olives-vertes|olives vertes dénoyautées|ep|10||||olive||olives-noires
+capres|câpres|ep|18||||câpre||cornichon
+cornichon|cornichons|ep|9||sulfites||cornichon||capres
+moutarde|moutarde de Dijon|ep|5||moutarde||moutarde|P|
+vinaigre|vinaigre de cidre|ep|3||sulfites||vinaigre|P|citron
+balsamique|vinaigre balsamique|ep|8||sulfites||balsamique|P|vinaigre
+sauce-soja|sauce soja|ep|9||soja,gluten||soja|P|
+ketchup|ketchup|ep|4||||ketchup|P|concentre
+harissa|harissa|ep|10||||harissa|P|piment
+curry-pate|pâte de curry|ep|18||||curry|P|curry
+huile|huile de tournesol|ep|2.5||||huile|P|huile-olive
+huile-olive|huile d'olive|ep|9||||huile|P|huile
+huile-sesame|huile de sésame|ep|20||sésame||sésame|P|huile
+eau|eau|ep|0||||eau|L,P|
+bouillon-volaille|bouillon de volaille|ep|0.6||céleri||bouillon|L|bouillon-legumes
+bouillon-legumes|bouillon de légumes|ep|0.6||céleri||bouillon|L|bouillon-volaille
+bouillon-boeuf|bouillon de bœuf|ep|0.6||céleri||bouillon|L|bouillon-volaille
+fumet|fumet de poisson|ep|2||poisson,céleri||fumet|L|bouillon-legumes
+vin-rouge|vin rouge|ep|5||sulfites||vin|L|bouillon-boeuf
+vin-blanc|vin blanc sec|ep|5||sulfites||vin|L|bouillon-volaille
+cidre|cidre brut|ep|3||sulfites||cidre|L|bouillon-volaille
+biere|bière blonde|ep|3||gluten||bière|L|bouillon-boeuf
+jus-orange|jus d'orange|fr|3||||jus|L|orange
+curry|curry en poudre|ep|40||moutarde,céleri||curry,épice|P|curcuma
+curcuma|curcuma|ep|40||||curcuma,épice|P|curry
+cumin|cumin en poudre|ep|40||||cumin,épice|P|
+paprika|paprika doux|ep|40||||paprika,épice|P|paprika-fume
+paprika-fume|paprika fumé|ep|50||||paprika,épice|P|paprika
+ras-hanout|ras el-hanout|ep|45||||hanout,épice|P|cumin
+piment|piment d'Espelette|ep|150||||piment,épice|P|paprika
+cannelle|cannelle en poudre|ep|40||||cannelle,épice|P|
+muscade|muscade|ep|60||||muscade,épice|P|
+quatre-epices|quatre-épices|ep|45||||quatre-épices,épice|P|cannelle
+pain-epices|épices à pain d'épices|ep|45||||épice|P|cannelle
+herbes-provence|herbes de Provence|ep|30||||herbe,provence|H,P|thym
+origan|origan séché|ep|40||||origan|H,P|herbes-provence
+safran|safran en poudre|ep|1500||||safran,épice|P|curcuma
+gelatine|feuille de gélatine|ep|0.15|2|||gélatine|P|agar
+agar|agar-agar|ep|120||||agar|P|
+fleur-oranger|eau de fleur d'oranger|ep|12||||oranger|P|vanille
+rhum|rhum ambré|ep|20||||rhum||vanille
+sel|sel|ep|1|||||P|
+poivre|poivre|ep|40|||||P|
+pain|pain de campagne|ep|4||gluten||pain||pain-rassis
+pain-mie|tranche de pain de mie|ep|0.12|30|gluten||pain||pain
+pain-burger|pain à burger|ep|0.5|75|gluten,sésame||pain,buns||pain
+tortilla|tortilla de blé|ep|0.35|60|gluten||tortilla||
+poulet-cuit|reste de poulet cuit|bo|14||||poulet|C|viande-cuite,jambon
+viande-cuite|reste de viande cuite|bo|16||||viande|C|poulet-cuit
+poisson-cuit|reste de poisson cuit|po|20||poisson||poisson|C|thon-boite
+riz-cuit|riz déjà cuit|ep|1.2||||riz|C|
+pates-cuites|pâtes déjà cuites|ep|1.2||gluten||pâtes,pâte|C|
+pdt-cuites|pommes de terre cuites|fl|2||||pommes de terre,pomme de terre|C,G|
+puree-reste|reste de purée|fl|3||lait||purée|C|pdt-cuites
+legumes-cuits|légumes cuits|fl|3||||légume|C,G|
+semoule-cuite|semoule déjà cuite|ep|1.5||gluten||semoule|C|riz-cuit
+lentilles-cuites|lentilles déjà cuites|ep|2||||lentille|C|pois-chiches
+pain-rassis|pain rassis|ep|3||gluten||pain||pain,chapelure
+banane-mure|banane très mûre|fl|0.3|120|||banane||banane
+pomme-mure|pomme abîmée ou flétrie|fl|0.4|150|||pomme||pomme
+fruits-murs|fruits trop mûrs|fl|3||||fruit||
+presure|gouttes de présure|ep|0.05|0.05|||présure|P|

@@ -1,0 +1,10 @@
+import { z } from 'zod';
+import { corps, route } from '@/server/api';
+import { exiger } from '@/server/auth';
+import { ecrireConfig, lireConfig } from '@/server/db';
+import { CONFIG_DEFAUT } from '@/server/hebdo';
+import { iaConfiguree } from '@/server/ia';
+const id = z.string().regex(/^[a-z0-9-]{2,40}$/);
+const Z = { maj: z.object({ nombre: z.number().int().min(1).max(8), publierAuto: z.boolean(), ia: z.boolean() }), appareils: z.array(z.object({ id, nom: z.string().min(2).max(80), court: z.string().min(2).max(30), description: z.string().max(200) })).max(30), categories: z.array(z.object({ id, nom: z.string().min(2).max(40), emoji: z.string().max(8) })).max(40) };
+export const GET = route(async () => { await exiger('admin'); return { maj: { ...CONFIG_DEFAUT, ...(await lireConfig('maj', {})) }, appareils: await lireConfig('appareils', []), categories: await lireConfig('categories', []), ia: iaConfiguree(), cron: (process.env.CRON_SECRET ?? '').length >= 16 }; });
+export const PUT = route(async (req) => { await exiger('admin'); const b = await corps(req, z.object({ cle: z.enum(['maj', 'appareils', 'categories']), valeur: z.unknown() })); await ecrireConfig(b.cle, Z[b.cle].parse(b.valeur)); });

@@ -1,0 +1,462 @@
+# Poulet rôti entier à l'Air Fryer | via,pla | 10 | 1
+1 poulet-entier, 2cs huile-olive, 1cc paprika, 1cc herbes-provence, 1 citron
+- Sécher le poulet, le frotter avec l'huile, le paprika, les herbes de Provence et du sel. Glisser le citron coupé à l'intérieur.
+- Le poser côté blanc vers le bas dans le tiroir et cuire, puis retourner. | nj 1 roast 180 60 r30
+- Vérifier la cuisson : le jus à la jointure de la cuisse doit être clair. Laisser reposer. | t 10m
+! Un poulet de 1,4 kg tient dans un tiroir. Au-delà, il touche la résistance.
+~ Remplace le paprika par du cumin et du curcuma.
+
+# Hauts de cuisse croustillants au paprika | via,enf | 10 | 1
+1000g haut-cuisse, 1cs huile-olive, 2cc paprika-fume, 1cc origan, 1 ail
+- Enrober le poulet d'huile, de paprika fumé, d'origan, d'ail haché et de sel.
+- Répartir côté peau dans les deux tiroirs sans superposer et cuire. | nj 1+2 airfry 190 25 r13 match
+! Une peau bien sèche au départ devient vraiment croustillante.
+~ Miel et moutarde pour les cinq dernières minutes.
+
+# Pilons de poulet miel et soja | via,enf | 10 | 1
+1000g pilon, 3cs miel, 3cs sauce-soja, 1 ail, 1cs huile
+- Mélanger les pilons avec le miel, la sauce soja, l'ail haché et l'huile. Laisser mariner au réfrigérateur. | t 30m
+- Répartir dans les deux tiroirs et cuire, en retournant à mi-cuisson. | nj 1+2 airfry 180 25 r12 match
+! Si le miel colore trop vite, baisse à 170 °C et prolonge un peu.
+~ Sirop d'érable et moutarde.
+
+# Ailes de poulet façon barbecue | ape,via | 10 | 1
+1000g aile-poulet, 4cs ketchup, 2cs miel, 1cs sauce-soja, 1cc paprika-fume, 1cs huile
+- Enrober les ailes d'huile et de paprika fumé, saler. Cuire dans les deux tiroirs. | nj 1+2 airfry 190 20 r10 match
+- Mélanger le ketchup, le miel et la sauce soja, en enrober les ailes et laquer. | nj 1+2 airfry 200 5 match
+! Applique la sauce seulement à la fin pour qu'elle ne brûle pas.
+~ Harissa dans la sauce des adultes.
+
+# Escalopes de poulet panées | via,enf | 15 | 1
+600g blanc-poulet, 2 oeuf, 50g farine, 120g chapelure, 30g parmesan, 2cs huile
+- Ouvrir le poulet en escalopes fines. Préparer trois assiettes : farine, œufs battus, chapelure et parmesan mélangés.
+- Passer les escalopes dans chaque assiette et les badigeonner d'huile.
+- Cuire en une seule couche dans les deux tiroirs. | nj 1+2 airfry 190 14 r7 match
+! Appuie bien la chapelure à la main pour qu'elle tienne.
+~ Corn-flakes écrasés à la place de la chapelure.
+
+# Nuggets de poulet maison | via,enf | 20 | 1
+500g blanc-poulet, 100g fromage-frais, 1 oeuf, 100g chapelure, 40g farine, 2cs huile
+- Mixer le poulet et le fromage frais avec du sel. | tm 15s v6
+- Former des nuggets, les passer dans la farine, l'œuf battu puis la chapelure. Arroser d'huile.
+- Cuire en une seule couche. | nj 1+2 airfry 190 12 r6 match
+! Se congèlent crus et panés : cuis-les alors directement 16 minutes.
+~ Ajoute une carotte finement râpée dans la farce.
+
+# Brochettes de poulet au citron | via | 15 | 1
+600g blanc-poulet, 1 citron, 2cs huile-olive, 1cc origan, 1 ail, 1 poivron-rouge
+- Mélanger le poulet en cubes avec le jus de citron, l'huile, l'origan et l'ail. Réserver au réfrigérateur. | t 20m
+- Monter les brochettes en alternant avec le poivron. Assaisonner.
+- Cuire dans les deux tiroirs. | nj 1+2 airfry 190 13 r7 match
+@ Piques en bois trempées 20 minutes dans l'eau
+! Coupe des piques à la longueur du tiroir avant de les garnir.
+~ Yaourt et curry dans la marinade.
+
+# Cordons bleus maison | via,enf | 20 | 2
+520g escalope-dinde, 4 jambon, 100g fromage-rape, 2 oeuf, 50g farine, 120g chapelure, 2cs huile
+- Aplatir les escalopes de dinde, garnir chacune de jambon et d'emmental, puis replier et fixer avec un pique.
+- Passer dans la farine, les œufs battus et la chapelure. Badigeonner d'huile.
+- Cuire en une seule couche. | nj 1+2 airfry 180 18 r9 match
+! Coupe-en un pour vérifier : la dinde doit être blanche jusqu'au cœur.
+~ Comté et champignons dans la farce.
+
+# Magret de canard à l'Air Fryer | via | 5 | 2
+2 canard, 2cs miel, 1cs balsamique
+- Quadriller la peau des magrets sans entamer la chair, saler et poivrer.
+- Cuire côté peau vers le haut, sans matière grasse. | nj 1 airfry 200 13
+- Mélanger le miel et le vinaigre balsamique, en napper les magrets et laisser reposer sous une feuille d'aluminium. | t 5m
+! Vide la graisse du tiroir avec précaution : elle est brûlante.
+~ Sers avec des quartiers d'orange.
+
+# Filet mignon en croûte de moutarde | via | 10 | 1
+700g filet-mignon, 2cs moutarde, 40g chapelure, 1cc herbes-provence, 1cs huile-olive
+- Assaisonner le filet mignon et l'enduire de moutarde. Mélanger la chapelure, les herbes et l'huile, puis les presser dessus.
+- Cuire dans un tiroir. | nj 1 roast 180 25 r13
+- Laisser reposer avant de trancher. | t 5m
+! Coupe le filet en deux s'il dépasse la longueur du tiroir.
+~ Noisettes concassées dans la croûte.
+
+# Côtes de porc marinées | via | 5 | 1
+800g cotes-porc, 2cs huile-olive, 1cs moutarde, 1cs miel, 4pi thym
+- Mélanger l'huile, la moutarde, le miel et le thym. En enduire les côtes, assaisonner.
+- Cuire en une couche dans les deux tiroirs. | nj 1+2 airfry 200 14 r7 match
+! Sors la viande du réfrigérateur juste avant de cuire.
+~ Paprika fumé et cassonade.
+
+# Travers de porc laqués | via | 10 | 2
+1200g travers, 4cs ketchup, 3cs miel, 2cs sauce-soja, 2cs vinaigre, 1cc paprika-fume, 2 ail
+- Mélanger le ketchup, le miel, la sauce soja, le vinaigre, le paprika et l'ail haché. Enrober les travers et réserver au réfrigérateur. | t 2h
+- Égoutter et cuire doucement dans les deux tiroirs. | nj 1+2 roast 160 40 r20 match
+- Badigeonner de marinade et laquer. | nj 1+2 airfry 190 8 match
+! La marinade ayant touché la viande crue doit cuire : ne la sers pas en sauce froide.
+~ Jus d'ananas à la place du vinaigre.
+
+# Burgers maison et frites | via,pla,enf | 15 | 1
+4 pain-burger, 480g steak-hache, 80g comte, 1 tomate, 4cs ketchup, 600g frites-surg
+- Façonner quatre steaks de bœuf épais d'un centimètre, assaisonner.
+- Mettre les frites dans le tiroir 1 et les steaks dans le tiroir 2, avec une fin synchronisée. | nj 1 airfry 200 22 r11 sync & nj 2 airfry 190 12 r6 sync
+- Garnir les pains de ketchup, de steak, de comté et de tomate.
+! Pour les enfants, cuis la viande hachée à cœur : 70 °C, sans partie rosée.
+~ Galettes de lentilles à la place des steaks.
+
+# Merguez et chipolatas | via | 2 | 1
+4 merguez, 4 chipolata, 2 poivron-rouge, 1 oignon-rouge, 1cs huile-olive
+- Émincer les poivrons et l'oignon rouge, mélanger avec l'huile et du sel. Les mettre dans le tiroir 1. {oignon-rouge}
+- Mettre les merguez et les chipolatas dans le tiroir 2, puis lancer les deux avec la même fin. | nj 1 airfry 190 15 r8 sync & nj 2 airfry 180 12 r6 sync
+! Ne pique pas les saucisses, elles restent juteuses.
+~ Sers en sandwich avec de la harissa.
+
+# Boulettes de dinde aux courgettes | via,enf | 15 | 1
+500g escalope-dinde, 1 courgette, 1 oeuf, 50g chapelure, 40g parmesan, 1 ail, 1cs huile-olive
+- Râper la courgette avec l'ail. | tm 5s v5
+- Ajouter la dinde en morceaux, l'œuf, la chapelure, le parmesan et l'assaisonnement. Mixer. | tm 15s v6
+- Former des boulettes, les huiler et cuire. | nj 1+2 airfry 190 13 r7 match
+! Presse la courgette râpée si elle rend beaucoup d'eau.
+~ Carotte à la place de la courgette.
+
+# Kefta de bœuf à la menthe | via | 15 | 1
+600g steak-hache, 1 oignon, 10g menthe, 10g coriandre, 1cc cumin, 1cc paprika, 1cs huile-olive
+- Hacher l'oignon, la menthe et la coriandre. | tm 5s v6
+- Ajouter le bœuf, le cumin, le paprika et l'assaisonnement, mélanger sans trop mixer. | tm 20s v3 inv
+- Former des bâtonnets, les huiler et cuire. | nj 1+2 airfry 190 11 r6 match
+! Mélange juste assez : une viande trop travaillée durcit.
+~ Agneau haché ou moitié-moitié.
+
+# Bavette grillée et échalotes | via | 5 | 1
+700g bavette, 4 echalote, 1cs huile, 20g beurre
+- Mélanger les échalotes émincées avec la moitié de l'huile et les cuire dans un petit plat. | nj 2 airfry 170 12 r6
+- Huiler le bœuf, le saler et le saisir dans le tiroir déjà chaud. | nj 1 airfry 200 8 r4
+- Laisser reposer, puis servir avec les échalotes et le beurre. | t 5m
+! Préchauffe le tiroir 3 minutes pour mieux saisir la viande.
+~ Onglet ou hampe selon le boucher.
+
+# Pavés de saumon croustillants | poi | 5 | 1
+4 saumon, 1cs huile-olive, 1cs moutarde, 1cs miel, 0.5 citron
+- Mélanger l'huile, la moutarde et le miel, en badigeonner les pavés de saumon. Assaisonner.
+- Cuire peau dessous. | nj 1 airfry 190 11
+- Arroser de jus de citron.
+! Ajuste à l'épaisseur : 9 minutes pour un pavé fin, 13 pour un très épais.
+~ Graines de sésame et sauce soja.
+
+# Cabillaud en croûte d'herbes | poi | 10 | 1
+600g cabillaud, 50g chapelure, 10g persil, 1 ail, 2cs huile-olive, 0.5 citron
+- Mixer la chapelure, le persil et l'ail. | tm 5s v7
+- Assaisonner le cabillaud, répartir la chapelure aux herbes et arroser d'huile.
+- Cuire sans retourner. | nj 1 airfry 180 12
+- Servir avec le jus de citron.
+! Éponge bien le poisson avant de le garnir.
+~ Pesto rouge sous la croûte.
+
+# Fish and chips léger | poi,pla,enf | 20 | 2
+600g cabillaud, 800g pdt, 2 oeuf, 50g farine, 120g chapelure, 3cs huile, 1 citron
+- Tailler les pommes de terre en frites, les rincer, les sécher et les mélanger avec la moitié de l'huile.
+- Paner le cabillaud en bâtonnets : farine, œufs battus, chapelure. Arroser du reste d'huile.
+- Mettre les frites dans le tiroir 1 et le poisson dans le tiroir 2, fin synchronisée. | nj 1 airfry 200 25 r12 sync & nj 2 airfry 190 12 r6 sync
+- Saler et servir avec le citron.
+! Le lancement différé du poisson est géré par SYNC.
+~ Colin surgelé : panner dès qu'il est décongelé au réfrigérateur.
+
+# Bâtonnets de colin panés | poi,enf | 15 | 1
+600g colin, 1 oeuf, 40g farine, 100g chapelure, 1cc paprika, 2cs huile
+- Décongeler le colin au réfrigérateur, bien l'éponger et le couper en bâtonnets.
+- Passer dans la farine, l'œuf battu puis la chapelure mélangée au paprika. Arroser d'huile.
+- Cuire en une couche. | nj 1+2 airfry 190 11 r6 match
+! Retourne avec une spatule large, le poisson est fragile.
+~ Sauce au fromage blanc et citron.
+
+# Crevettes à l'ail et au persil | poi,ape | 5 | 1
+500g crevettes, 3 ail, 2cs huile-olive, 10g persil, 1pi piment
+- Décongeler les crevettes au réfrigérateur et les éponger. Les mélanger avec l'huile, l'ail haché et le piment.
+- Cuire en secouant à mi-cuisson, jusqu'à ce qu'elles soient roses. | nj 1 airfry 200 7 r4
+- Parsemer de persil.
+! Elles durcissent très vite : ne prolonge pas la cuisson.
+~ Citron vert et coriandre.
+
+# Calamars croustillants | poi,ape | 10 | 1
+500g calamar, 60g farine, 1cc paprika, 2cs huile, 1 citron
+- Décongeler les calamars au réfrigérateur et bien les sécher. Les enrober de farine et de paprika, puis d'huile.
+- Cuire en une couche dans les deux tiroirs. | nj 1+2 airfry 200 9 r5 match
+- Saler et servir avec le citron.
+! L'humidité est l'ennemie du croustillant : sèche-les au torchon.
+~ Semoule fine à la place de la farine.
+
+# Truite aux amandes | poi | 5 | 1
+600g truite, 40g amandes, 30g beurre, 1 citron
+- Assaisonner les filets de truite, les badigeonner de beurre fondu et parsemer d'amandes.
+- Cuire peau dessous. | nj 1+2 airfry 180 9 match
+- Arroser de jus de citron et servir.
+! Couvre d'aluminium si les amandes brunissent trop vite.
+~ Noisettes concassées.
+
+# Papillotes de saumon aux légumes | poi,pla | 15 | 1
+4 saumon, 2 carotte, 1 courgette, 1 citron, 2cs huile-olive, 5g aneth
+- Tailler les carottes et la courgette en fine julienne, les répartir sur quatre feuilles de papier cuisson.
+- Déposer le saumon, l'aneth, l'huile et une rondelle de citron. Assaisonner et fermer hermétiquement.
+- Cuire deux papillotes par tiroir. | nj 1+2 bake 180 16 match
+@ Papier cuisson
+! Leste les papillotes : l'air pulsé peut soulever un papier vide.
+~ Cabillaud et tomates cerises.
+
+# Frites maison | leg,fec,enf | 15 | 1
+1000g pdt, 2cs huile
+- Tailler les pommes de terre en bâtonnets réguliers. Les faire tremper dans l'eau froide pour retirer l'amidon. | t 20m
+- Les sécher parfaitement, les mélanger avec l'huile et les répartir dans les deux tiroirs. | nj 1+2 airfry 200 26 r13 match
+- Saler à la sortie.
+! Secoue les tiroirs deux fois pour une couleur uniforme.
+~ Paprika fumé ou herbes de Provence.
+
+# Frites de patate douce | leg,enf | 10 | 1
+3 patate-douce, 1cs maizena, 2cs huile, 1cc paprika
+- Tailler les patates douces en frites fines. Les enrober de fécule, puis d'huile et de paprika.
+- Cuire en couche fine dans les deux tiroirs. | nj 1+2 airfry 190 18 r9 match
+- Saler et servir aussitôt.
+! La fécule est l'astuce pour les rendre croustillantes.
+~ Curry doux à la place du paprika.
+
+# Potatoes aux herbes | leg,fec | 5 | 1
+1000g pdt, 2cs huile-olive, 1cc paprika, 1cc herbes-provence, 1 ail
+- Couper les pommes de terre en quartiers avec la peau. Les mélanger avec l'huile, le paprika, les herbes et l'ail haché.
+- Cuire dans les deux tiroirs. | nj 1+2 airfry 190 25 r12 match
+- Saler et servir.
+! Des quartiers de même taille cuisent de façon homogène.
+~ Romarin et fleur de sel.
+
+# Pommes de terre au four, crème ciboulette | leg,fec | 5 | 1
+4 pdt, 150g fromage-blanc, 10g ciboulette, 1cs huile-olive
+- Laver les pommes de terre, les piquer, les huiler et les saler.
+- Les cuire entières. | nj 1 bake 200 40 r20
+- Fendre, garnir de fromage blanc et de ciboulette. Assaisonner.
+! Une lame doit s'enfoncer sans résistance.
+~ Garniture de thon et maïs.
+
+# Brocoli rôti à l'ail | leg | 5 | 1
+2 brocoli, 2cs huile-olive, 2 ail, 20g parmesan
+- Détailler le brocoli en petits bouquets, mélanger avec l'huile et l'ail. Assaisonner.
+- Cuire en secouant à mi-cuisson. | nj 1+2 airfry 180 11 r6 match
+- Parsemer de parmesan.
+! Ajoute une cuillère d'eau dans le tiroir si les pointes brunissent trop.
+~ Amandes effilées pour le croquant.
+
+# Chou-fleur rôti au curry | leg | 5 | 1
+1 chou-fleur, 2cs huile-olive, 1cs curry, 1 yaourt, 0.5 citron
+- Détailler le chou-fleur en bouquets, enrober d'huile et de curry. Saler.
+- Cuire dans les deux tiroirs. | nj 1+2 airfry 190 16 r8 match
+- Servir avec le yaourt mélangé au jus de citron.
+! Coupe de petits bouquets pour qu'ils dorent sans rester fermes.
+~ Paprika fumé et cumin.
+
+# Carottes rôties au miel | leg,enf | 5 | 1
+700g carotte, 1cs huile-olive, 1cs miel, 1cc cumin
+- Couper les carottes en bâtonnets, les enrober d'huile et de cumin. Saler.
+- Cuire. | nj 1 airfry 180 18 r9
+- Ajouter le miel, mélanger et caraméliser. | nj 1 airfry 190 3
+! Ajouter le miel à la fin évite qu'il ne brûle.
+~ Panais et carottes à parts égales.
+
+# Courgettes panées au parmesan | leg,ape | 10 | 1
+2 courgette, 1 oeuf, 60g chapelure, 40g parmesan, 1cc origan, 1cs huile-olive
+- Couper les courgettes en bâtonnets, les passer dans l'œuf battu puis dans le mélange de chapelure, parmesan et origan.
+- Arroser d'huile et cuire en une couche. | nj 1+2 airfry 200 12 r6 match
+! Sers aussitôt : elles ramollissent en refroidissant.
+~ Sauce au yaourt et à la menthe.
+
+# Aubergines grillées à la feta | leg,ent | 10 | 1
+2 aubergine, 3cs huile-olive, 100g feta, 1 ail, 5g menthe
+- Couper les aubergines en tranches d'un centimètre, les badigeonner d'huile et d'ail. Saler.
+- Cuire dans les deux tiroirs. | nj 1+2 airfry 190 16 r8 match
+- Parsemer de feta et de menthe.
+! L'aubergine doit être parfaitement fondante, jamais spongieuse.
+~ Filet de miel et graines de sésame.
+
+# Champignons farcis au fromage frais | ent,ape,leg | 15 | 1
+500g champignon, 150g fromage-frais, 1 ail, 10g ciboulette, 30g chapelure, 1cs huile-olive
+- Retirer les pieds des champignons. Mélanger le fromage frais, l'ail haché et la ciboulette. Assaisonner.
+- Farcir les chapeaux, parsemer de chapelure et arroser d'huile.
+- Cuire. | nj 1 airfry 180 11
+! Choisis de gros champignons de taille proche.
+~ Dés de jambon dans la farce.
+
+# Tomates farcies | pla,via | 20 | 1
+8 tomate, 500g porc-hache, 1 oignon, 1 ail, 10g persil, 40g chapelure, 1 oeuf, 1cs huile-olive
+- Évider les tomates, les saler et les retourner pour les égoutter.
+- Hacher l'oignon, l'ail et le persil. | tm 5s v5
+- Ajouter la chair à saucisse, la chapelure et l'œuf, mélanger. | tm 20s v3 inv
+- Farcir, arroser d'huile et cuire dans les deux tiroirs. | nj 1+2 bake 180 28 match
+! La farce doit être cuite à cœur, sans jus rosé.
+~ Riz cuit à la place de la moitié de la viande.
+
+# Haricots verts croustillants | leg | 5 | 1
+500g haricots-verts, 1cs huile-olive, 1 ail, 20g amandes
+- Équeuter les haricots verts, les mélanger avec l'huile et l'ail. Assaisonner.
+- Cuire en secouant. | nj 1 airfry 190 13 r7
+- Ajouter les amandes pour les deux dernières minutes. | nj 1 airfry 180 2
+! Bien les sécher après lavage.
+~ Graines de sésame et sauce soja.
+
+# Choux de Bruxelles aux lardons | leg | 10 | 1
+600g choux-bruxelles, 120g lardons, 1cs huile-olive, 1cs balsamique
+- Couper les choux en deux, les mélanger avec les lardons et l'huile. Poivrer.
+- Cuire. | nj 1+2 airfry 185 16 r8 match
+- Arroser de vinaigre balsamique.
+! Pose la face coupée contre la plaque pour bien caraméliser.
+~ Noix et cranberries.
+
+# Quartiers de potimarron rôtis | leg | 10 | 1
+800g potimarron, 2cs huile-olive, 1cc cumin, 20g graines
+- Couper le potimarron en tranches sans l'éplucher. Enrober d'huile et de cumin, saler.
+- Cuire dans les deux tiroirs. | nj 1+2 airfry 190 18 r9 match
+- Parsemer de graines.
+! La peau du potimarron se mange après cuisson.
+~ Feta émiettée et miel.
+
+# Betteraves et chèvre rôtis | ent,leg | 5 | 1
+400g betterave, 120g chevre, 40g noix, 1cs huile-olive, 1cs balsamique, 1 salade
+- Couper la betterave en quartiers, l'enrober d'huile et la cuire. | nj 1 airfry 180 10 r5
+- Ajouter le chèvre en rondelles et les noix. | nj 1 airfry 180 4
+- Servir sur la salade avec le vinaigre balsamique. Assaisonner.
+! Surveille les noix, elles brûlent vite.
+~ Feta et graines de courge.
+
+# Tofu croustillant au soja | pla,leg | 10 | 1
+400g tofu, 2cs sauce-soja, 2cs maizena, 1cs huile-sesame, 1cs miel
+- Presser le tofu dans un torchon, le couper en cubes et le mélanger avec la sauce soja. | t 10m
+- Enrober de fécule, puis d'huile de sésame. {huile-sesame}
+- Cuire. | nj 1 airfry 200 15 r8
+- Napper de miel et servir.
+! Un tofu bien pressé devient croustillant.
+~ Beurre de cacahuète et citron vert en sauce.
+
+# Halloumi grillé et légumes d'été | pla,leg | 10 | 1
+225g halloumi, 1 courgette, 1 poivron-rouge, 200g tomate-cerise, 2cs huile-olive, 1cc origan
+- Couper la courgette et le poivron en morceaux, mélanger avec les tomates cerises, l'huile et l'origan. Mettre dans le tiroir 1.
+- Disposer le halloumi en tranches dans le tiroir 2 et synchroniser. | nj 1 airfry 190 16 r8 sync & nj 2 airfry 200 9 r5 sync
+! Le halloumi est déjà salé : ne resale pas.
+~ Sers dans un pain avec du houmous.
+
+# Falafels à l'Air Fryer | ape,pla,leg | 20 | 2
+400g pois-chiches, 1 oignon, 2 ail, 15g persil, 10g coriandre, 1cc cumin, 40g farine, 2cs huile-olive
+- Hacher l'oignon, l'ail, le persil et la coriandre. | tm 5s v6
+- Ajouter les pois chiches bien séchés, le cumin, la farine et l'assaisonnement. Mixer par à-coups. | tm 10s v5
+- Former des boulettes, réfrigérer 20 minutes, puis les huiler et les cuire. | nj 1+2 airfry 190 15 r8 match
+! La pâte doit rester granuleuse, pas en purée.
+~ Haricots blancs et menthe.
+
+# Samoussas au bœuf | ape,ent | 25 | 2
+8 pate-filo, 300g steak-hache, 1 oignon, 100g petits-pois, 1cs curry, 2cs huile
+- Cuire le bœuf, l'oignon émincé et les petits pois avec le curry dans la moitié de l'huile. Saler. | ck dorer 9
+- Couper les feuilles de brick en deux, garnir et plier en triangles. Badigeonner du reste d'huile.
+- Dorer. | nj 1+2 airfry 190 8 r4 match
+! Laisse tiédir la farce avant de plier, sinon la brick se déchire.
+~ Légumes et feta pour une version végétarienne.
+
+# Bricks au thon et à l'œuf | ent,ape | 15 | 1
+4 pate-filo, 200g thon-boite, 4 oeuf, 10g persil, 1cs capres, 1cs huile-olive
+- Mélanger le thon égoutté, le persil haché et les câpres.
+- Garnir chaque feuille de brick, creuser un puits, casser un œuf et replier. Huiler.
+- Cuire jusqu'à ce que l'œuf soit pris. | nj 1+2 airfry 190 9 match
+! Pour les jeunes enfants, bats l'œuf avec le thon et prolonge de 2 minutes.
+~ Fromage frais à la place de l'œuf.
+
+# Feuilletés à la saucisse | ape,enf | 10 | 1
+1 pate-feuilletee, 8 chipolata, 1 oeuf, 1cs moutarde, 1cs sesame
+- Étaler la pâte, la tartiner de moutarde et enrouler les chipolatas. Couper en tronçons de 3 cm.
+- Dorer à l'œuf battu, parsemer de sésame.
+- Cuire en les espaçant. | nj 1+2 bake 180 16 match
+! Garde la pâte bien froide jusqu'à la cuisson.
+~ Merguez pour les adultes.
+
+# Mini-pizzas des enfants | ape,enf,pla | 15 | 1
+1 pate-pizza, 150g coulis, 125g mozzarella, 2 jambon, 1cc origan, 1cs huile-olive
+- Découper la pâte en huit disques. Les garnir de coulis, de jambon en lanières et de mozzarella.
+- Parsemer d'origan et arroser d'huile.
+- Cuire quatre mini-pizzas par tiroir. | nj 1+2 bake 190 10 match
+! Égoutte la mozzarella 15 minutes pour éviter une pâte détrempée.
+~ Chaque enfant compose sa garniture.
+
+# Croque-monsieur | pla,enf | 5 | 1
+8 pain-mie, 4 jambon, 120g comte, 30g beurre
+- Garnir la moitié des tranches de pain de jambon et de comté, refermer.
+- Beurrer l'extérieur et cuire. | nj 1+2 airfry 180 9 r5 match
+! Bloque le pain avec un pique si l'air le soulève.
+~ Un œuf au plat pour la version madame.
+
+# Pois chiches grillés | ape | 5 | 1
+400g pois-chiches, 1cs huile-olive, 1cc paprika-fume, 1cc cumin
+- Rincer les pois chiches et les sécher très soigneusement.
+- Les cuire d'abord nature. | nj 1 airfry 190 10 r5
+- Ajouter l'huile, le paprika fumé, le cumin et du sel, puis finir. | nj 1 airfry 190 7 r4
+! Laisse refroidir hors du tiroir : ils croustillent en refroidissant. À réserver aux plus de 4 ans.
+~ Curry et citron vert.
+
+# Noix de cajou aux épices | ape | 2 | 1
+250g noix-cajou, 1cs sirop-erable, 1cc paprika-fume, 1cc huile
+- Mélanger les noix de cajou avec le sirop, le paprika, l'huile et une pincée de sel.
+- Cuire en secouant souvent. | nj 1 roast 150 10 r5
+! Interdites aux enfants de moins de 5 ans en raison du risque d'étouffement.
+~ Amandes entières et romarin.
+
+# Camembert rôti au miel et aux noix | ape,ent | 5 | 1 | reserve
+250g chevre, 1cs miel, 30g noix, 4pi thym, 150g pain
+- Poser la bûche de chèvre sur du papier cuisson dans un petit plat. Ajouter le miel, les noix et le thym.
+- Cuire le fromage dans un tiroir et le pain tranché dans l'autre. | nj 1 bake 180 10 sync & nj 2 airfry 180 5 sync
+- Tremper le pain grillé dans le fromage fondant. Poivrer.
+! Évite les fromages au lait cru pour les jeunes enfants et les femmes enceintes.
+~ Confiture de figues à la place du miel.
+
+# Chips de pommes | des,enf | 10 | 1
+3 pomme, 1cc cannelle
+- Couper les pommes en tranches très fines, à la mandoline.
+- Les saupoudrer de cannelle et les étaler sur les plaques et les grilles sans les superposer.
+- Déshydrater jusqu'à ce qu'elles soient souples et sèches. | nj 1+2 dehydrate 60 420 grille match
+> En boîte hermétique, 2 semaines, une fois totalement froides et sèches.
+! Elles croustillent seulement après refroidissement.
+~ Poires en tranches.
+
+# Pommes au four caramélisées | des,enf | 5 | 1
+4 pomme, 30g beurre, 2cs miel, 1cc cannelle, 30g raisins
+- Évider les pommes, les garnir de raisins, de miel et de cannelle. Poser une noix de beurre dessus.
+- Cuire deux pommes par tiroir. | nj 1+2 bake 170 22 match
+! Incise la peau tout autour pour qu'elles n'éclatent pas.
+~ Spéculoos émiettés dans le cœur.
+
+# Bananes rôties au chocolat | des,enf | 5 | 1
+4 banane, 60g chocolat, 20g noisettes
+- Fendre les bananes dans leur peau, glisser le chocolat en morceaux à l'intérieur.
+- Cuire. | nj 1 bake 180 10
+- Parsemer de noisettes concassées et déguster à la cuillère.
+! Attends quelques minutes : la chair est brûlante.
+~ Caramel et noix de coco.
+
+# Ananas rôti à la cannelle | des | 10 | 1
+1 ananas, 30g cassonade, 1cc cannelle, 20g beurre
+- Couper l'ananas en tranches, badigeonner de beurre fondu, saupoudrer de cassonade et de cannelle.
+- Cuire. | nj 1+2 airfry 190 12 r6 match
+! Sers tiède avec un yaourt maison.
+~ Rhum et vanille pour les adultes.
+
+# Chaussons aux pommes | des,gat | 15 | 1
+1 pate-feuilletee, 3 pomme, 20g sucre, 1cc cannelle, 1 oeuf
+- Mixer grossièrement les pommes avec le sucre et la cannelle. | tm 5s v4
+- Cuire la compotée. | tm 10m 95 v1 inv
+- Laisser refroidir. Découper la pâte en quatre, garnir, souder et dorer à l'œuf.
+- Cuire deux chaussons par tiroir. | nj 1+2 bake 180 18 match
+! Une compotée froide évite que la pâte ne détrempe.
+~ Poires et chocolat.
+
+# Beignets légers au yaourt | des,enf | 15 | 1
+1 yaourt, 200g farine, 50g sucre, 1 oeuf, 8g levure-chimique, 30g beurre
+- Mélanger le yaourt, l'œuf, [[30 g]] de sucre, la farine et la levure. {sucre:30} | tm 40s v4
+- Former de petites boules avec les mains farinées et les badigeonner de beurre fondu.
+- Cuire sur du papier cuisson. | nj 1+2 bake 175 11 r6 match
+- Rouler les beignets chauds dans le reste de sucre. {sucre:20}
+! Laisse de l'espace : ils doublent de volume.
+~ Pépites de chocolat dans la pâte.
+
+# Granola croustillant | des | 5 | 1 | p8 portions
+300g flocons-avoine, 80g noisettes, 40g graines, 80g miel, 40g huile, 60g raisins
+- Mélanger les flocons d'avoine, les noisettes, les graines, le miel et l'huile.
+- Cuire en couche fine en remuant toutes les 5 minutes. | nj 1+2 bake 150 16 r5 match
+- Laisser refroidir sans remuer, puis ajouter les raisins.
+> En bocal hermétique, 3 semaines à l'abri de l'humidité.
+! Il durcit en refroidissant : ne prolonge pas la cuisson.
+~ Pépites de chocolat ajoutées à froid.

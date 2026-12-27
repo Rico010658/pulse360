@@ -1,0 +1,243 @@
+# Poulet rôti et pommes de terre en deux tiroirs | pla,via,enf | 15 | 1
+900g haut-cuisse, 900g pdt, 2cs huile-olive, 1cc paprika, 1cc herbes-provence, 1 ail
+- Couper les pommes de terre en quartiers, mélanger avec la moitié de l'huile et les herbes. Les mettre dans le tiroir 1.
+- Enduire le poulet du reste d'huile, de paprika, d'ail et de sel. Le mettre dans le tiroir 2.
+- Lancer avec la même heure de fin. | nj 1 airfry 200 28 r14 sync & nj 2 airfry 190 25 r13 sync
+! SYNC retarde le tiroir le plus rapide : tout est chaud en même temps.
+~ Patates douces : 20 minutes.
+
+# Saumon et brocoli synchronisés | pla,poi | 10 | 1
+4 saumon, 2 brocoli, 2cs huile-olive, 1cs sauce-soja, 1cs miel, 1cs sesame
+- Mélanger le brocoli en bouquets avec l'huile, dans le tiroir 1.
+- Badigeonner le saumon de sauce soja et de miel, dans le tiroir 2. Parsemer de sésame.
+- Lancer les deux tiroirs. | nj 1 airfry 180 13 r7 sync & nj 2 airfry 190 11 sync
+! Un repas complet en un quart d'heure.
+~ Haricots verts à la place du brocoli.
+
+# Côtes de porc et choux de Bruxelles | pla,via | 10 | 1
+600g cotes-porc, 500g choux-bruxelles, 2cs huile-olive, 1cs moutarde, 1cc miel
+- Couper les choux en deux, les huiler et les saler. Les mettre dans le tiroir 1.
+- Enduire les côtes de porc de moutarde et de miel, dans le tiroir 2.
+- Lancer les deux tiroirs. | nj 1 airfry 185 17 r8 sync & nj 2 airfry 200 14 r7 sync
+! Prends des côtes d'environ 150 g et 2 cm d'épaisseur.
+~ Pommes en quartiers ajoutées aux choux.
+
+# Escalopes de dinde et frites de patate douce | pla,via,enf | 15 | 1
+520g escalope-dinde, 3 patate-douce, 1cs maizena, 3cs huile, 60g chapelure, 1 oeuf
+- Tailler les patates douces en frites, enrober de fécule et de la moitié de l'huile. Tiroir 1.
+- Passer la dinde dans l'œuf battu et la chapelure, arroser du reste d'huile. Tiroir 2.
+- Lancer les deux tiroirs. | nj 1 airfry 190 20 r10 sync & nj 2 airfry 190 13 r7 sync
+- Assaisonner et servir.
+! Compte environ 130 g par escalope.
+~ Curry dans la chapelure.
+
+# Saucisses et légumes racines | pla,via | 10 | 1
+4 saucisse, 3 carotte, 2 panais, 1 oignon-rouge, 2cs huile-olive, 4pi thym
+- Couper les carottes, les panais et l'oignon rouge en bâtonnets, enrober d'huile et de thym. Tiroir 1. {oignon-rouge}
+- Mettre les saucisses dans le tiroir 2, puis lancer. | nj 1 airfry 190 22 r11 sync & nj 2 airfry 180 16 r8 sync
+- Assaisonner et servir.
+! Des bâtonnets de même épaisseur cuisent régulièrement.
+~ Pommes de terre et romarin.
+
+# Cabillaud, tomates cerises et courgettes | pla,poi,leg | 10 | 1
+600g cabillaud, 300g tomate-cerise, 2 courgette, 2cs huile-olive, 40g olives-noires, 1cc origan
+- Mélanger les courgettes en demi-rondelles, les tomates cerises, la moitié de l'huile et l'origan. Tiroir 1.
+- Huiler et assaisonner le cabillaud. Tiroir 2.
+- Lancer les deux tiroirs. | nj 1 airfry 190 15 r8 sync & nj 2 airfry 180 11 sync
+- Servir le poisson sur les légumes avec les olives.
+! Le jus des tomates sert de sauce.
+~ Colin ou filet de truite.
+
+# Steaks hachés et légumes grillés | pla,via | 10 | 1
+500g steak-hache, 1 aubergine, 1 poivron-rouge, 2cs huile-olive, 1cc cumin
+- Couper l'aubergine et le poivron en lanières, enrober d'huile et de cumin. Tiroir 1.
+- Façonner la viande de bœuf en steaks et assaisonner. Tiroir 2.
+- Lancer les deux tiroirs. | nj 1 airfry 190 17 r9 sync & nj 2 airfry 190 11 r6 sync
+! Viande hachée à cœur pour les enfants.
+~ Agneau haché.
+
+# Poulet à l'Air Fryer, sauce champignons au Thermomix | pla,via | 15 | 1
+600g blanc-poulet, 1cs huile-olive, 300g champignon, 1 echalote, 20g beurre, 200ml creme, 1cs maizena
+- Huiler et assaisonner le poulet, le cuire. | nj 1+2 airfry 185 18 r9 match
+- Pendant ce temps, hacher l'échalote et les champignons. | tm 4s v4
+- Ajouter le beurre et cuire. | tm 6m 110 v1 inv
+- Ajouter la crème et la fécule, laisser épaissir. | tm 5m 90 v1 inv
+- Napper le poulet de sauce.
+! Compte 150 g de poulet par personne.
+~ Sauce au bleu ou au poivre.
+
+# Filet mignon rôti, purée de céleri | pla,via | 20 | 2
+700g filet-mignon, 1cs huile-olive, 1cs moutarde, 600g celeri-rave, 2 pdt, 400ml lait, 40g beurre
+- Enduire le filet mignon de moutarde et d'huile, assaisonner et rôtir. | nj 1 roast 180 25 r13
+- Couper le céleri et les pommes de terre en petits dés. | tm 5s v5
+- Ajouter le lait, saler et cuire. | tm 25m 95 v1
+- Ajouter le beurre et mixer. | tm 20s v5
+- Laisser reposer la viande, trancher et servir. | t 5m
+! Retire un peu de lait avant de mixer, puis ajuste la texture.
+~ Panais à la place du céleri.
+
+# Magret, sauce à l'orange et purée de courge | pla,via | 20 | 2
+2 canard, 2 orange, 1cs miel, 1cs vinaigre, 1cs maizena, 700g courge, 250ml eau, 30g beurre
+- Cuire la courge en cubes au panier vapeur, l'eau dans la cuve. | ck pression 7
+- Quadriller la peau des magrets, saler et cuire. | nj 1 airfry 200 13
+- Cuire le jus des oranges avec le miel, le vinaigre et la fécule. | tm 5m 90 v3
+- Écraser la courge avec le beurre et servir avec la viande tranchée et la sauce.
+! Laisse reposer le magret 5 minutes avant de trancher.
+~ Purée de patates douces.
+
+# Burger maison complet | pla,via,enf | 35 | 3 | repos 90
+300g farine, 130ml lait, 1 oeuf, 30g beurre, 10g levure-fraiche, 480g steak-hache, 80g comte, 1 tomate, 1 salade, 4cs ketchup
+- Tiédir le lait et la levure. | tm 2m 37 v2
+- Ajouter la farine, l'œuf et le beurre avec une pincée de sel, pétrir. | tm 5m petrin
+- Laisser lever, former quatre pains, laisser lever encore. | t 90m
+- Cuire les pains. | nj 1 bake 170 14
+- Cuire les steaks de bœuf assaisonnés, puis faire fondre le comté dessus. | nj 2 airfry 190 12 r6
+- Monter avec le ketchup, la tomate et la salade.
+! Prépare les pains le matin, réchauffe-les 2 minutes.
+~ Poulet pané.
+
+# Pizza familiale de A à Z | pla,enf | 25 | 2 | repos 60
+350g farine-00, 210ml eau, 8g levure-fraiche, 2cs huile-olive, 250g coulis, 200g mozzarella, 3 jambon, 150g champignon, 1cc origan
+- Tiédir l'eau et la levure. | tm 2m 37 v2
+- Ajouter la farine, l'huile et une pincée de sel, pétrir. | tm 3m petrin
+- Laisser lever. | t 60m
+- Étaler en quatre petites pizzas sur papier cuisson, garnir de coulis, jambon, champignons émincés, mozzarella et origan.
+- Cuire deux pizzas à la fois. | nj 1+2 bake 200 11 match
+! Deux fournées : garnis la seconde pendant la cuisson de la première.
+~ Quatre fromages.
+
+# Tarte fine aux légumes et chèvre | pla,leg | 15 | 1
+1 pate-feuilletee, 1 courgette, 1 tomate, 120g chevre, 1cs moutarde, 1cc herbes-provence, 1cs huile-olive
+- Émincer très finement la courgette et la tomate. | tm 3s v4
+- Couper la pâte en deux, la tartiner de moutarde, garnir de légumes, de chèvre et d'herbes. Huiler légèrement.
+- Cuire. | nj 1+2 bake 180 20 match
+! Sale les légumes puis éponge-les pour une pâte croustillante.
+~ Oignons confits et anchois.
+
+# Quiche lorraine en deux moules | pla,enf | 15 | 1
+1 pate-brisee, 180g lardons, 3 oeuf, 250ml creme, 100ml lait, 60g fromage-rape, 1pi muscade
+- Griller les lardons, puis bien les égoutter. | nj 1 airfry 190 7 r4
+- Mélanger les œufs, la crème, le lait et la muscade, poivrer. | tm 15s v4
+- Foncer deux moules de 16 cm avec la pâte, répartir les lardons et l'emmental, verser l'appareil.
+- Cuire. | nj 1+2 bake 165 28 match
+@ Deux moules de 16 cm
+! Pique le fond et précuis-le 5 minutes s'il est épais.
+~ Poireaux et saumon fumé.
+
+# Gratin dauphinois en deux temps | fec,leg | 15 | 1
+1000g pdt, 400ml lait, 250ml creme, 1 ail, 1pi muscade, 50g fromage-rape
+- Émincer les pommes de terre en fines rondelles à la mandoline.
+- Les cuire dans le lait et la crème avec l'ail et la muscade, saler. | ck mijoter 15
+- Verser dans deux petits plats, couvrir d'emmental et gratiner. | nj 1+2 bake 175 16 match
+@ Deux petits plats adaptés aux tiroirs
+! Remue doucement : l'amidon épaissit la crème.
+~ Moitié potimarron.
+
+# Poulet au curry et naans express | pla,via | 25 | 2 | repos 30
+600g blanc-poulet, 1 oignon, 400ml lait-coco, 1cs curry, 1cs huile, 250g farine, 1 yaourt, 60ml eau, 5g levure-seche
+- Mettre la farine, le yaourt, l'eau et la levure dans le bol avec du sel, pétrir et laisser reposer. | tm 3m petrin
+- Faire dorer le poulet en dés et l'oignon émincé dans l'huile avec le curry. | ck dorer 5
+- Ajouter le lait de coco et fermer. | ck pression 6
+- Étaler quatre galettes et les cuire. | nj 1+2 airfry 200 7 r4 match
+! Trente minutes de repos suffisent pour ces galettes rapides.
+~ Pois chiches et épinards.
+
+# Tartiflette au Cookeo et Air Fryer | pla,fec | 15 | 1
+1000g pdt, 200g lardons, 2 oignon, 250g raclette, 100ml creme, 250ml eau
+- Cuire les pommes de terre en rondelles épaisses au panier vapeur, l'eau dans la cuve. | ck pression 6
+- Vider la cuve, faire dorer les lardons et les oignons émincés. | ck dorer 7
+- Mélanger avec la crème, répartir dans deux petits plats et couvrir de fromage à raclette. Poivrer.
+- Gratiner. | nj 1+2 airfry 180 9 match
+@ Deux petits plats adaptés aux tiroirs
+! Reblochon pasteurisé pour la version classique avec de jeunes enfants.
+~ Dés de poulet à la place des lardons.
+
+# Brandade de cabillaud gratinée | pla,poi,enf | 20 | 1
+500g cabillaud, 700g pdt, 150ml lait, 2 ail, 4cs huile-olive, 30g chapelure, 250ml eau
+- Cuire les pommes de terre en dés et l'ail au panier vapeur, l'eau dans la cuve. | ck pression 8
+- Pocher le cabillaud dans le lait, saler. | tm 8m 90 v1 inv
+- Effeuiller le poisson en retirant les arêtes, l'écraser avec les pommes de terre et l'huile.
+- Mettre en plats, parsemer de chapelure et gratiner. | nj 1+2 airfry 185 9 match
+@ Deux petits plats adaptés aux tiroirs
+! Contrôle les arêtes deux fois si des enfants mangent.
+~ Persil et citron.
+
+# Soupe de courge et croque au comté | pla,sou,enf | 15 | 1
+800g courge, 1 oignon, 600ml bouillon-legumes, 8 pain-mie, 120g comte, 20g beurre
+- Hacher la courge et l'oignon en morceaux. | tm 6s v5
+- Verser le bouillon, saler et cuire. | tm 20m 100 v1
+- Garnir les tranches de pain de comté, beurrer et dorer. | nj 1+2 airfry 180 8 r4 match
+- Mixer la soupe et servir avec les croques. | tm 1m v8
+! Lance les croques quand il reste 8 minutes de cuisson à la soupe.
+~ Tomate à la place de la courge en été.
+
+# Boulettes suédoises et purée | pla,via,enf | 30 | 2
+500g steak-hache, 1 oignon, 1 oeuf, 40g chapelure, 900g pdt, 150ml lait, 40g beurre, 200ml bouillon-boeuf, 150ml creme, 1cs maizena, 250ml eau
+- Cuire les pommes de terre au panier vapeur, l'eau dans la cuve. | ck pression 9
+- Hacher l'oignon, ajouter le bœuf, l'œuf et la chapelure, assaisonner et mélanger. | tm 20s v4
+- Former des boulettes et les cuire. | nj 1+2 airfry 190 12 r6 match
+- Cuire le bouillon, la crème et la fécule. | tm 6m 90 v3
+- Écraser les pommes de terre avec le lait et le beurre. Servir avec les boulettes et la sauce.
+! Une cuillère de confiture d'airelles accompagne très bien le plat.
+~ Moitié porc, moitié bœuf.
+
+# Pancakes et compote minute | des,enf | 10 | 1
+200g farine, 2 oeuf, 250ml lait, 30g sucre, 8g levure-chimique, 4 pomme, 50ml eau
+- Cuire les pommes en morceaux avec l'eau, puis mixer 10 secondes et réserver. | tm 11m 100 v1
+- Mélanger la farine, les œufs, le lait, le sucre et la levure. | tm 25s v4
+- Cuire de petites louches dans une poêle chaude. | feu 14
+! Retourne le pancake quand des bulles éclatent en surface.
+~ Myrtilles dans la pâte.
+
+# Tarte aux pommes express | des,gat,enf | 15 | 1 | p6 parts
+1 pate-brisee, 5 pomme, 40g sucre, 20g beurre, 1cc cannelle
+- Cuire deux pommes avec la moitié du sucre et la cannelle, puis mixer grossièrement. {pomme} | tm 9m 100 v1
+- Foncer deux moules de 16 cm avec la pâte, étaler la compote, disposer le reste des pommes en lamelles.
+- Ajouter le beurre et le reste de sucre, cuire. | nj 1+2 bake 175 24 match
+@ Deux moules de 16 cm
+! La compote empêche la tarte de sécher.
+~ Crème d'amandes.
+
+# Verrines yaourt, fruits rouges et granola | des,enf | 10 | 1
+4 yaourt, 250g fruits-rouges, 40g sucre, 80g flocons-avoine, 20g noisettes, 1cs miel, 1cs huile
+- Mélanger les flocons d'avoine, les noisettes, le miel et l'huile, puis dorer. | nj 1 bake 150 12 r4
+- Cuire les fruits rouges avec le sucre et refroidir. | tm 7m 100 v1 inv
+- Alterner yaourt, fruits et granola au dernier moment.
+! Monte les verrines juste avant de servir pour garder le croquant.
+~ Yaourt à la vanille maison.
+
+# Clafoutis aux cerises | des,gat,enf | 10 | 1 | p6 parts
+500g cerise, 3 oeuf, 80g sucre, 80g farine, 250ml lait, 20g beurre
+- Mélanger les œufs, le sucre, la farine et le lait. | tm 25s v4
+- Répartir les cerises dans deux petits plats beurrés et verser la pâte.
+- Cuire. | nj 1+2 bake 165 28 match
+@ Deux petits plats adaptés aux tiroirs
+! Dénoyaute les cerises pour les jeunes enfants.
+~ Prunes ou abricots.
+
+# Crumble aux pommes et poires | des,enf | 15 | 1
+3 pomme, 2 poire, 120g farine, 80g beurre, 80g cassonade, 40g amande-poudre
+- Mixer la farine, le beurre froid, la cassonade et la poudre d'amandes en sable grossier. | tm 10s v5
+- Couper les pommes et les poires en dés, les répartir dans deux petits plats et couvrir de pâte.
+- Cuire. | nj 1+2 bake 170 24 match
+@ Deux petits plats adaptés aux tiroirs
+! Garde le beurre bien froid pour un crumble croustillant.
+~ Rhubarbe et fraises.
+
+# Couscous merguez express | pla,via | 20 | 1 | reserve
+8 merguez, 3 carotte, 2 courgette, 200g pois-chiches, 1cs concentre, 1cs ras-hanout, 500ml bouillon-legumes, 300g semoule, 1cs huile-olive
+- Cuire les carottes et les courgettes en tronçons avec le concentré, le ras el-hanout et le bouillon. Saler. {ras-hanout} | ck pression 6
+- Cuire les merguez. | nj 1+2 airfry 180 11 r6 match
+- Ajouter les pois chiches au bouillon. | ck mijoter 4
+- Couvrir la semoule huilée de bouillon chaud et laisser gonfler. | t 5m
+! Retire la graisse des merguez avant de servir.
+~ Pilons de poulet.
+
+# Poulet farci aux épinards et riz pilaf | pla,via | 20 | 2 | reserve
+600g blanc-poulet, 150g epinards-surg, 120g ricotta, 1cs huile-olive, 280g riz, 1 oignon, 430ml bouillon-volaille, 20g beurre
+- Mélanger les épinards décongelés et pressés avec la ricotta, assaisonner. Farcir le poulet incisé et fermer avec des piques.
+- Huiler et cuire. | nj 1+2 airfry 180 22 r11 match
+- Faire revenir l'oignon et le riz dans le beurre. | ck dorer 3
+- Ajouter le bouillon et fermer. | ck pression 6
+! Compte 150 g par blanc et vérifie la cuisson au centre.
+~ Jambon cru et fromage frais.

@@ -1,0 +1,46 @@
+// Contrôle du serveur contre une vraie base PostgreSQL. Usage : BASE=http://localhost:3101 node tests/api.mjs (base de test vide uniquement)
+import { readFileSync } from 'node:fs';
+const B = process.env.BASE ?? 'http://localhost:3101'; let ok = 0, ko = 0;
+const v = (n, c, d = '') => { if (c) ok++; else ko++; console.log(`${c ? 'OK ' : 'KO '} ${n}${c ? '' : ' → ' + JSON.stringify(d).slice(0, 300)}`); };
+const client = () => { let cookie = ''; return async (u, methode = 'GET', b, h = {}) => { const r = await fetch(B + u, { method: methode, headers: { ...(b ? { 'content-type': 'application/json' } : {}), cookie, 'x-real-ip': h.ip ?? '10.0.0.1', ...h }, body: b ? JSON.stringify(b) : undefined }); for (const c of r.headers.getSetCookie()) { const [k, x] = c.split(';')[0].split('='); cookie = [...cookie.split('; ').filter((y) => y && !y.startsWith(k + '=')), ...(x ? [`${k}=${x}`] : [])].join('; '); } const t = await r.text(); let j = t; try { j = JSON.parse(t); } catch {} return { s: r.status, j, h: r.headers }; }; };
+const anon = client(), papa = client(), maman = client(), admin = client(), FAM = process.env.FAMILY_PASSWORD, ADM = process.env.ADMIN_PASSWORD, CRON = process.env.CRON_SECRET;
+let r = await anon('/api/etat'); v('état public', r.s === 200 && r.j.sync && r.j.admin && !r.j.ia && !r.j.famille, r.j);
+for (const [u, m, b] of [['/api/sync', 'POST', { depuis: 0, docs: [] }], ['/api/vision', 'POST', { image: 'aaaa', type: 'image/jpeg' }], ['/api/inventer', 'POST', { restes: ['riz'], appareils: [], portions: 4, eviter: [], envie: '' }], ['/api/admin/recettes', 'GET'], ['/api/admin/config', 'GET'], ['/api/admin/journal', 'GET'], ['/api/admin/maj', 'POST', {}], ['/api/admin/sauvegarde', 'GET'], ['/api/admin/sauvegarde', 'PATCH', { docs: [], photos: [], premier: false }], ['/api/admin/photos', 'GET'], ['/api/cron', 'GET']]) { r = await anon(u, m, b); v(`refus sans connexion : ${m} ${u}`, r.s === 401, r); }
+r = await anon('/api/sync', 'POST', { depuis: 0, docs: [] }, { origin: 'https://exemple.org' }); v('origine étrangère refusée', r.s === 403, r);
+for (let i = 0; i < 8; i++) await anon('/api/session', 'POST', { role: 'admin', motDePasse: 'faux' }, { ip: '10.9.9.9' });
+r = await anon('/api/session', 'POST', { role: 'admin', motDePasse: ADM }, { ip: '10.9.9.9' }); v('blocage après 8 essais', r.s === 429, r);
+for (const c of [papa, maman]) { r = await c('/api/session', 'POST', { role: 'famille', motDePasse: FAM }); v('connexion famille', r.s === 200, r); }
+v('cookie protégé', /HttpOnly/i.test(r.h.get('set-cookie')) && /SameSite=strict/i.test(r.h.get('set-cookie')), r.h.get('set-cookie'));
+r = await papa('/api/admin/recettes'); v('la famille n’accède pas à l’administration', r.s === 401, r);
+const t = Date.now(), d = (id, donnees, maj, supprime = false) => ({ id, type: 'favori', donnees, maj, supprime });
+r = await papa('/api/sync', 'POST', { depuis: 0, docs: [d('f-a', { recette: 'a' }, t), d('f-b', { recette: 'b' }, t)] }); v('envoi du premier appareil', r.s === 200 && r.j.docs.length === 2, r.j);
+r = await maman('/api/sync', 'POST', { depuis: 0, docs: [] }); let rev = r.j.rev; v('reçu par le second', r.j.docs.length === 2, r.j);
+r = await maman('/api/sync', 'POST', { depuis: rev, docs: [d('f-a', { recette: 'a' }, t + 5, true)] }); r = await papa('/api/sync', 'POST', { depuis: rev, docs: [d('f-a', { recette: 'vieux' }, t + 1)] }); v('la modification la plus récente gagne', r.j.docs.length === 1 && r.j.docs[0].supprime, r.j);
+r = await papa('/api/sync', 'POST', { depuis: 0, docs: [d('f-c', {}, t + 9e9)] }); v('horloge en avance bornée', r.j.docs.find((x) => x.id === 'f-c').maj < Date.now() + 61_000, r.j);
+const gros = Array.from({ length: 6 }, (_, i) => d('g-' + i, { x: 'z'.repeat(900_000) }, t)); for (const g of gros) await papa('/api/sync', 'POST', { depuis: 0, docs: [g] });
+let n = 0, dep = 0, tours = 0; do { r = await maman('/api/sync', 'POST', { depuis: dep, docs: [] }); n += r.j.docs.length; dep = r.j.rev; tours++; } while (r.j.suite && tours < 20); v('gros volume reçu en plusieurs lots, sans perte', n === 9 && tours > 1, { n, tours });
+r = await admin('/api/session', 'POST', { role: 'admin', motDePasse: ADM }); v('connexion administrateur', r.s === 200, r);
+const cat = JSON.parse(readFileSync('public/data/catalogue.json')).recettes, base = cat[0];
+r = await admin('/api/admin/recettes', 'PUT', { recette: { ...base, id: 'copie-test', titre: base.titre + ' maison' }, statut: 'publiee' }); v('doublon refusé', r.s === 409, r);
+const tm = cat.find((x) => x.etapes.some((e) => e.reglages.some((g) => g.app === 'tm' && g.temp))), mauvais = structuredClone(tm); mauvais.etapes.find((e) => e.reglages.some((g) => g.temp)).reglages.find((g) => g.temp).temp = 160;
+r = await admin('/api/admin/recettes', 'PUT', { recette: mauvais, statut: 'publiee' }); v('réglage impossible refusé (TM5 à 160 °C)', r.s === 422, r);
+r = await admin('/api/admin/recettes', 'PUT', { recette: { ...base, conseils: ['Conseil modifié.'] }, statut: 'publiee' }); v('correction d’une recette livrée', r.s === 200, r);
+r = await admin('/api/admin/recettes?id=' + cat[1].id, 'DELETE'); r = await anon('/api/recettes?x=1'); v('catalogue public : correction et retrait', r.j.recettes.some((x) => x.conseils[0] === 'Conseil modifié.') && r.j.retirees.includes(cat[1].id), r.j);
+await admin('/api/admin/recettes', 'PATCH', { id: cat[1].id }); r = await anon('/api/recettes?x=2'); v('recette rétablie', !r.j.retirees.includes(cat[1].id), r.j.retirees);
+const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+r = await admin('/api/admin/photos', 'POST', { image: png, auteur: 'Test', licence: 'CC0', source: '' }); const url = r.j.url; v('photo enregistrée', r.s === 200 && !!url, r); r = await fetch(B + url); v('photo servie', r.status === 200 && r.headers.get('content-type') === 'image/png');
+r = await admin('/api/admin/photos', 'POST', { image: Buffer.from('<svg onload=x>').toString('base64'), auteur: 'x', licence: 'y', source: '' }); v('fichier qui n’est pas une image refusé', r.s === 400, r);
+r = await admin('/api/admin/config', 'PUT', { cle: 'categories', valeur: [{ id: 'noel', nom: 'Noël', emoji: '🎄' }] }); r = await admin('/api/admin/config', 'PUT', { cle: 'appareils', valeur: [{ id: 'four', nom: 'Four Bosch', court: 'Four', description: '' }] }); r = await anon('/api/recettes?x=3'); v('appareil et catégorie publiés', r.j.appareils[0]?.id === 'four' && r.j.categories[0]?.id === 'noel', r.j);
+r = await admin('/api/admin/sauvegarde'); const s = r.j; v('sauvegarde complète', s.format === 'cuisine360-serveur' && s.photos.length === 1 && s.docs.length >= 7, Object.keys(s));
+r = await anon('/api/cron', 'GET', undefined, { authorization: 'Bearer ' + CRON }); v('tâche planifiée : recettes ajoutées en attente', r.s === 200 && r.j.ajoutees?.length === 3 && r.j.statut === 'a_verifier', r);
+r = await admin('/api/admin/recettes'); const att = r.j.lignes.filter((x) => x.statut === 'a_verifier'); v('trois recettes à vérifier', att.length === 3, att.length); r = await anon('/api/recettes?x=4'); v('invisibles avant relecture', !r.j.recettes.some((x) => x.id === att[0]?.id));
+await admin('/api/admin/recettes', 'PATCH', { id: att[0]?.id }); r = await anon('/api/recettes?x=5'); v('visible après publication', r.j.recettes.some((x) => x.id === att[0]?.id));
+r = await admin('/api/admin/maj', 'POST', {}); v('seconde mise à jour sans répéter', r.s === 200 && !r.j.ajoutees.some((x) => att.some((a) => a.donnees.titre === x)), r);
+r = await admin('/api/admin/journal'); v('journal', r.j.journal.filter((x) => x.type === 'mise-a-jour').length === 2, r.j);
+await papa('/api/sync', 'POST', { depuis: 0, docs: [d('apres', {}, t)] });
+r = await admin('/api/admin/sauvegarde', 'POST', { ...s, docs: [], photos: [] }); v('restauration', r.s === 200, r); for (const x of s.docs) await admin('/api/admin/sauvegarde', 'PATCH', { docs: [x], photos: [], premier: false }); r = await admin('/api/admin/sauvegarde', 'PATCH', { docs: [], photos: s.photos, premier: true });
+r = await admin('/api/admin/sauvegarde'); v('état identique après restauration', r.j.docs.length === s.docs.length && r.j.recettes.length === s.recettes.length && r.j.photos.length === 1 && !r.j.docs.some((x) => x.id === 'apres'), { d: r.j.docs?.length, r: r.j.recettes?.length });
+r = await admin('/api/admin/sauvegarde?liste'); v('copies internes', r.j.sauvegardes.length >= 3, r.j); r = await admin('/api/admin/sauvegarde', 'PUT', { id: r.j.sauvegardes[0].id }); v('retour à une copie interne', r.s === 200, r);
+r = await admin('/api/admin/sauvegarde', 'POST', { format: 'autre' }); v('fichier étranger refusé', r.s === 400, r);
+await admin('/api/session?role=admin', 'DELETE'); r = await admin('/api/admin/recettes'); v('déconnexion', r.s === 401, r);
+console.log(`\n${ok} réussis, ${ko} échoués`); process.exit(ko ? 1 : 0);
