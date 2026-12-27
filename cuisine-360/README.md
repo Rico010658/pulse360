@@ -15,11 +15,11 @@ Commence sans serveur : la base peut être ajoutée plus tard sans rien perdre.
 
 ## 1. Mettre l'application en ligne (environ 10 minutes)
 
-1. Crée un compte sur [vercel.com](https://vercel.com) avec ton compte GitHub.
-2. **Add New > Project**, puis choisis le dépôt `pulse360`.
-3. Dans **Root Directory**, clique sur **Edit** et choisis `cuisine-360`. C'est le réglage à ne pas oublier.
-4. Clique sur **Deploy**. Vercel donne une adresse en `https://….vercel.app`.
-5. Si le code est encore sur une branche de travail : **Settings > Environments > Production > Branch Tracking**, indique le nom de la branche, ou fusionne-la d'abord dans `main`.
+1. Fusionne d'abord la branche de travail dans `main` sur GitHub : sans cela, Vercel ne voit pas le dossier `cuisine-360`.
+2. Crée un compte sur [vercel.com](https://vercel.com) avec ton compte GitHub.
+3. **Add New > Project**, puis choisis le dépôt `pulse360`.
+4. Dans **Root Directory**, clique sur **Edit** et choisis `cuisine-360`. C'est le réglage à ne pas oublier.
+5. Clique sur **Deploy**. Vercel donne une adresse en `https://….vercel.app`.
 
 ## 2. Installer sur l'iPhone
 
