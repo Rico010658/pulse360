@@ -102,7 +102,12 @@ export const depuisFetch = (r: Response): Reponse => ({ statut: r.status, json: 
 export function transportRelais(url: string, jeton: string): Transport {
   const base = url.replace(/\/+$/, '');
   return async (chemin) => {
-    let r: Response; try { r = await fetch(base + chemin, { headers: { Authorization: `Bearer ${jeton}` }, cache: 'no-store', referrerPolicy: 'no-referrer' }); } catch { throw new ErreurSync(navigator.onLine === false ? 'Pas de connexion Internet.' : 'Relais injoignable. Vérifie son adresse et l’origine autorisée.', 'reseau'); }
+    let r: Response; try { r = await fetch(base + chemin, { headers: { Authorization: `Bearer ${jeton}` }, cache: 'no-store', referrerPolicy: 'no-referrer' }); } catch {
+      if (navigator.onLine === false) throw new ErreurSync('Pas de connexion Internet.', 'reseau');
+      // Le navigateur ne dit pas pourquoi il échoue : une requête neutre distingue une adresse fausse d'un relais qui refuse ce site.
+      const la = await fetch(base + '/', { mode: 'no-cors', cache: 'no-store' }).then(() => true, () => false);
+      throw new ErreurSync(la ? `Le relais répond, mais refuse ce site. Dans Cloudflare, ORIGINE doit valoir exactement ${location.origin}, sans barre finale ni espace.` : 'Relais introuvable. Vérifie son adresse.', 'reseau');
+    }
     if (r.headers.get('x-relais') === 'refus') throw new ErreurSync('Le relais refuse l’accès : mot de passe du relais incorrect.', 'cle');
     return depuisFetch(r);
   };

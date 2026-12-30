@@ -24,6 +24,8 @@ jobs:
         if: matrix.moteur == 'chromium'
       - run: npm run build
       - run: npm install --no-save playwright && npx playwright install --with-deps ${{ matrix.moteur }}
+      - run: node tests/relais.mjs
+        env: { MOTEUR: '${{ matrix.moteur }}' }
       - name: Parcours complet (webkit est le moteur de Safari)
         run: npm run test:e2e
         env: { MOTEUR: '${{ matrix.moteur }}', CAPTURES: captures, RESEAU: '1' }
