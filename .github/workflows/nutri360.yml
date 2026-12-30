@@ -2,6 +2,9 @@ name: NUTRI 360
 on:
   push:
     paths: ['nutri-360/**', 'nutri360/**', '.github/workflows/nutri360.yml']
+concurrency:
+  group: nutri360-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

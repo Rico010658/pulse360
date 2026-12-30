@@ -63,8 +63,10 @@ export function genererMenu(c: Omit<Contexte, 'date'>, jours: string[], kcal: nu
     const cher = m.filter((x) => RECETTE.has(x.ref) && !x.reste && !vus.has(x.id)).sort((a, b) => RECETTE.get(b.ref)!.prix * (b.double ? 2 : 1) - RECETTE.get(a.ref)!.prix * (a.double ? 2 : 1))[0]; if (!cher) { if (!progres) break; progres = false; vus.clear(); continue; }
     vus.add(cher.id); const avant = RECETTE.get(cher.ref)!, we = (new Date(cher.date + 'T12:00').getDay() + 6) % 7 > 4;
     const choix = proposer({ ...c, date: cher.date, recents: [...(c.recents ?? []), ...garder.map((g) => g.ref), ...m.map((x) => x.ref)], max: we ? 90 : cher.moment === 'din' ? c.p.tempsSemaine : Math.min(40, c.p.tempsSemaine), budgetPart: avant.prix * 0.6 }, kcalMoment(cher.moment, kcal))
-      .map((x) => x.r).filter((r) => r.prix < avant.prix * 0.8 && r.nut.kcal * partage(r, c.p, kcalMoment(cher.moment, kcal)).moi > kcalMoment(cher.moment, kcal) * 0.88 && !m.some((x) => x.ref === r.id) && (!estPoisson(avant) || estPoisson(r)) && (!sansViande(avant) || sansViande(r)) && !(cher.double && estPoisson(r)))[0]; if (!choix) continue;
-    const essai = m.map((x) => (x.id === cher.id || x.reste === cher.id ? { ...x, ref: choix.id } : x)), p = cout(essai); if (p < prix - 0.05) { m = essai; prix = p; progres = true; }
+      .map((x) => x.r).filter((r) => r.prix < avant.prix * 0.95 && r.nut.kcal * partage(r, c.p, kcalMoment(cher.moment, kcal)).moi > kcalMoment(cher.moment, kcal) * 0.88 && !m.some((x) => x.ref === r.id) && (!estPoisson(avant) || estPoisson(r)) && (!sansViande(avant) || sansViande(r)) && !(cher.double && estPoisson(r))).slice(0, 8);
+    // On garde, parmi les huit plats les mieux adaptés, celui qui allège le plus la liste réelle (stock déduit).
+    const essais = choix.map((r) => m.map((x) => (x.id === cher.id || x.reste === cher.id ? { ...x, ref: r.id } : x))).map((x) => ({ x, p: cout(x) })).sort((a, b) => a.p - b.p);
+    if (essais[0] && essais[0].p < prix - 0.05) { const bon = essais.filter((e) => e.p <= plafond).pop() ?? essais[0]; m = bon.x; prix = bon.p; progres = true; }
   }
   return m;
 }
@@ -79,7 +81,7 @@ function composer(c: Omit<Contexte, 'date'>, jours: string[], kcal: number, gard
       const id = idPrevu(date, m); if (occupe.has(id) || out.some((o) => o.id === id)) continue;
       if (m === 'pd' || m === 'col') { const l = m === 'pd' ? pd : co, i = idees(m === 'pd' ? 'pd' : 'co', kcalMoment(m, kcal), c.p, (c.graine ?? '') + id, l.slice(-4))[0]; if (i) { l.push(i.id); out.push({ id, date, moment: m, ref: i.id }); } continue; }
       const faits = out.filter((o) => RECETTE.has(o.ref) && !o.reste).length, marge = parPlat ? ((parPlat * (faits + 1) - depense) / parts(RECETTES[0])) + 0.4 : undefined;
-      const l = proposer({ ...c, date, graine: (c.graine ?? '') + id, recents: [...pris], max: we ? 90 : m === 'din' ? c.p.tempsSemaine : Math.min(40, c.p.tempsSemaine), budgetPart: marge }, kcalMoment(m, kcal));
+      const tous = proposer({ ...c, date, graine: (c.graine ?? '') + id, recents: [...pris], max: we ? 90 : m === 'din' ? c.p.tempsSemaine : Math.min(40, c.p.tempsSemaine), budgetPart: marge }, kcalMoment(m, kcal)); const assez = tous.filter((x) => x.r.nut.kcal * partage(x.r, c.p, kcalMoment(m, kcal)).moi > kcalMoment(m, kcal) * 0.88), l = assez.length > 5 ? assez : tous;
       const veut = m === 'din' && (w === 1 || w === 4) ? 'poisson' : (m === 'dej' && (w === 0 || w === 3)) || (m === 'din' && w === 2) ? 'vege' : '';
       const e = (veut === 'poisson' ? l.find((x) => estPoisson(x.r)) : veut === 'vege' ? l.find((x) => sansViande(x.r) && x.r.nut.p >= 10) : undefined) ?? l[0]; if (!e) continue;
       // Un dîner sur trois en semaine est cuisiné en double pour le déjeuner du lendemain.
