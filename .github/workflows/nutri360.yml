@@ -26,7 +26,7 @@ jobs:
       - run: npm install --no-save playwright && npx playwright install --with-deps ${{ matrix.moteur }}
       - name: Parcours complet (webkit est le moteur de Safari)
         run: npm run test:e2e
-        env: { MOTEUR: '${{ matrix.moteur }}', CAPTURES: captures }
+        env: { MOTEUR: '${{ matrix.moteur }}', CAPTURES: captures, RESEAU: '1' }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'captures-${{ matrix.moteur }}', path: nutri-360/captures, retention-days: 7 }
