@@ -1,0 +1,7 @@
+name = "nutri360-relais"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Adresse de ton application, sans chemin ni barre finale.
+ORIGINE = "https://ton-compte.github.io"

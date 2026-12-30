@@ -1,0 +1,17 @@
+# Petits-déjeuners (pd) et collations (co) simples. genre|titre|minutes|ingrédient:grammes,…|consigne
+pd|Skyr, flocons d'avoine et fruits rouges|5|a-skyr:200,flocons-avoine:45,fruits-rouges:100,amandes:10|Mélange le skyr et les flocons, ajoute les fruits rouges décongelés et les amandes.
+pd|Tartines complètes, œufs et tomate|8|a-pain-complet:80,oeuf:100,tomate:120,beurre:5|Fais cuire deux œufs, pose-les sur le pain légèrement beurré avec la tomate.
+pd|Porridge banane et noix|8|flocons-avoine:55,lait-demi:250,banane:100,noix:12|Chauffe les flocons dans le lait 5 minutes en remuant, ajoute la banane et les noix.
+pd|Fromage blanc, muesli et pomme|5|fromage-blanc:200,a-muesli:50,pomme:140|Coupe la pomme en dés et ajoute-la au fromage blanc avec le muesli.
+pd|Pain, jambon, fromage frais et kiwi|5|a-pain-complet:80,jambon:60,fromage-frais:20,a-kiwi:100|Tartine le pain de fromage frais, ajoute le jambon. Kiwi à côté.
+pd|Yaourt maison, granola léger et poire|5|yaourt:200,flocons-avoine:35,noisettes:12,poire:150,miel:8|Verse les flocons et les noisettes sur les yaourts, ajoute la poire et le miel.
+pd|Omelette aux champignons et pain|12|oeuf:120,champignon:100,a-pain-complet:60,huile-olive:5,orange:180|Fais revenir les champignons, ajoute les œufs battus. Orange en dessert.
+pd|Tartines beurre de cacahuète et banane|5|a-pain-complet:80,cacahuete:20,banane:100,lait-demi:200|Tartine le pain, ajoute la banane en rondelles. Un verre de lait.
+co|Pomme et amandes|2|pomme:160,a-amandes:20|À croquer.
+co|Skyr et fruits rouges|3|a-skyr:150,fruits-rouges:100|Mélange et déguste frais.
+co|Pain complet et emmental|3|a-pain-complet:40,a-emmental:25|En tartine.
+co|Banane et yaourt|2|banane:110,yaourt:125|Pratique avant une séance.
+co|Fromage blanc et miel|2|fromage-blanc:180,miel:10|Mélange.
+co|Bâtonnets de carotte et houmous|5|carotte:150,a-houmous:40|Coupe les carottes en bâtonnets.
+co|Compote et noisettes|2|a-compote:100,noisettes:18|Facile à emporter.
+co|Chocolat noir et clémentines|2|a-chocolat-noir:15,a-clementine:140,a-amandes:10|Pour une envie de sucré, assis et sans écran.

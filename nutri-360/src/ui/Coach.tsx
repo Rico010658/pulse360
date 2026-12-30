@@ -1,0 +1,36 @@
+import { useEffect, useRef, useState } from 'react';
+import { store, uid, useDonnees } from '../client/store';
+import { CAUSES, aideFringale, bilan, difficultes, habitudes, repondre, titreBilan, type Action } from '../lib/coach';
+import { lundi, plus } from '../lib/dates';
+import { minutes, nb } from '../lib/quantites';
+import { discuter, expliquer, iaPrete } from '../client/ia';
+import { useEtat } from './contexte';
+import { Choix, Feuille, Ico, dire } from './base';
+import { Texte } from './base';
+
+export function Fringale({ fermer }: { fermer: () => void }) {
+  const e = useEtat(), [n, setN] = useState('3'), [c, setC] = useState(''), noter = () => { void store.mettre('fringales', { id: uid(), date: new Date().toISOString(), niveau: +n, cause: c }); dire('C’est noté'); fermer(); };
+  return <Feuille titre="Une envie de manger ?" fermer={fermer} pied={<button className="btn plein" disabled={!c} onClick={noter}>C’est noté</button>}><p>Intensité</p><Choix libelle="Intensité" v={n} sur={setN} options={['1', '2', '3', '4', '5'].map((x) => [x, x])} /><p>Qu’est-ce qui se passe, d’après toi ?</p><div className="puces">{CAUSES.map((x) => <button key={x} aria-pressed={c === x} onClick={() => setC(x)}>{x}</button>)}</div>{c && <ul className="puces-texte aide">{aideFringale(c, e).map((x) => <li key={x}>{x}</li>)}</ul>}</Feuille>;
+}
+export function Coach() {
+  const d = useDonnees(), e = useEtat(), [vue, setVue] = useState<'parler' | 'bilan'>('parler'), [q, setQ] = useState(''), [flux, setFlux] = useState<string | null>(null), [fr, setFr] = useState(false), [act, setAct] = useState<Action | null>(null), [suites, setS] = useState(['Que manger ce soir ?', 'Je vais au restaurant', 'J’ai une fringale', 'Je stagne', 'Remplacer les chips', 'Comment récupérer ?']), fin = useRef<HTMLDivElement>(null), [sem, setSem] = useState(plus(lundi(e.date), -7)), ia = iaPrete();
+  const l = [...d.coach.values()].sort((a, b) => a.date.localeCompare(b.date)); useEffect(() => { if (l.length && vue === 'parler') fin.current?.scrollIntoView({ block: 'end' }); }, [l.length, flux, vue]); // eslint-disable-line
+  const envoyer = async (t: string) => {
+    if (!t.trim() || flux != null) return; const moi = { id: uid(), de: 'moi' as const, texte: t.trim(), date: new Date().toISOString() }, dire2 = (texte: string, x = false) => store.mettre('coach', { id: uid(), de: 'coach', texte, date: new Date(Date.now() + 1).toISOString(), ia: x }); await store.modifier((x) => { x.mettre('coach', moi); for (const v of l.slice(0, Math.max(0, l.length - 60))) x.retirer('coach', v.id); }); setQ(''); setAct(null);
+    const loc = repondre(t, e);
+    // Les réponses de sécurité et les fringales restent locales, même quand l'IA est active.
+    if (!ia || /3114|appelle le 15/.test(loc.texte) || loc.action === 'fringale') { await dire2(loc.texte); if (loc.suites) setS(loc.suites); if (loc.action === 'fringale') setFr(true); else setAct(loc.action ?? null); return; }
+    setFlux(''); try { const r = await discuter(e, [...l, moi], setFlux); await dire2(r, true); } catch (x) { await dire2(`${await expliquer(x)}\n\nRéponse sans IA : ${loc.texte}`); } setFlux(null);
+  };
+  const b = bilan(e, sem), h = habitudes(e), df = difficultes(e), LIENS: Partial<Record<Action, [string, string]>> = { recettes: ['#/recettes', 'Voir des recettes'], stabiliser: ['#/reglages/objectif', 'Passer en maintien'], bilan: ['#/progression', 'Voir ma progression'], eau: ['#/accueil', 'Noter de l’eau'] };
+  return <><header className="tete"><h1>Coach</h1></header><Choix libelle="Vue" v={vue} sur={setVue} options={[['parler', 'Discuter'], ['bilan', 'Bilan et habitudes']]} />
+    {vue === 'parler' ? <div className="discussion">{!l.length && <p className="bulle coach">Salut. Repas, restaurant, fringale, stagnation : dis-moi où tu en es. Je donne des repères, pas des ordres, et je ne remplace pas un soignant.</p>}{l.map((m) => <p key={m.id} className={`bulle ${m.de}`}>{m.texte}{m.ia && <small>Réponse générée par IA</small>}</p>)}{flux != null && <p className="bulle coach" aria-live="polite">{flux || 'Je réfléchis…'}</p>}{act && LIENS[act] && <a className="btn" href={LIENS[act]![0]}>{LIENS[act]![1]}</a>}
+      <div className="puces defile">{suites.map((s) => <button key={s} onClick={() => void envoyer(s)}>{s}</button>)}</div><form className="saisie" onSubmit={(x) => { x.preventDefault(); void envoyer(q); }}><input aria-label="Ton message" value={q} onChange={(x) => setQ(x.target.value)} placeholder="Écris au coach" enterKeyHint="send" /><button className="rond plein" aria-label="Envoyer" disabled={!q.trim() || flux != null}><Ico n="envoyer" /></button></form><p className="doux">{ia ? 'IA active : ta question et les rubriques autorisées partent chez Anthropic.' : 'Réponses calculées sur ton iPhone, sans envoi de données.'} {l.length > 0 && <button className="lien" onClick={() => { void store.modifier((t) => l.forEach((m) => t.retirer('coach', m.id))); dire('Discussion effacée', () => void store.modifier((t) => l.forEach((m) => t.mettre('coach', m)))); }}>Effacer la discussion</button>}</p><div ref={fin} /></div>
+      : <><nav className="date-nav" aria-label="Semaine"><button className="rond" aria-label="Semaine précédente" onClick={() => setSem(plus(sem, -7))}><Ico n="gauche" /></button><span>{titreBilan(b)}</span><button className="rond" aria-label="Semaine suivante" disabled={sem >= lundi(e.date)} onClick={() => setSem(plus(sem, 7))}><Ico n="droite" /></button></nav>
+        <section className="bloc"><p>{b.texte}</p><dl className="chiffres">{([['Jours complets', `${b.jours} sur 7`], ['Énergie moyenne', b.kcal != null && `${nb(b.kcal)} kcal`], ['Repère', `${nb(b.cible)} kcal`], ['Protéines', b.p != null && `${nb(b.p)} g`], ['Fibres', b.f != null && `${nb(b.f)} g`], ['Activité', `${minutes(b.minutes)}`], ['Pas par jour', b.pas != null && nb(b.pas)], ['Sommeil', b.sommeil != null && minutes(b.sommeil)]] as [string, string | false][]).filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p className="note"><b>Une seule priorité : </b>{b.piste}</p></section>
+        <section className="bloc"><h2>Tes habitudes sur 28 jours</h2>{h.n < 8 ? <p>Il me faut 8 journées complètes pour repérer des habitudes. Tu en as {h.n}.</p> : <ul className="habitudes">{h.l.map((x) => <li key={x.texte}><Ico n={x.bon ? 'coche' : 'info'} />{x.texte}</li>)}</ul>}</section>
+        <section className="bloc"><h2>Moments difficiles</h2>{df.length ? <ul className="habitudes">{df.map((x) => <li key={x}><Ico n="info" />{x}</li>)}</ul> : <p>{e.b.fringales.length ? 'Pas encore de motif net sur 30 jours.' : 'Note tes envies au fil de l’eau pour voir ce qui les déclenche.'}</p>}<button className="btn" onClick={() => setFr(true)}>Noter une envie</button></section>
+        <section className="bloc"><h2>Stabilisation</h2><p>Une fois ton poids atteint, l’application remonte l’énergie par paliers de 100 kcal par semaine jusqu’à ta dépense estimée, aujourd’hui {nb(e.dep.kcal)} kcal. Tu peux aussi faire une pause au maintien de deux semaines à tout moment.</p><a className="btn" href="#/reglages/objectif">Choisir le mode</a></section></>}
+    {fr && <Fringale fermer={() => setFr(false)} />}</>;
+}
+export { Texte };

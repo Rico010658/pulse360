@@ -1,0 +1,13 @@
+node_modules
+dist
+src/generated
+public/photos
+public/wasm
+ios/App/App/public
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/CapApp-SPM/.build
+ios/DerivedData
+xcuserdata
+*.log
+captures
