@@ -1,0 +1,21 @@
+# Céréales, lentilles vertes, poulet et saumon : rapport des teneurs cru/cuit de la table Ciqual.
+# Poids cuit obtenu pour 1 g cru (cuisson à l'eau ou au four, moyenne). id|facteur|nom affiché
+riz|2.35|Riz
+riz-arborio|2.35|Riz arborio
+pates|2.3|Pâtes sèches
+semoule|2.25|Semoule
+quinoa|2.3|Quinoa
+boulgour|2.7|Boulgour
+lentilles-vertes|2.75|Lentilles sèches
+lentilles-corail|2.5|Lentilles corail
+pois-chiches-secs|2.4|Pois chiches secs
+pdt|0.95|Pommes de terre
+blanc-poulet|0.78|Blanc de poulet
+escalope-dinde|0.75|Escalope de dinde
+steak-hache|0.75|Viande hachée
+bavette|0.75|Bœuf à griller
+boeuf-braiser|0.65|Bœuf à braiser
+filet-mignon|0.75|Porc, filet mignon
+saumon|0.9|Saumon
+cabillaud|0.8|Poisson blanc
+legumes|0.85|Légumes verts

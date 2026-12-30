@@ -1,0 +1,44 @@
+name: NUTRI 360
+on:
+  push:
+    paths: ['nutri-360/**', 'nutri360/**', '.github/workflows/nutri360.yml']
+concurrency:
+  group: nutri360-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: nutri-360 } }
+    strategy:
+      fail-fast: false
+      matrix: { moteur: [chromium, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+        if: matrix.moteur == 'chromium'
+      - run: npm run build
+      - run: npm install --no-save playwright && npx playwright install --with-deps ${{ matrix.moteur }}
+      - name: Parcours complet (webkit est le moteur de Safari)
+        run: npm run test:e2e
+        env: { MOTEUR: '${{ matrix.moteur }}', CAPTURES: captures, RESEAU: '1' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'captures-${{ matrix.moteur }}', path: nutri-360/captures, retention-days: 7 }
+  ios:
+    # Compile l'application native pour le simulateur, sans signature : vérifie le code, ne produit pas d'application installable.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: nutri-360 } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run ios
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Debug CODE_SIGNING_ALLOWED=NO build

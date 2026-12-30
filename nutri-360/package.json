@@ -1,0 +1,50 @@
+{
+  "name": "nutri-360",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Suivi nutritionnel personnel : PWA pour iPhone, données chiffrées sur l'appareil.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "importer": "npm --prefix ../cuisine-360 run donnees && tsx scripts/importer.ts",
+    "donnees": "tsx scripts/construire.ts",
+    "predev": "npm run donnees",
+    "dev": "vite",
+    "types": "tsc --noEmit",
+    "pretest": "npm run donnees",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e.mjs",
+    "prebuild": "npm run donnees && npm run types",
+    "build": "vite build",
+    "publier": "npm run build && node scripts/publier.mjs",
+    "ios": "npm run build && cap sync ios"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@capacitor/app": "^8.1.3",
+    "@capacitor/core": "^8.7.2",
+    "@capgo/capacitor-health": "^8.14.1",
+    "@garmin/fitsdk": "^21.225.0",
+    "barcode-detector": "^3.2.6",
+    "fflate": "^0.8.4",
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/ios": "^8.7.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "tsx": "^4.23.18",
+    "typescript": "5.9",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
