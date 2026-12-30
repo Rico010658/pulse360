@@ -70,6 +70,6 @@ nutri-360/
 
 ## Limites connues
 
-- Table nutritionnelle : valeurs moyennes, à corriger avec l'étiquette du produit. Prix indicatifs.
+- Aliments : 310 des 367 valeurs viennent de la table [Ciqual](https://ciqual.anses.fr) de l'Anses (codes dans `data/ciqual.txt`) ; les 57 autres sont des moyennes. L'étiquette du produit fait foi. Prix indicatifs.
 - La réponse de Garmin et la lecture HealthKit n'ont pas été vérifiées avec un vrai compte ni un vrai iPhone.
 - iOS n'autorise aucune synchronisation quand l'application est fermée.

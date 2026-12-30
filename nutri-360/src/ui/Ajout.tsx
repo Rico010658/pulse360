@@ -24,7 +24,7 @@ export function Portion({ a: a0, date, moment, fermer, fini }: { a: Aliment; dat
     <div className="gros-nb"><button className="rond" aria-label="Moins" onClick={() => setQ(Math.max(5, (q ?? 0) - 10))}><Ico n="moins" /></button><Nb libelle="Quantité" unite="g" v={q} sur={setQ} min={0.1} max={3000} /><button className="rond" aria-label="Plus" onClick={() => setQ((q ?? 0) + 10)}><Ico n="plus" /></button></div>
     <div className="puces">{[0.5, 1, 1.5, 2].map((k) => <button key={k} onClick={() => setQ(Math.round(a.portion * k))}>{k === 1 ? a.lp ?? '1 portion' : `× ${nb(k, 1)}`}</button>)}</div>
     {cv && cuit === 'cuit' && q && <p className="doux">Environ {Math.round(g)} g crus (coefficient {nb(cv.k, 1)}).</p>}{!cv && a.etat && <p className="doux">Valeurs pour l’aliment {a.etat}.</p>}
-    <LigneNut n={n} />
+    <LigneNut n={n} />{a.ciqual && !a.corrige && <p className="doux">Source : table Ciqual, Anses, aliment {a.ciqual}.</p>}
     {!!a.incomplet?.length && <p className="alerte"><Ico n="alerte" />Fiche incomplète. À compléter avec l’étiquette : {a.incomplet.join(', ')}.</p>}{alerte && !a.incomplet?.length && <p className="alerte"><Ico n="alerte" />{alerte}</p>}
     <div className="rang"><button className="btn" onClick={() => void garder(store.lire('aliments', a.id) ?? a, { favori: !fav })} aria-pressed={fav}><Ico n="etoile" plein={fav} />{fav ? 'Favori' : 'Mettre en favori'}</button><button className="btn" onClick={() => setCor(!cor)}>Corriger les valeurs</button></div>
     {cor && <ValeursAliment a={a} sur={setA} />}

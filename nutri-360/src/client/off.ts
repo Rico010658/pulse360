@@ -12,7 +12,7 @@ export function lireProduit(p: Record<string, unknown>): Aliment | null {
   const m = { p: v.p ?? 0, g: v.g ?? 0, l: v.l ?? 0, f: v.f ?? 0, a: v.a ? v.a * 0.789 : 0 }; const kcal = n(u['energy-kcal_100g']) ?? (kj != null ? kj / 4.184 : undefined);
   const incomplet = [kcal == null && 'énergie', v.p == null && 'protéines', v.g == null && 'glucides', v.l == null && 'lipides', v.f == null && 'fibres'].filter(Boolean) as string[];
   if (kcal == null && (v.p == null || v.g == null || v.l == null)) return { id: `off-${code}`, code, nom, portion: 100, kcal: 0, p: 0, g: 0, l: 0, f: 0, incomplet: ['énergie', 'protéines', 'glucides', 'lipides', 'fibres'] };
-  return { id: `off-${code}`, code, nom: nom.slice(0, 90), marque: String(p.brands ?? '').split(',')[0].trim() || undefined, portion: Math.min(1000, Math.round(n(p.serving_quantity) || 100)) || 100, p: m.p, g: m.g, l: m.l, f: m.f, kcal: Math.round(kcal ?? kcalDe(m)), ...(incomplet.length ? { incomplet } : {}) };
+  return { id: `off-${code}`, code, nom: nom.slice(0, 90), marque: String(p.brands ?? '').split(',')[0].replace(/^[a-z]{2}:/, '').trim() || undefined, portion: Math.min(1000, Math.round(n(p.serving_quantity) || 100)) || 100, p: m.p, g: m.g, l: m.l, f: m.f, kcal: Math.round(kcal ?? kcalDe(m)), ...(incomplet.length ? { incomplet } : {}) };
 }
 async function appel(url: string, essais = 2): Promise<Record<string, unknown>> {
   if (navigator.onLine === false) throw new Error('Hors ligne : seuls tes aliments enregistrés et la base intégrée sont disponibles.');
@@ -26,9 +26,12 @@ export async function parCode(code: string): Promise<Aliment | null> {
   const local = store.lister('aliments').find((a) => a.code === code); if (local) return local;
   const r = await appel(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${CHAMPS}`); return r.status === 1 || r.product ? lireProduit({ code, ...(r.product as object) }) : null;
 }
+/** Service de recherche actuel d'Open Food Facts, puis l'ancien s'il ne répond pas. */
 export async function rechercher(q: string): Promise<Aliment[]> {
-  const r = await appel(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=24&cc=fr&lc=fr&fields=${CHAMPS}`);
-  const vus = new Set<string>(); return ((r.products as Record<string, unknown>[]) ?? []).map(lireProduit).filter((a) => a != null).filter((a) => { const k = `${a.nom}|${a.marque}|${a.kcal}`; if (vus.has(k) || a.incomplet?.includes('énergie')) return false; vus.add(k); return true; });
+  const mots = encodeURIComponent(q.replace(/[^\p{L}\p{N}'’ ]+/gu, ' ').trim()); if (!mots) return []; let l: Record<string, unknown>[];
+  try { l = ((await appel(`https://search.openfoodfacts.org/search?q=${mots}&langs=fr&page_size=24&fields=${CHAMPS}`, 1)).hits as typeof l) ?? []; }
+  catch { l = ((await appel(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${mots}&search_simple=1&action=process&json=1&page_size=24&cc=fr&lc=fr&fields=${CHAMPS}`)).products as typeof l) ?? []; }
+  const vus = new Set<string>(); return l.map(lireProduit).filter((a) => a != null).filter((a) => { const k = `${a.nom}|${a.marque}|${a.kcal}`; if (vus.has(k) || a.incomplet?.includes('énergie')) return false; vus.add(k); return true; });
 }
 /** Clé de contrôle GS1 : évite d'interroger la base avec un code mal lu. */
 export function codeValide(c: string) { if (!/^(\d{8}|\d{12,14})$/.test(c)) return false; const d = [...c].map(Number), k = d.pop()!; return (10 - (d.reverse().reduce((s, x, i) => s + x * (i % 2 ? 1 : 3), 0) % 10)) % 10 === k; }

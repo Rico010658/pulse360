@@ -1,3 +1,4 @@
+# Valeurs de départ, remplacées par celles de ciqual.txt quand l'aliment y figure.
 # Valeurs moyennes pour 100 g (ou 100 ml) de produit CRU ou tel que vendu, partie comestible, d'après les ordres de grandeur des tables publiques.
 # id|protéines|glucides|lipides|fibres|alcool (g)    — l'énergie est calculée : 4P + 4G + 9L + 2F + 7A (règlement UE 1169/2011)
 ail|5.8|21|0.4|4.7

@@ -9,6 +9,8 @@ export interface Aliment extends Nut {
   id: string; nom: string; marque?: string; portion: number; lp?: string; etat?: 'cru' | 'cuit'; mots?: string;
   /** Champs des ingrédients de cuisine uniquement. */
   rayon?: Rayon; prix?: number; piece?: number; placard?: boolean; legume?: boolean; sub?: string[]; base?: boolean;
+  /** Code de l'aliment dans la table Ciqual, quand les valeurs en viennent. */
+  ciqual?: string;
   /** Champs des aliments enregistrés sur l'appareil. */
   code?: string; favori?: boolean; perso?: boolean; corrige?: boolean; maj?: string; incomplet?: string[];
 }

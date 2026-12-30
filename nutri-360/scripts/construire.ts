@@ -13,7 +13,10 @@ const macros = (id: string, [p, g, l, f, a]: (string | undefined)[]) => {
   return { ...m, kcal: Math.round(kcalDe(m)) };
 };
 
-const nut = new Map(lignes('nutrition.txt').map(([id, ...m]) => [id, macros(id, m)]));
+// Les valeurs officielles de Ciqual l'emportent ; une case vide garde la valeur de départ.
+const officiel = new Map(lignes('ciqual.txt').map(([id, code, , ...m]) => [id, { code, m }])), utilises = new Set<string>();
+const valeurs = (id: string, depart: string[]) => { const o = officiel.get(id); if (!o) return macros(id, depart); utilises.add(id); return { ...macros(id, Array.from({ length: 5 }, (_, i) => o.m[i] || depart[i])), ciqual: o.code }; };
+const nut = new Map(lignes('nutrition.txt').map(([id, ...m]) => [id, valeurs(id, m)]));
 const aliments: Aliment[] = lignes('ingredients.txt').map(([id, nom, rayon, prix, piece, , , cles, dr, sub]) => {
   const m = nut.get(id); if (!m) err.push(`Nutrition absente : ${id}`);
   const d = (dr ?? '').split(',');
@@ -21,7 +24,8 @@ const aliments: Aliment[] = lignes('ingredients.txt').map(([id, nom, rayon, prix
     etat: d.includes('C') ? 'cuit' as const : ['bo', 'po'].includes(rayon) || /^(riz|pates|quinoa|boulgour|semoule|polenta|lentilles|pois-c|lasagnes)/.test(id) ? 'cru' as const : undefined,
     mots: cles || undefined, ...(d.includes('P') ? { placard: true } : {}), ...(d.includes('G') ? { legume: true } : {}), ...(sub ? { sub: sub.split(',') } : {}), base: true };
 });
-aliments.push(...lignes('aliments.txt').map(([id, nom, p, g, l, f, a, portion, lp, etat, mots]) => ({ id, nom, ...macros(id, [p, g, l, f, a]), portion: +portion, lp, etat: (etat || undefined) as 'cuit' | undefined, mots: mots || undefined })));
+aliments.push(...lignes('aliments.txt').map(([id, nom, p, g, l, f, a, portion, lp, etat, mots]) => ({ id, nom, ...valeurs(id, [p, g, l, f, a]), portion: +portion, lp, etat: (etat || undefined) as 'cuit' | undefined, mots: mots || undefined })));
+for (const id of officiel.keys()) if (!utilises.has(id)) err.push(`ciqual.txt : ${id} ne correspond à aucun aliment`);
 const INDEX = new Map(aliments.map((a) => [a.id, a]));
 if (INDEX.size !== aliments.length) err.push('Identifiants d’aliments en double');
 

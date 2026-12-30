@@ -9,7 +9,7 @@
 
 ## Ajouter un aliment ou une recette
 
-- Aliment : `data/aliments.txt` et `data/nutrition.txt`. Coefficients cru/cuit : `data/conversions.txt`. Suis le format des lignes voisines.
+- Aliment : `data/aliments.txt` et `data/nutrition.txt`. Valeurs officielles : `data/ciqual.txt`, prioritaire. Coefficients cru/cuit : `data/conversions.txt`. Suis le format des lignes voisines.
 - Petit-déjeuner ou collation : `data/idees.txt`.
 - Recette complète : elle s'écrit dans `cuisine-360/data`, puis `npm run importer`.
 
